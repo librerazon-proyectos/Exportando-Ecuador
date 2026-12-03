@@ -12,11 +12,11 @@ function pInicio(){
     </section>${prueba()}${offline()}
     <section class="pad stack" style="margin-top:18px"><div class="eyebrow">Paso 1 · Elige tu producto</div><div class="prods">${prods}</div></section>
     <section class="pad stack${st.prod ? "" : " apagado"}" id="que-ver" style="margin-top:20px;scroll-margin-top:12px"><div class="eyebrow">${st.prod ? `Paso 2 · ¿Qué quieres ver para ${esc(meta().corto.toLowerCase())}?` : "Paso 2 · Primero elige tu producto"}</div>
-      <button class="opc" type="button" data-ir="presentacion" style="border-color:var(--ink)"${st.prod ? "" : " disabled"}>${ic(I.comercial, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Dónde vender y cuánto paga</b><span class="muted">Aranceles, requisitos y beneficios de los 5 tratados</span></span>${ic(I.next, 22, 2.5)}</button>
+      <div class="opciones3"><button class="opc" type="button" data-ir="presentacion" style="border-color:var(--ink)"${st.prod ? "" : " disabled"}>${ic(I.comercial, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Dónde vender y cuánto paga</b><span class="muted">Aranceles, requisitos y beneficios de los 5 tratados</span></span>${ic(I.next, 22, 2.5)}</button>
       <button class="opc" type="button" data-ir="ruta" style="border-color:var(--ink)"${st.prod ? "" : " disabled"}>${ic(I.ruta, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Mi ruta para exportar</b><span class="muted">Trámites, requisitos y certificaciones en Ecuador</span></span>${ic(I.next, 22, 2.5)}</button>
-      <button class="opc" type="button" data-ir="problemas" style="border-color:var(--ink)"${st.prod ? "" : " disabled"}>${ic(I.duda, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Tengo un problema o una duda</b><span class="muted">Muestras, certificado tarde, carga retenida y más</span></span>${ic(I.next, 22, 2.5)}</button></section>
+      <button class="opc" type="button" data-ir="problemas" style="border-color:var(--ink)"${st.prod ? "" : " disabled"}>${ic(I.duda, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Tengo un problema o una duda</b><span class="muted">Muestras, certificado tarde, carga retenida y más</span></span>${ic(I.next, 22, 2.5)}</button></div></section>
     ${st.prod && hayAvance() ? `<section class="pad" style="margin-top:16px"><button class="opc" type="button" data-ir="miavance">${ic(I.ok, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Retomar mi avance</b><span class="muted">Los temas que ya empezaste en Mi ruta</span></span>${ic(I.next, 22, 2.5)}</button></section>` : ""}
-    <section class="pad stack" style="margin-top:20px"><div class="eyebrow">Mercados con tratado</div><div class="list">${mks}</div></section>
+    <section class="pad stack" style="margin-top:20px"><div class="eyebrow">Mercados con tratado</div><div class="list paises">${mks}</div></section>
     <footer class="foot"><img src="${FIRMA}" alt="Libre Razón · CFLI/FCIL Fondo Canadá para Iniciativas Locales · Canadá" width="300" height="65">
       <span>Fuente: textos oficiales de los 5 tratados.${VERSION_PRUEBA ? " Versión de prueba, sin validación final." : ""}</span>
       <span>¿Tu señal es débil? Abre la app una vez con señal y agrégala a tu pantalla de inicio: después funciona sin internet. Los enlaces a otras páginas sí necesitan señal.</span>
@@ -53,8 +53,8 @@ function pMercadoRank(){
       <h1 class="disp" style="font-size:34px;line-height:1.02">¿Dónde te conviene vender?</h1>
       <div class="resp"><span class="k">En corto</span><span class="t">${esc(titular)}.</span><p>Ordenamos los mercados de menor a mayor arancel. Primero los tratados que ya puedes usar.</p></div>
       ${FRESCA(s6) ? avisoSanitario() : ""}
-      ${vig.length ? `<h2 class="sec-t">Ya puedes usarlos</h2><div class="rejilla">${vig.map((r, i) => fila(r, i === 0)).join("")}</div>` : ""}
-      ${nov.length ? `<h2 class="sec-t">Todavía no rigen</h2><p class="muted" style="margin:0;font-size:14px">Cifra del año 1, cuando entren en vigor.</p><div class="rejilla">${nov.map(r => fila(r, false)).join("")}</div>` : ""}
+      ${vig.length ? `<h2 class="sec-t">Ya puedes usarlos</h2><div class="rejilla mk3">${vig.map((r, i) => fila(r, i === 0)).join("")}</div>` : ""}
+      ${nov.length ? `<h2 class="sec-t">Todavía no rigen</h2><p class="muted" style="margin:0;font-size:14px">Cifra del año 1, cuando entren en vigor.</p><div class="rejilla mk3">${nov.map(r => fila(r, false)).join("")}</div>` : ""}
       ${sin.length ? `<h2 class="sec-t">Sin datos para esta presentación</h2>${sin.map(r => `<div class="rank off"><span class="info"><b class="nom-flag">${bandera(r.mk, true, true)}${r.mk.nombre}</b><span class="muted" style="font-size:14px">El tratado no trae una línea para esta presentación en los datos.</span></span></div>`).join("")}` : ""}
       <button class="btn" type="button" data-ir="comparativo">${ic(I.mapa, 20, 2.5)}Ver la tabla de todas las presentaciones</button>
     </section>`;
@@ -76,7 +76,7 @@ function pMercado(){
     <section class="pad stack" style="margin-top:14px">
       ${contexto([["Producto", m.corto]], 'data-ir="inicio"')}
       <h1 class="disp" style="font-size:34px;line-height:1.02">¿A dónde quieres vender?</h1>
-      <div class="rejilla">${tarjetas}</div>
+      <div class="rejilla mk3">${tarjetas}</div>
       <button class="btn" type="button" data-ir="comparativo">${ic(I.mapa, 20, 2.5)}Comparar ${m.tu.toLowerCase()} en los 5 mercados</button>
     </section>`;
 }

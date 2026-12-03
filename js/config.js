@@ -6,7 +6,7 @@ const FUENTE_DATOS = "datos/tratados.json";
 const FUENTE_BITACORA = "bitacora.json";
 const FUENTE_BRECHAS = "datos/brechas.json"; /* capa Ecuador (contrato 1.5), se publica sin cambios */
 const FUENTE_BANCO = "agente/banco-preguntas.json"; /* banco de preguntas del chat del agente (contrato agente 1.0), sin cambios */
-const APP_VERSION = "v0.15.1";
+const APP_VERSION = "v0.15.2";
 const VERSION_PRUEBA = true; /* Cambiar a false cuando el equipo valide los datos. Las partidas son las de cada tratado (decisión de Paco, 23 nov 2026). */
 const MERCADOS = [
   {id:"china", nombre:"China", cc:"CN"},

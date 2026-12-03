@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.1",
+ "version_actual": "v0.15.2",
  "versiones": [
   {
    "id": "v0.1",
@@ -154,6 +154,13 @@
    "fecha": "2026-12-03",
    "titulo": "Aviso de actualización que no se queda pegado",
    "resumen": "Corrige el aviso “Hay una nueva versión”: se veía siempre aunque no hubiera actualización y no respondía. Ahora solo aparece cuando hay una versión nueva, al tocar “Actualizar” recarga la app y tiene una × para cerrarlo.",
+   "archivo": "versiones/v0.15.1.html"
+  },
+  {
+   "id": "v0.15.2",
+   "fecha": "2026-12-03",
+   "titulo": "Inicio y mercados en filas",
+   "resumen": "En computadora y tablet, las tres opciones de Inicio (Dónde vender, Mi ruta, Tengo un problema) van en una fila, y los mercados con tratado son tarjetas: los 5 en una fila en computadora, 3 por fila en tablet. Las tarjetas de mercados de “¿A dónde quieres vender?” van de 3 en 3. En el celular todo sigue en una columna.",
    "archivo": null
   }
  ],
@@ -447,6 +454,13 @@
    "version": "v0.15.1",
    "titulo": "Aviso de actualización que no se queda pegado",
    "detalle": "Paco reportó que en GitHub Pages el aviso “Hay una nueva versión” no respondía y no se cerraba. Causa: el estilo del aviso le ganaba al atributo que lo oculta, así que se veía siempre, aunque no hubiera versión nueva (también en la v0.14.1 y la v0.15). Ahora solo aparece cuando hay una versión esperando; al tocar “Actualizar” se cierra y la app se recarga aunque el navegador tarde; y tiene una × para cerrarlo."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Versión",
+   "version": "v0.15.2",
+   "titulo": "Inicio y mercados en filas",
+   "detalle": "A pedido de Paco, tras una prueba aprobada: 1) Inicio, paso 2: las tres opciones en una fila de tarjetas desde tablet. 2) Mercados con tratado en tarjetas con bandera, nombre y estado: 5 en una fila en computadora, 3 por fila en tablet. 3) En “¿A dónde quieres vender?” y en el ranking, 3 tarjetas por fila en computadora. En el celular no cambia nada."
   }
  ]
 }
