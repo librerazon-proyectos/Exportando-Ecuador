@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15",
+ "version_actual": "v0.15.1",
  "versiones": [
   {
    "id": "v0.1",
@@ -147,6 +147,13 @@
    "fecha": "2026-12-03",
    "titulo": "Navegación nueva y app instalable",
    "resumen": "Aplica el informe de diagnóstico: menú fijo en todas las pantallas, botón Atrás que funciona también con el del teléfono, tratados y Ecuador separados, fichas en tres partes cortas, anterior y siguiente en Mi ruta, avance guardado por producto, vista para computadora y proyector, preguntas frecuentes sin señal (solo equipo hasta que se aprueben) y tipografías dentro de la app.",
+   "archivo": "versiones/v0.15.html"
+  },
+  {
+   "id": "v0.15.1",
+   "fecha": "2026-12-03",
+   "titulo": "Aviso de actualización que no se queda pegado",
+   "resumen": "Corrige el aviso “Hay una nueva versión”: se veía siempre aunque no hubiera actualización y no respondía. Ahora solo aparece cuando hay una versión nueva, al tocar “Actualizar” recarga la app y tiene una × para cerrarlo.",
    "archivo": null
   }
  ],
@@ -433,6 +440,13 @@
    "version": "v0.15",
    "titulo": "Corea del Sur ratificó el acuerdo",
    "detalle": "La capa de tratados actualizó Corea del Sur: estado “ratificado” y aviso nuevo (ambas asambleas lo aprobaron; Corea el 2 de diciembre de 2026; falta el canje de notas que fija la entrada en vigor). La app lo muestra como “Ratificado · aún no vigente”. La fecha de entrada en vigor sigue vacía hasta que haya anuncio oficial. Es el único cambio en tratados.json."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Versión",
+   "version": "v0.15.1",
+   "titulo": "Aviso de actualización que no se queda pegado",
+   "detalle": "Paco reportó que en GitHub Pages el aviso “Hay una nueva versión” no respondía y no se cerraba. Causa: el estilo del aviso le ganaba al atributo que lo oculta, así que se veía siempre, aunque no hubiera versión nueva (también en la v0.14.1 y la v0.15). Ahora solo aparece cuando hay una versión esperando; al tocar “Actualizar” se cierra y la app se recarga aunque el navegador tarde; y tiene una × para cerrarlo."
   }
  ]
 }

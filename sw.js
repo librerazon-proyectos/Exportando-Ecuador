@@ -1,7 +1,7 @@
 /* Exportando Ecuador · Service Worker
    Guarda la app en el teléfono para que funcione sin señal después de la primera visita.
    CADA VEZ QUE SE PUBLIQUE UNA VERSIÓN NUEVA, CAMBIAR CACHE_VERSION (p. ej. "exportando-v0.15.0"). */
-const CACHE_VERSION = "exportando-v0.15";
+const CACHE_VERSION = "exportando-v0.15.1";
 const FUENTES = "exportando-fuentes";
 
 /* Lo que se guarda al instalar: la app completa y sus datos (las versiones archivadas se guardan solo si se abren). */
