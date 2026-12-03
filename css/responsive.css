@@ -1,0 +1,110 @@
+/* ===== v0.15: navegación global, pestañas, contexto y accesibilidad ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.saltar{position:absolute;left:8px;top:-60px;z-index:40;background:var(--brand);color:var(--on-brand);padding:12px 16px;border-radius:10px;font-weight:700}
+.saltar:focus{top:8px}
+h1[tabindex="-1"]:focus{outline:none}
+.lect{max-width:68ch}
+
+/* Barra global: abajo en el celular, a la izquierda en computadora. Siempre visible (R08). */
+.nav-global{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav-global .nav-logo{display:none}
+.nav-global button{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;font-weight:700;font-size:13px;color:var(--muted);min-height:56px}
+.nav-global button span{width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.nav-global button[aria-current="page"]{color:var(--ink)}
+.nav-global button[aria-current="page"] span{background:var(--orange-soft)}
+.app{padding-bottom:104px}
+
+/* Ubicación y contexto (R11) */
+.top .t .migas{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--surface-2);border-radius:14px;padding:6px 6px 6px 14px}
+.ctx span{display:flex;flex-direction:column;min-width:0}
+.ctx small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ctx b{font-size:15px;line-height:1.2}
+.ctx .link-btn{margin-left:auto;min-height:44px}
+.aviso-prod{display:flex;gap:8px;align-items:center;margin:12px 16px 0;background:var(--orange-soft);color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px}
+
+/* Pestañas del tratado: arriba, dentro de la pantalla (R08) */
+.tabs{position:sticky;top:64px;z-index:4;background:var(--surface);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px}
+.tabs button{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:4px 2px;font-weight:700;font-size:13px;color:var(--muted);border-radius:10px;text-align:center;line-height:1.15}
+.tabs button[aria-current="page"]{color:var(--ink);background:var(--orange-soft);box-shadow:inset 0 -3px 0 var(--orange)}
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px}
+.subtabs button{flex:0 0 auto;min-height:44px;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+.subtabs button[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.subtabs small{font-weight:600;opacity:.85}
+
+/* Anterior / siguiente (R04) */
+.pasos-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pasos-nav .btn{font-size:15px;justify-content:space-between;padding:8px 12px;text-align:left;min-height:60px}
+.pasos-nav .btn span{display:flex;flex-direction:column;min-width:0}
+.pasos-nav .btn small{font-weight:500;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pasos-nav .btn.primary{justify-content:space-between}
+
+/* Buscador de preguntas */
+.buscar{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.buscar input{min-height:52px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-weight:500;background:var(--surface);color:var(--ink)}
+.buscar input:focus{border-color:var(--ink);outline:none}
+
+/* Rejillas: una columna en el celular */
+.rejilla{display:flex;flex-direction:column;gap:12px}
+
+/* Enlaces que salen de la app: necesitan señal (R15) */
+a.btn[target="_blank"]{flex-wrap:wrap;row-gap:0;padding-block:6px}
+a.btn[target="_blank"]::after{content:"Se abre fuera de la app · necesita internet";flex-basis:100%;text-align:center;font-size:12px;font-weight:500;opacity:.8}
+a.btn.sm[target="_blank"]::after{text-align:left}
+a.lnk[target="_blank"]::after{content:" · necesita internet";font-weight:500;color:var(--muted);margin-left:4px}
+
+/* Áreas táctiles mínimas (R13) */
+.datos-btn,.lnk,.ben button,.ben button[data-acc],.ben button[data-cmp]{min-height:44px}
+.cite button{min-width:44px}
+.sheet h2#hoja-t{margin:0}
+
+/* ===== Tablet (768 px o más) ===== */
+@media (min-width:768px){
+  .app{max-width:920px}
+  .prods{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+  .rejilla > *{height:100%}
+  .scrim{align-items:center;padding:24px}
+  .sheet{width:min(640px,100%);border-radius:22px;max-height:85vh}
+  .sheet .grab{display:none}
+  .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .paso .facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .hero{border-radius:0 0 28px 28px;padding:24px 28px 30px}
+  .hero h1{font-size:46px;max-width:20ch}
+  .pad{padding-inline:24px}
+  .top{padding-inline:12px}
+}
+
+/* ===== Computadora y proyector (1024 px o más) ===== */
+@media (min-width:1024px){
+  body{padding-left:232px}
+  .nav-global{top:0;right:auto;width:232px;border-top:none;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:20px 12px;background:var(--brand)}
+  .nav-global .nav-logo{display:block;width:170px;height:auto;margin:0 8px 18px}
+  .hero-top{display:none} /* el logo ya está en el menú lateral */
+  .nav-global button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:52px;padding:6px 10px;font-size:16px;color:var(--brand-soft);border-radius:12px}
+  .nav-global button span{width:36px;height:36px}
+  .nav-global button:hover{background:rgba(255,255,255,.08)}
+  .nav-global button[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
+  .nav-global button[aria-current="page"] span{background:var(--orange);color:#1b1b1b}
+  .nav-global button:focus-visible{outline-color:var(--orange)}
+  .app{max-width:1200px;padding-bottom:40px}
+  .cmp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding-inline:24px}
+  .cmp-card{max-width:none}
+  .tabs{grid-template-columns:repeat(4,max-content);gap:6px;padding:6px 24px}
+  .tabs button{flex-direction:row;gap:8px;font-size:15px;padding:6px 16px;min-height:48px}
+  .pasos-nav{max-width:760px}
+}
+@media (min-width:1280px){
+  .rejilla.r3,.grp-i.rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.prueba.corta{font-size:12px;padding:4px 16px}
+
+/* Banderas circulares de los mercados */
+.flag{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;display:inline-flex;box-shadow:0 0 0 1px var(--line)}
+.flag svg{width:100%;height:100%;display:block}
+.flag.sm{width:20px;height:20px}
+.flag.off{filter:grayscale(1);opacity:.55}
+.th-flag{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.th-flag abbr{text-decoration:none}
+.chips button.chip-flag{display:inline-flex;align-items:center;gap:8px;padding-left:8px}
+.nom-flag{display:inline-flex;align-items:center;gap:8px}

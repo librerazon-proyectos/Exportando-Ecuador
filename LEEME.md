@@ -1,7 +1,7 @@
 # Exportando Ecuador · publicación en GitHub Pages
 
 App de Libre Razón con el apoyo del Fondo Canadá para Iniciativas Locales (CFLI).
-Versión publicada: **v0.14.1**. Se instala en el teléfono y funciona sin señal después de la primera visita.
+Versión publicada: **v0.15**. Se instala en el teléfono y funciona sin señal después de la primera visita.
 
 ## Qué hay en esta carpeta
 

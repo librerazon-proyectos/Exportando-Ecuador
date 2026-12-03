@@ -1,15 +1,11 @@
 /* Exportando Ecuador · Service Worker
    Guarda la app en el teléfono para que funcione sin señal después de la primera visita.
    CADA VEZ QUE SE PUBLIQUE UNA VERSIÓN NUEVA, CAMBIAR CACHE_VERSION (p. ej. "exportando-v0.15.0"). */
-const CACHE_VERSION = "exportando-v0.14.1";
+const CACHE_VERSION = "exportando-v0.15";
 const FUENTES = "exportando-fuentes";
 
 /* Lo que se guarda al instalar: la app completa y sus datos (las versiones archivadas se guardan solo si se abren). */
-const BASE = [
-  "./", "index.html", "manifest.webmanifest", "bitacora.json",
-  "datos/tratados.json", "datos/brechas.json",
-  "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-maskable-512.png", "iconos/apple-touch-icon.png"
-];
+const BASE = ["./", "index.html", "manifest.webmanifest", "bitacora.json", "css/base.css", "css/componentes.css", "css/fuentes.css", "css/responsive.css", "js/app.js", "js/config.js", "js/ecuador.js", "js/estado.js", "js/faq.js", "js/hojas.js", "js/utilidades.js", "js/vistas-ecuador.js", "js/vistas-tratados.js", "fuentes/barlow-condensed-700.woff2", "fuentes/barlow-condensed-800.woff2", "fuentes/plus-jakarta-sans.woff2", "img/firma-blanco.png", "img/logo-blanco.png", "iconos/apple-touch-icon.png", "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-maskable-512.png", "datos/brechas.json", "datos/tratados.json", "agente/banco-preguntas.json"];
 
 self.addEventListener("install", ev => {
   ev.waitUntil(caches.open(CACHE_VERSION).then(c => c.addAll(BASE.map(u => new Request(u, {cache: "reload"})))));

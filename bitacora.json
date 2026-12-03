@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.14.1",
+ "version_actual": "v0.15",
  "versiones": [
   {
    "id": "v0.1",
@@ -140,6 +140,13 @@
    "fecha": "2026-11-23",
    "titulo": "Nivel 1 para quien vende a un exportador y partidas del tratado",
    "resumen": "Para quien vende a una empresa que exporta, el nivel 1 dice “Sin esto no puedes vender”. Se quita la validación con SENAE de los avisos: las partidas son las de cada tratado, y el detalle técnico explica la diferencia con la subpartida de Ecuador.",
+   "archivo": "versiones/v0.14.1.html"
+  },
+  {
+   "id": "v0.15",
+   "fecha": "2026-12-03",
+   "titulo": "Navegación nueva y app instalable",
+   "resumen": "Aplica el informe de diagnóstico: menú fijo en todas las pantallas, botón Atrás que funciona también con el del teléfono, tratados y Ecuador separados, fichas en tres partes cortas, anterior y siguiente en Mi ruta, avance guardado por producto, vista para computadora y proyector, preguntas frecuentes sin señal (solo equipo hasta que se aprueben) y tipografías dentro de la app.",
    "archivo": null
   }
  ],
@@ -384,6 +391,48 @@
    "version": "v0.14.1",
    "titulo": "Nivel 1 para quien vende a un exportador y partidas del tratado",
    "detalle": "1) Perfil “Le vendo a una empresa que exporta”: nivel 1 “Sin esto no puedes vender” y “N sin los que no puedes vender”. 2) La franja de versión de prueba dice “Los aranceles salen de la lista de cada tratado. El equipo todavía revisa los datos.” 3) Los demás avisos ya no mencionan SENAE; en las líneas “Otros”, “Confirma con tu comprador que tu producto va en esa línea”. 4) En “Ver detalle técnico”: los códigos son los del tratado; en la declaración se usa la subpartida de Ecuador, que comparte los primeros 6 dígitos; en pitahaya, aviso de que el código de Ecuador es distinto."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Revisión",
+   "version": "v0.14.1",
+   "titulo": "Informe de diagnóstico de la asesoría técnica",
+   "detalle": "Álvaro Pérez entregó el diagnóstico de la v0.14.1 (27 nov 2026): 8 hallazgos (H1–H8) y 15 recomendaciones (R01–R15) de interfaz, navegación, estado, accesibilidad, publicación como app instalable y mantenimiento."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Difusión",
+   "version": "v0.14.1",
+   "titulo": "Publicada en GitHub Pages como app instalable",
+   "detalle": "La v0.14.1 se publicó en GitHub Pages con manifiesto y Service Worker: se instala desde el navegador y funciona sin señal después de la primera visita. Los íconos son provisionales hasta que los apruebe la junta de LIRA."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Decisión",
+   "version": "v0.15",
+   "titulo": "Alcance de la v0.15",
+   "detalle": "Paco decidió: separar los tratados de Ecuador y dejar un botón hacia Mi ruta (R01, reemplaza la regla de poner Ecuador al final de cada pestaña); la prioridad 1 de Mi ruta arranca abierta (R04, reemplaza la regla de niveles cerrados); aplicar todo el diagnóstico en esta versión; numerar v0.15 y dejar la v1.0 para la entrega a la Embajada."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Versión",
+   "version": "v0.15",
+   "titulo": "Navegación nueva y app instalable",
+   "detalle": "1) Cada pantalla tiene su dirección: el Atrás de la app y el del teléfono hacen lo mismo y se pueden compartir enlaces a una pantalla (R02). 2) Menú fijo con Inicio, Mercados, Mi ruta y Dudas; las 4 partes del tratado son pestañas arriba (R08). 3) Las pestañas del tratado ya no traen la lista de Ecuador: un solo botón “Ver cómo tramitarlo en Ecuador” (R01). 4) La ficha de tema se divide en Pasos, Requisitos y avance, y Apoyos y fuentes (R09). 5) Paso anterior y siguiente en las fichas y en las pestañas; prioridad 1 abierta; pantalla Mi avance y Reiniciar mi avance con confirmación (R04). 6) Las casillas se guardan por alcance: los temas de todos los productos valen para todos; los demás, solo para su producto. El mercado visto en los tratados no pasa a Mi ruta (R03). 7) Franja con producto, mercado o perfil activos y línea de ubicación (R11). 8) Vista para tablet, computadora y proyector, con menú lateral (R10). 9) Accesibilidad: zona principal, salto al contenido, hojas que bloquean el fondo y devuelven el foco, foco y anuncio al cambiar de pantalla, títulos en orden; sin fallas en la revisión automática (R13). 10) Preguntas frecuentes del banco del agente, sin señal: el público solo verá las aprobadas; hoy se ven en modo equipo (R14). 11) Tipografías dentro de la app y aviso en los enlaces que necesitan internet (R15). 12) Código separado en archivos por tarea y pruebas automáticas antes de publicar (R07, R12). 13) Sin información repetida: el estado del tratado va bajo su título, las franjas no repiten lo que ya dice la pantalla y la versión de prueba ocupa una línea fuera de Inicio. 14) Inicio dice “Exportando Ecuador al Mundo” y “La hoja de ruta de todo productor”. 15) Bandera circular junto al nombre de cada país (flag-icons, licencia MIT)."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Decisión",
+   "version": "v0.15",
+   "titulo": "Título de Inicio y banderas",
+   "detalle": "Paco pidió quitar la información repetida en las pantallas, cambiar el título de Inicio a “Exportando Ecuador al Mundo” con el subtítulo “La hoja de ruta de todo productor”, y poner una bandera circular junto a cada país."
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "Datos",
+   "version": "v0.15",
+   "titulo": "Corea del Sur ratificó el acuerdo",
+   "detalle": "La capa de tratados actualizó Corea del Sur: estado “ratificado” y aviso nuevo (ambas asambleas lo aprobaron; Corea el 2 de diciembre de 2026; falta el canje de notas que fija la entrada en vigor). La app lo muestra como “Ratificado · aún no vigente”. La fecha de entrada en vigor sigue vacía hasta que haya anuncio oficial. Es el único cambio en tratados.json."
   }
  ]
 }

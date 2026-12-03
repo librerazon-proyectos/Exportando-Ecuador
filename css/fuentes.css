@@ -1,0 +1,5 @@
+/* Tipografías del manual de marca, guardadas dentro de la app para que se vean igual sin señal.
+   Barlow Condensed y Plus Jakarta Sans: licencia SIL Open Font License 1.1 (Google Fonts). Solo caracteres latinos. */
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(../fuentes/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(../fuentes/barlow-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(../fuentes/plus-jakarta-sans.woff2) format("woff2")}

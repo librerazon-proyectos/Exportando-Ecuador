@@ -1,0 +1,3343 @@
+{
+  "meta": {
+    "archivo": "banco-preguntas",
+    "version_agente": "0.1",
+    "version_contrato_agente": "1.0",
+    "datos": {
+      "brechas": {
+        "version_contrato": "1.3",
+        "version_datos": "0.3"
+      },
+      "tratados": {
+        "origen": "app publicada v0.10.2 (7 oct 2026)",
+        "huella": "355e909ed126"
+      }
+    },
+    "fecha": "2026-11-11",
+    "revisor": "Paco",
+    "estado": "borrador",
+    "coincidencia": {
+      "metodo": "palabras_comunes",
+      "umbral": 0.5,
+      "detalle": "Se normaliza (minúsculas, sin tildes), se quitan palabras vacías, cada palabra o frase de sinonimos.json se reemplaza por su grupo y se compara con cada pregunta y variante por coeficiente de Dice."
+    },
+    "nota": "En los campos de tratados, mercado, producto y presentación se toman del contexto (misma regla que los destinos)."
+  },
+  "preguntas": [
+    {
+      "id": "bp_personeria_juridica",
+      "pregunta": "¿Necesito una organización legal para exportar?",
+      "variantes": [
+        "¿tengo que tener una asociación para exportar?",
+        "¿cómo legalizo mi asociación?",
+        "¿cómo formo una cooperativa?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.personeria_juridica.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "asociacion",
+          "empresa_exportadora"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Puedes exportar solo o como organización. Aquí ves los dos caminos para formar una organización legal.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "personeria_juridica",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "personeria_juridica"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "personeria_juridica"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ruc_exportador",
+      "pregunta": "¿Necesito RUC para exportar?",
+      "variantes": [
+        "¿necesito sacar el RUC?",
+        "¿cómo saco el RUC para exportar?",
+        "¿tengo que facturar para vender afuera?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.ruc_exportador.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Para exportar necesitas tu RUC. Mira cómo sacarlo y qué documentos llevar.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "ruc_exportador",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "ruc_exportador"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "ruc_exportador"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_firma_electronica",
+      "pregunta": "¿Para qué necesito una firma electrónica?",
+      "variantes": [
+        "¿cómo saco la firma electrónica?",
+        "¿dónde consigo el token?",
+        "¿quién da la firma digital?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.firma_electronica.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "La firma electrónica te deja hacer trámites de la aduana por internet. Hay varias entidades acreditadas que la emiten.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "firma_electronica",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "proveedores",
+            "tema_id": "firma_electronica",
+            "paso_orden": 2
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "firma_electronica"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "firma_electronica"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_registro_ecuapass",
+      "pregunta": "¿Cómo me registro en la aduana para exportar?",
+      "variantes": [
+        "¿cómo me registro en ECUAPASS?",
+        "¿cómo creo mi usuario en la aduana?",
+        "¿qué es ECUAPASS?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.registro_ecuapass.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Para exportar te registras en el sistema de la aduana. Aquí están los pasos.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "registro_ecuapass",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "registro_ecuapass"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "registro_ecuapass"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_diagnostico_organizacion",
+      "pregunta": "¿Mi asociación está lista para exportar?",
+      "variantes": [
+        "¿cómo sé si mi asociación está lista?",
+        "¿hay un diagnóstico para asociaciones?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.diagnostico_organizacion.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "asociacion"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Hay un diagnóstico que les muestra a las organizaciones lo que hacen bien y lo que deben mejorar.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "diagnostico_organizacion",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "diagnostico_organizacion"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "diagnostico_organizacion"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ventanilla_unica",
+      "pregunta": "¿Dónde saco los permisos para exportar mi producto?",
+      "variantes": [
+        "¿qué permisos necesito para exportar?",
+        "¿dónde pido los permisos?",
+        "¿qué es la ventanilla única?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.ventanilla_unica.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Los permisos para exportar se piden en un solo lugar en línea. Mira cómo hacerlo.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "ventanilla_unica",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "ventanilla_unica"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "ventanilla_unica"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_declaracion_exportacion",
+      "pregunta": "¿Qué trámite hago en la aduana para que salga mi carga?",
+      "variantes": [
+        "¿qué es la DAE?",
+        "¿qué hago para que salga mi carga?",
+        "¿cómo declaro mi exportación?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.declaracion_exportacion.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Para que tu carga salga del país haces una declaración en la aduana. Aquí ves sus momentos.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "declaracion_exportacion",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "declaracion_exportacion"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "declaracion_exportacion"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_certificado_origen_ecuador",
+      "pregunta": "¿Cómo pruebo que mi producto es ecuatoriano para pagar menos arancel?",
+      "variantes": [
+        "¿cómo saco el certificado de origen?",
+        "¿dónde pido el certificado de origen?",
+        "¿qué es la declaración juramentada de origen?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.certificado_origen_ecuador.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "El certificado de origen prueba que tu producto es ecuatoriano. Varias entidades habilitadas lo emiten.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificado_origen_ecuador",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "proveedores",
+            "tema_id": "certificado_origen_ecuador",
+            "paso_orden": 4
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "certificado_origen_ecuador"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificado_origen_ecuador"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_registro_operador_agrocalidad",
+      "pregunta": "¿Tengo que registrarme en Agrocalidad para exportar?",
+      "variantes": [
+        "¿me tengo que registrar en Agrocalidad?",
+        "¿cómo me registro como operador en Agrocalidad?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.registro_operador_agrocalidad.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "quinua",
+          "arandanos",
+          "pitahaya",
+          "cacao"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Si exportas productos vegetales te registras en Agrocalidad. Mira cómo.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "registro_operador_agrocalidad",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "registro_operador_agrocalidad"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "registro_operador_agrocalidad"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_buenas_practicas_agricolas",
+      "pregunta": "¿Qué son las buenas prácticas agrícolas y las necesito?",
+      "variantes": [
+        "¿qué son las BPA?",
+        "¿cómo certifico mi finca en buenas prácticas?",
+        "¿qué es la libreta de campo?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.buenas_practicas_agricolas.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "quinua",
+          "arandanos",
+          "pitahaya",
+          "cacao"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Las buenas prácticas ordenan cómo trabajas tu finca. Aquí ves qué son y cómo certificarte.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "buenas_practicas_agricolas",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "certificaciones",
+            "tema_id": "buenas_practicas_agricolas"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "buenas_practicas_agricolas"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "buenas_practicas_agricolas"
+          }
+        ],
+        "avisos": [
+          "no_obligatoria"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_procesamiento_bpm",
+      "pregunta": "¿Qué necesito para vender mi producto procesado?",
+      "variantes": [
+        "¿qué necesito para procesar mi producto?",
+        "¿qué son las BPM?",
+        "¿cómo certifico mi planta?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.procesamiento_bpm.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "chocolate",
+          "snacks_procesados",
+          "quinua",
+          "cacao"
+        ],
+        "perfiles": [
+          "asociacion",
+          "tecnificado",
+          "empresa_exportadora"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Para vender un producto procesado tu planta sigue buenas prácticas de manufactura. Hay varios organismos que la inspeccionan.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "procesamiento_bpm",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "proveedores",
+            "tema_id": "procesamiento_bpm",
+            "paso_orden": 3
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "procesamiento_bpm"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "procesamiento_bpm"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_notificacion_sanitaria",
+      "pregunta": "¿Necesito notificación sanitaria si solo vendo afuera?",
+      "variantes": [
+        "¿necesito registro sanitario para exportar?",
+        "¿qué pide ARCSA para exportar?",
+        "¿qué es el certificado de libre venta?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.notificacion_sanitaria.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "chocolate",
+          "snacks_procesados",
+          "quinua",
+          "cacao"
+        ],
+        "perfiles": [
+          "asociacion",
+          "tecnificado",
+          "empresa_exportadora"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Depende de tu producto. Mira qué dice la norma y qué certificados sanitarios hay para exportar.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "notificacion_sanitaria",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "notificacion_sanitaria"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "notificacion_sanitaria"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_certificado_fitosanitario",
+      "pregunta": "¿Cómo pruebo que mi producto está libre de plagas?",
+      "variantes": [
+        "¿cómo saco el certificado fitosanitario?",
+        "¿cómo pido la inspección de Agrocalidad?",
+        "¿cómo demuestro que mi fruta no tiene plagas?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.certificado_fitosanitario.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "quinua",
+          "arandanos",
+          "pitahaya",
+          "cacao"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Agrocalidad revisa tu lote y certifica que está sano. Mira los pasos.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificado_fitosanitario",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "certificado_fitosanitario"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificado_fitosanitario"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_certificacion_organica",
+      "pregunta": "¿Cómo certifico que mi producto es orgánico?",
+      "variantes": [
+        "¿cómo me certifico orgánico?",
+        "¿quién certifica lo orgánico?",
+        "¿cuánto tiempo sin químicos para ser orgánico?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.certificacion_organica.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "La certificación orgánica la da una certificadora registrada. Hay varias registradas en Agrocalidad.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificacion_organica",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "proveedores",
+            "tema_id": "certificacion_organica",
+            "paso_orden": 3
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "certificacion_organica"
+          },
+          {
+            "tipo": "certificaciones",
+            "tema_id": "certificacion_organica"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificacion_organica"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos",
+          "no_obligatoria"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_sello_chakra",
+      "pregunta": "¿Qué es el sello Chakra y me sirve?",
+      "variantes": [
+        "¿qué es la chakra?",
+        "¿cómo obtengo el sello chakra?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.sello_chakra.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "cacao"
+        ],
+        "perfiles": [
+          "individual",
+          "asociacion"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Este sello es para el cacao de la chakra amazónica. Aquí ves qué es.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "sello_chakra",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "sello_chakra"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "sello_chakra"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_trazabilidad_digital",
+      "pregunta": "¿Cómo demuestro de dónde viene mi producto?",
+      "variantes": [
+        "¿qué es la trazabilidad?",
+        "¿cómo pruebo de dónde viene mi cacao?",
+        "¿para qué sirve el código QR?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.trazabilidad_digital.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "asociacion",
+          "tecnificado",
+          "empresa_exportadora"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "La trazabilidad te deja seguir tu producto desde la finca hasta el comprador.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "trazabilidad_digital",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "trazabilidad_digital"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "trazabilidad_digital"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_comercio_justo",
+      "pregunta": "¿Qué gano con el comercio justo?",
+      "variantes": [
+        "¿qué es el comercio justo?",
+        "¿cómo me certifico en Fairtrade?",
+        "¿qué es la prima de comercio justo?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.comercio_justo.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "asociacion"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "El comercio justo da un precio mínimo y una prima a organizaciones que cumplen sus reglas. Hay más de un sistema.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "comercio_justo",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "proveedores",
+            "tema_id": "comercio_justo",
+            "paso_orden": 2
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "comercio_justo"
+          },
+          {
+            "tipo": "certificaciones",
+            "tema_id": "comercio_justo"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "comercio_justo"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos",
+          "no_obligatoria"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_informacion_mercados",
+      "pregunta": "¿Dónde encuentro información del país al que quiero vender?",
+      "variantes": [
+        "¿dónde consigo información del mercado?",
+        "¿dónde veo precios de mi producto?",
+        "¿quién me da estudios de mercado?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.informacion_mercados.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Hay fuentes públicas y gratuitas con información de cada país. Aquí están.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "informacion_mercados",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "informacion_mercados"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "informacion_mercados"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_agente_aduana",
+      "pregunta": "¿Necesito un agente de aduana para exportar?",
+      "variantes": [
+        "¿tengo que contratar un agente de aduana?",
+        "¿puedo hacer el trámite de la aduana yo solo?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.agente_aduana.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "No siempre necesitas un agente. Si lo contratas, la aduana publica la lista oficial.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "agente_aduana",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "agente_aduana"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "agente_aduana"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_contactos_instituciones",
+      "pregunta": "¿A qué institución voy para cada trámite?",
+      "variantes": [
+        "¿a qué institución voy?",
+        "¿quién me ayuda con cada trámite?",
+        "¿qué hace cada institución?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.contactos_instituciones.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Cada trámite tiene su institución. Aquí ves cuál hace qué.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "contactos_instituciones",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "contactos_instituciones"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "contactos_instituciones"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_certificaciones_compradores",
+      "pregunta": "¿Qué certificaciones necesito para vender afuera?",
+      "variantes": [
+        "¿qué certificaciones necesito?",
+        "¿qué sellos piden los compradores?",
+        "¿es obligatorio certificarme?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.certificaciones_compradores.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Las certificaciones dependen de tu producto y de tu comprador. La mayoría son voluntarias.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificaciones_compradores",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "certificaciones",
+            "tema_id": "certificaciones_compradores"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "certificaciones_compradores"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificaciones_compradores"
+          }
+        ],
+        "avisos": [
+          "no_obligatoria"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_costos_produccion",
+      "pregunta": "¿Cómo sé si exportar me deja ganancia?",
+      "variantes": [
+        "¿cómo calculo mi costo de producción?",
+        "¿cómo sé si gano o pierdo?",
+        "¿me conviene exportar?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.costos_produccion.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Saber cuánto te cuesta producir te dice qué precio aceptar. Aquí ves cómo calcularlo.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "costos_produccion",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "costos_produccion"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "costos_produccion"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_consolidar_oferta",
+      "pregunta": "¿Cómo consigo el volumen que pide el comprador?",
+      "variantes": [
+        "no tengo suficiente producción para exportar",
+        "¿cómo junto producción con otros?",
+        "el comprador pide mucho volumen"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.consolidar_oferta.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "individual",
+          "asociacion"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Para llegar al volumen del comprador, los productores se juntan en una organización. Aquí ves cómo.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "consolidar_oferta",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "consolidar_oferta"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "consolidar_oferta"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_logistica_exportacion",
+      "pregunta": "¿Quién lleva mi carga hasta el comprador?",
+      "variantes": [
+        "¿cómo envío mi producto?",
+        "¿quién transporta mi carga afuera?",
+        "¿qué hago yo y qué contrato?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.logistica_exportacion.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Algunas cosas las puedes hacer tú y otras se contratan. Aquí ves cuáles.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "logistica_exportacion",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "logistica_exportacion"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "logistica_exportacion"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_canales_venta",
+      "pregunta": "¿A quién le vendo mi producto para exportarlo?",
+      "variantes": [
+        "¿a quién le vendo?",
+        "¿cómo encuentro compradores?",
+        "¿cómo consigo clientes afuera?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.canales_venta.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Hay varios caminos para vender afuera. Aquí ves cada uno.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "canales_venta",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "canales_venta"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "canales_venta"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_incoterms",
+      "pregunta": "¿Qué son FOB, CIF y los otros términos de venta?",
+      "variantes": [
+        "¿qué es FOB?",
+        "¿qué significa CIF?",
+        "¿qué son los incoterms?"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.incoterms.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Son reglas que dicen hasta dónde llevas tu carga y quién paga cada tramo.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "incoterms",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "incoterms"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "incoterms"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_financiamiento",
+      "pregunta": "¿Dónde consigo dinero para mi cosecha o mi exportación?",
+      "variantes": [
+        "¿hay préstamos para productores?",
+        "¿dónde me prestan plata?",
+        "¿cómo consigo un crédito?",
+        "necesito plata para la cosecha"
+      ],
+      "origen": "ficha_brechas",
+      "origen_ref": "brechas:temas.financiamiento.pregunta_productor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Para producir y exportar hay créditos de la banca pública. Compara antes de pedir.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "lineas_credito",
+            "tema_id": "financiamiento"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "financiamiento"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_credito_mujeres",
+      "pregunta": "¿Hay créditos para mujeres productoras?",
+      "variantes": [
+        "¿hay préstamos para mujeres?",
+        "crédito para mujeres del campo"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:temas.financiamiento",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "En la hoja de créditos ves para quién es cada línea de la banca pública.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "lineas_credito",
+            "tema_id": "financiamiento"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "financiamiento"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_credito_mejor",
+      "pregunta": "¿Qué banco me conviene más?",
+      "variantes": [
+        "¿cuál es el mejor crédito?",
+        "¿qué banco me recomiendas?",
+        "¿dónde me prestan más barato?",
+        "¿me conviene endeudarme?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:temas.financiamiento",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "No damos asesoría financiera ni recomendamos entidades. Compara tú las líneas de la banca pública y confirma en la agencia.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "lineas_credito",
+            "tema_id": "financiamiento"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "financiamiento"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_credito_tasa",
+      "pregunta": "¿Qué tasa de interés cobran por el crédito?",
+      "variantes": [
+        "¿cuánto es el interés?",
+        "¿a qué tasa prestan?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:lineas_credito.tasa",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "no_sabemos",
+        "texto_puente": "Eso aún no lo sabemos.",
+        "campos": [],
+        "destinos": [
+          {
+            "tipo": "lineas_credito",
+            "tema_id": "financiamiento"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "financiamiento"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_credito_requisitos",
+      "pregunta": "¿Qué me piden para un crédito?",
+      "variantes": [
+        "requisitos para un préstamo",
+        "¿qué papeles necesito para el crédito?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:temas.financiamiento",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Cada línea tiene sus requisitos. Los ves en la hoja de créditos.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento",
+            "campo": "requisitos"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "lineas_credito",
+            "tema_id": "financiamiento"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "financiamiento"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_costo_cert_origen",
+      "pregunta": "¿Cuánto cuesta el certificado de origen?",
+      "variantes": [
+        "precio del certificado de origen",
+        "¿cuánto cobran por el certificado de origen?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:temas.certificado_origen_ecuador.pasos",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "no_sabemos",
+        "texto_puente": "Eso aún no lo sabemos.",
+        "campos": [],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "certificado_origen_ecuador"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificado_origen_ecuador"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_precio_compra",
+      "pregunta": "¿A cuánto me compran el producto afuera?",
+      "variantes": [
+        "¿cuánto me pagan por mi cacao afuera?",
+        "¿cuál es el precio en el mercado?",
+        "precio de venta afuera",
+        "¿a cuánto está el quintal afuera?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:temas.informacion_mercados",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "no_sabemos",
+        "texto_puente": "Eso aún no lo sabemos.",
+        "campos": [],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "informacion_mercados"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "costos_produccion"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "informacion_mercados"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_agente_recomendado",
+      "pregunta": "¿Qué agente de aduana me recomiendas?",
+      "variantes": [
+        "dame un agente de aduana bueno",
+        "¿quién es el mejor agente de aduana?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:temas.agente_aduana",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "No recomendamos a ninguno. La aduana publica la lista oficial de agentes autorizados.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "agente_aduana",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "tema",
+            "tema_id": "agente_aduana"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "agente_aduana"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_certificadora_recomendada",
+      "pregunta": "¿Qué certificadora es la mejor?",
+      "variantes": [
+        "¿qué certificadora orgánica me recomiendas?",
+        "¿con quién me certifico?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "brechas:temas.certificacion_organica",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "No recomendamos a ninguna. Aquí están todas las registradas, para que compares.",
+        "campos": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificacion_organica",
+            "campo": "respuesta_corta"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "proveedores",
+            "tema_id": "certificacion_organica",
+            "paso_orden": 3
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "certificacion_organica"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "brechas",
+            "coleccion": "temas",
+            "id": "certificacion_organica"
+          }
+        ],
+        "avisos": [
+          "no_recomendamos"
+        ]
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_arancel",
+      "pregunta": "¿Cuánto arancel paga mi producto?",
+      "variantes": [
+        "¿cuánto paga mi producto en ese país?",
+        "¿cuánto me cobran de impuesto para entrar?",
+        "¿cuánto paga mi cacao en China?",
+        "arancel de mi producto"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:productos.lineas_arancelarias",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "producto",
+        "mercado",
+        "presentacion"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto es lo que paga tu producto al entrar a ese país según el tratado.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "productos",
+            "campo": "lineas_arancelarias"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "pestana",
+            "pestana": "cuanto_paga"
+          },
+          {
+            "tipo": "comparar_mercados"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "productos"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_donde_vender",
+      "pregunta": "¿En qué país me conviene vender?",
+      "variantes": [
+        "¿dónde me conviene vender?",
+        "¿qué mercado es mejor para mi producto?",
+        "¿a qué país vendo?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:comparar_mercados",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "producto"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Compara lo que paga tu producto en los cinco mercados del proyecto.",
+        "campos": [],
+        "destinos": [
+          {
+            "tipo": "comparar_mercados"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "productos"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_tratado_vigente",
+      "pregunta": "¿Ya puedo usar el tratado?",
+      "variantes": [
+        "¿el tratado ya está vigente?",
+        "¿ya rige el acuerdo?",
+        "¿cuándo entra en vigor el tratado?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:tratado.aviso_estado",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el estado del tratado con ese país.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "tratado",
+            "campo": "aviso_estado"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "pestana",
+            "pestana": "cuanto_paga"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "tratado"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_regla_origen",
+      "pregunta": "¿Qué regla de origen tiene que cumplir mi producto?",
+      "variantes": [
+        "¿cuándo mi producto cuenta como ecuatoriano?",
+        "regla de origen de mi producto"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:productos.regla_origen_especifica",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "producto",
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esta es la regla que tu producto cumple para pagar el arancel del tratado.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "productos",
+            "campo": "regla_origen_especifica"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "pestana",
+            "pestana": "que_cumplir",
+            "ancla": "reglas_origen"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "productos"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_prueba_origen_tratado",
+      "pregunta": "¿Qué prueba de origen pide el tratado?",
+      "variantes": [
+        "¿quién emite el certificado de origen del tratado?",
+        "¿cuánto dura el certificado de origen?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:uso_del_tratado.certificacion_origen",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado sobre cómo pruebas el origen.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado",
+            "campo": "certificacion_origen"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "pestana",
+            "pestana": "tramites",
+            "ancla": "certificacion_origen"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "certificado_origen_ecuador"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_sanitarias_tratado",
+      "pregunta": "¿Qué dice el tratado sobre requisitos sanitarios?",
+      "variantes": [
+        "medidas sanitarias del tratado",
+        "requisitos sanitarios del país"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:uso_del_tratado.medidas_sanitarias_fitosanitarias",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado sobre sanidad.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado",
+            "campo": "medidas_sanitarias_fitosanitarias"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "pestana",
+            "pestana": "que_cumplir",
+            "ancla": "medidas_sanitarias"
+          },
+          {
+            "tipo": "tema",
+            "tema_id": "certificado_fitosanitario"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_etiquetado_tratado",
+      "pregunta": "¿Qué dice el tratado sobre etiquetas y normas técnicas?",
+      "variantes": [
+        "¿cómo tiene que ser la etiqueta?",
+        "normas técnicas del tratado"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:uso_del_tratado.normas_tecnicas_etiquetado",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado sobre normas técnicas y etiquetado.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado",
+            "campo": "normas_tecnicas_etiquetado"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "pestana",
+            "pestana": "que_cumplir",
+            "ancla": "normas_tecnicas"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_pasos_tratado",
+      "pregunta": "¿Qué pasos sigo para exportar con el tratado?",
+      "variantes": [
+        "¿cómo exporto usando el tratado?",
+        "pasos para usar el tratado"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:uso_del_tratado.pasos_para_exportar",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Estos son los pasos para usar el tratado. Lo que necesitas en Ecuador está en Mi ruta.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado",
+            "campo": "pasos_para_exportar"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "pestana",
+            "pestana": "tramites",
+            "ancla": "pasos_para_exportar"
+          },
+          {
+            "tipo": "mi_ruta"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "uso_del_tratado"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_muestras_sin_valor",
+      "pregunta": "¿Puedo enviar muestras sin pagar arancel?",
+      "variantes": [
+        "¿las muestras pagan arancel?",
+        "quiero mandar muestras a un comprador"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.muestras_sin_valor",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "muestras_sin_valor"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "muestras_sin_valor"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "muestras_sin_valor"
+          },
+          {
+            "tipo": "situacion",
+            "id": "muestras_feria"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "muestras_sin_valor"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_admision_temporal",
+      "pregunta": "¿Puedo llevar mi producto a una feria sin pagar arancel?",
+      "variantes": [
+        "¿pago arancel por llevar producto a una feria?",
+        "llevar producto a exhibir"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.admision_temporal",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "admision_temporal"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "admision_temporal"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "admision_temporal"
+          },
+          {
+            "tipo": "situacion",
+            "id": "muestras_feria"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "admision_temporal"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_certificado_retroactivo_o_copia",
+      "pregunta": "¿Qué hago si el certificado de origen sale tarde o lo pierdo?",
+      "variantes": [
+        "se me pasó el certificado de origen",
+        "perdí el certificado de origen"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.certificado_retroactivo_o_copia",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "certificado_retroactivo_o_copia"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "certificado_retroactivo_o_copia"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "certificado_retroactivo_o_copia"
+          },
+          {
+            "tipo": "situacion",
+            "id": "certificado"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "certificado_retroactivo_o_copia"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_reembolso_sin_certificado",
+      "pregunta": "¿Puedo recuperar el arancel si no tenía el certificado?",
+      "variantes": [
+        "pagué arancel porque no tenía el certificado",
+        "devolución del arancel"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.reembolso_sin_certificado",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "reembolso_sin_certificado"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "reembolso_sin_certificado"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "reembolso_sin_certificado"
+          },
+          {
+            "tipo": "situacion",
+            "id": "certificado"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "reembolso_sin_certificado"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_despacho_perecederos",
+      "pregunta": "¿Mi fruta fresca sale más rápido de la aduana?",
+      "variantes": [
+        "despacho rápido para productos perecibles",
+        "mi producto se daña si se demora en aduana"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.despacho_perecederos",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "despacho_perecederos"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "despacho_perecederos"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "despacho_perecederos"
+          },
+          {
+            "tipo": "situacion",
+            "id": "aduana"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "despacho_perecederos"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_resoluciones_anticipadas",
+      "pregunta": "¿Puedo preguntar a la aduana antes de exportar?",
+      "variantes": [
+        "consulta previa a la aduana",
+        "quiero saber antes cómo me clasifican"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.resoluciones_anticipadas",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "resoluciones_anticipadas"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "resoluciones_anticipadas"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "resoluciones_anticipadas"
+          },
+          {
+            "tipo": "situacion",
+            "id": "preguntar_antes"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "resoluciones_anticipadas"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_revision_apelacion",
+      "pregunta": "¿Puedo reclamar una decisión de la aduana?",
+      "variantes": [
+        "la aduana me rechazó, ¿qué hago?",
+        "¿cómo apelo a la aduana?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.revision_apelacion",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "revision_apelacion"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "revision_apelacion"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "revision_apelacion"
+          },
+          {
+            "tipo": "situacion",
+            "id": "problema"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "revision_apelacion"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_retencion_por_norma_tecnica",
+      "pregunta": "Me retuvieron la carga por una norma, ¿qué hago?",
+      "variantes": [
+        "retuvieron mi producto en destino",
+        "detuvieron mi carga"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.retencion_por_norma_tecnica",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "retencion_por_norma_tecnica"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "retencion_por_norma_tecnica"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "retencion_por_norma_tecnica"
+          },
+          {
+            "tipo": "situacion",
+            "id": "problema"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "retencion_por_norma_tecnica"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_consultas_tecnicas_sanitarias",
+      "pregunta": "Tengo un problema sanitario con mi carga, ¿a quién acudo?",
+      "variantes": [
+        "problema sanitario en destino",
+        "me rechazaron por sanidad"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.consultas_tecnicas_sanitarias",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "consultas_tecnicas_sanitarias"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "consultas_tecnicas_sanitarias"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "consultas_tecnicas_sanitarias"
+          },
+          {
+            "tipo": "situacion",
+            "id": "problema"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "consultas_tecnicas_sanitarias"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_apoyo_pymes",
+      "pregunta": "¿El tratado tiene apoyo para pequeños productores?",
+      "variantes": [
+        "¿hay ayuda para pymes en el tratado?",
+        "apoyo para pequeños"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.apoyo_pymes",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "apoyo_pymes"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "apoyo_pymes"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "apoyo_pymes"
+          },
+          {
+            "tipo": "situacion",
+            "id": "apoyo"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "apoyo_pymes"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_cooperacion_agricola",
+      "pregunta": "¿El tratado trae cooperación agrícola?",
+      "variantes": [
+        "capacitación agrícola del tratado",
+        "cooperación para mejorar mi producción"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.cooperacion_agricola",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "cooperacion_agricola"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "cooperacion_agricola"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "cooperacion_agricola"
+          },
+          {
+            "tipo": "situacion",
+            "id": "apoyo"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "cooperacion_agricola"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_aceleracion_desgravacion",
+      "pregunta": "¿El arancel puede bajar más rápido?",
+      "variantes": [
+        "¿pueden adelantar la rebaja del arancel?",
+        "rebaja más rápida"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.aceleracion_desgravacion",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "aceleracion_desgravacion"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "aceleracion_desgravacion"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "aceleracion_desgravacion"
+          },
+          {
+            "tipo": "situacion",
+            "id": "menos_arancel"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "aceleracion_desgravacion"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_arancel_general_mas_bajo",
+      "pregunta": "¿Qué pasa si el país baja su arancel general?",
+      "variantes": [
+        "si bajan el arancel para todos, ¿cuál pago?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.arancel_general_mas_bajo",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "arancel_general_mas_bajo"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "arancel_general_mas_bajo"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "arancel_general_mas_bajo"
+          },
+          {
+            "tipo": "situacion",
+            "id": "menos_arancel"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "arancel_general_mas_bajo"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_empaque_y_origen",
+      "pregunta": "¿El empaque cuenta para el origen?",
+      "variantes": [
+        "¿importa de dónde es el empaque?",
+        "empaque importado y origen"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.empaque_y_origen",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "empaque_y_origen"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "empaque_y_origen"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "empaque_y_origen"
+          },
+          {
+            "tipo": "situacion",
+            "id": "preguntar_antes"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "empaque_y_origen"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_plazo_nuevas_normas",
+      "pregunta": "¿Tengo tiempo para adaptarme si cambian las normas?",
+      "variantes": [
+        "si cambian las normas técnicas, ¿qué pasa?"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.plazo_nuevas_normas",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "plazo_nuevas_normas"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "plazo_nuevas_normas"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "plazo_nuevas_normas"
+          },
+          {
+            "tipo": "situacion",
+            "id": "preguntar_antes"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "plazo_nuevas_normas"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    },
+    {
+      "id": "bp_ben_comercio_sin_papeles",
+      "pregunta": "¿Puedo usar documentos electrónicos en vez de papel?",
+      "variantes": [
+        "documentos digitales en la aduana",
+        "trámites sin papel"
+      ],
+      "origen": "redactada_por_el_equipo",
+      "origen_ref": "tratados:beneficios_practicos.comercio_sin_papeles",
+      "aplica_a": {
+        "productos": [
+          "todos"
+        ],
+        "perfiles": [
+          "todos"
+        ],
+        "mercados": [
+          "todos"
+        ]
+      },
+      "requiere": [
+        "mercado"
+      ],
+      "respuesta": {
+        "tipo": "respuesta",
+        "texto_puente": "Esto dice el tratado con ese país. También puedes compararlo en los cinco mercados.",
+        "campos": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "campo": "texto_sencillo",
+            "id": "comercio_sin_papeles"
+          }
+        ],
+        "destinos": [
+          {
+            "tipo": "beneficio",
+            "tema": "comercio_sin_papeles"
+          },
+          {
+            "tipo": "comparar_beneficio",
+            "tema": "comercio_sin_papeles"
+          },
+          {
+            "tipo": "situacion",
+            "id": "aduana"
+          }
+        ],
+        "citas": [
+          {
+            "fuente": "tratados",
+            "seccion": "beneficios_practicos",
+            "id": "comercio_sin_papeles"
+          }
+        ],
+        "avisos": []
+      },
+      "estado": "por_revisar",
+      "revisado_por": null,
+      "fecha_revision": null
+    }
+  ]
+}
