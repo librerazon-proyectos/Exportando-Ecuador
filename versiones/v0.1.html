@@ -1,0 +1,359 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div id="banda-archivo" role="note" style="position:sticky;top:0;z-index:50;background:#173954;color:#fff;font:600 13px/1.35 system-ui,sans-serif;padding:8px 16px;text-align:center">Versión archivada v0.1 · 5 oct 2026 · Prototipo inicial. No es la versión actual: para volver, usa “Atrás”.</div>
+
+<title>[v0.1] Exportando Ecuador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: app de una columna pensada para celular; barra de producto → mercados → tres capas del stack (Comercial, Operatividad, Formalidad) → beneficios prácticos */
+:root{
+  --bg:#eef4f4; --surface:#ffffff; --surface-2:#e2eced; --ink:#14323a; --muted:#56717a; --line:#cddcde;
+  --teal:#11809a; --teal-ink:#ffffff; --teal-soft:#a3c4c9;
+  --ok:#1f8a5b; --ok-soft:#dcf1e6; --warn:#b56b00; --warn-soft:#fdecc8; --bad:#c8402c; --bad-soft:#fbe0da;
+  --amber:#ffa600;
+  --f-display:"Advent Pro","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1a1d; --surface:#132529; --surface-2:#1b3237; --ink:#e2eef0; --muted:#97b2b8; --line:#28444a;
+  --teal:#3db3cc; --teal-ink:#06222a; --teal-soft:#2d5961;
+  --ok:#5fd29b; --ok-soft:#143a2a; --warn:#ffc35c; --warn-soft:#3d2e10; --bad:#ff8a73; --bad-soft:#41201a;
+  --amber:#ffb733; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1a1d; --surface:#132529; --surface-2:#1b3237; --ink:#e2eef0; --muted:#97b2b8; --line:#28444a;
+  --teal:#3db3cc; --teal-ink:#06222a; --teal-soft:#2d5961;
+  --ok:#5fd29b; --ok-soft:#143a2a; --warn:#ffc35c; --warn-soft:#3d2e10; --bad:#ff8a73; --bad-soft:#41201a;
+  --amber:#ffb733; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:0 48px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:.01em;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 10px}
+.brand{display:flex;flex-direction:column}
+.brand small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.brand h1{font-size:28px;line-height:1.05;color:var(--teal)}
+.proto{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:999px;white-space:nowrap}
+
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:18px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.chip .tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-left:4px}
+
+.markets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mk{border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 8px;text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mk b{font-size:13px;line-height:1.2}
+.mk span{font-size:11px;color:var(--muted);line-height:1.25}
+.mk[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.mk:disabled{cursor:default;opacity:.62}
+.mk .pend{color:var(--warn);font-weight:600}
+@media (max-width:560px){.markets{grid-template-columns:repeat(2,minmax(0,1fr))}.mk:first-child{grid-column:1/-1}}
+
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.hero h2{font-size:26px;line-height:1.1}
+.hero p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)}
+
+.layers{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:14px 10px}
+.ly{border:none;background:var(--surface-2);padding:10px 6px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.ly small{font-weight:500;font-size:10.5px;color:var(--muted);text-align:center;line-height:1.2}
+.ly[aria-selected="true"]{background:var(--teal);color:var(--teal-ink)}
+.ly[aria-selected="true"] small{color:inherit;opacity:.85}
+@media (max-width:480px){.ly small{display:none}}
+
+.panel{display:flex;flex-direction:column;gap:12px}
+.intro{color:var(--muted);margin:0 0 2px;max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.card h3{font-size:20px;line-height:1.15}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.code{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nums{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.from{font-size:13px;color:var(--muted)}
+.from s{font-weight:600}
+.cal{font-size:13.5px;margin:6px 0 0}
+.chart{margin-top:12px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:300px;height:auto}
+.src{font-size:11.5px;color:var(--muted);margin-top:10px}
+.note{font-size:12px;color:var(--warn);margin-top:6px}
+
+.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.list li{max-width:64ch}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.fact{background:var(--surface-2);border-radius:10px;padding:10px}
+.fact b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact span{font-weight:600}
+.gap{border-left:4px solid var(--amber);background:var(--surface)}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:700;color:var(--teal)}
+details[open] summary::after{content:"–"}
+details .in{padding:0 16px 14px}
+.bp{display:flex;flex-direction:column;gap:12px}
+.bp div p{margin:2px 0 0;color:var(--ink)}
+.bp b{font-size:14.5px}
+.brecha{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--teal)}
+
+.foot{margin-top:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:no-preference){.panel{animation:fade .25s ease}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><small>Exportando Ecuador · Tratados comerciales</small><h1>¿Cuánto paga mi producto?</h1></div>
+    <span class="proto">Prototipo</span>
+  </header>
+
+  <div class="label" id="lbl-prod">1. Elija su producto</div>
+  <div class="chips" role="group" aria-labelledby="lbl-prod" id="productos"></div>
+
+  <div class="label" id="lbl-mk">2. Elija el mercado</div>
+  <div class="markets" role="group" aria-labelledby="lbl-mk" id="mercados"></div>
+
+  <section class="hero" id="hero" aria-live="polite"></section>
+
+  <nav class="layers" role="tablist" aria-label="Capas de información" id="capas"></nav>
+  <section id="panel" class="panel"></section>
+
+  <footer class="foot">
+    <span><b>Prototipo.</b> Aranceles y reglas de origen leídos del texto oficial del TLC Ecuador–China (Anexo 2, lista de China; Anexo 4). Los textos en lenguaje sencillo se redactaron para este prototipo y deben validarse.</span>
+    <span>Los años se cuentan desde la entrada en vigor del acuerdo. Desde el año 2, cada rebaja empieza el 1 de enero.</span>
+    <span>Canadá, Costa Rica, Corea del Sur y Emiratos Árabes Unidos se agregarán cuando se procesen sus textos oficiales.</span>
+  </footer>
+</div>
+
+<script>
+const LINEAS = {"arandanos": [{"nombre": "Arándano fresco", "codigo": "0810.4000", "desc": "Arándanos, arándanos y otras frutas del género Vaccinium", "base": "30", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 750, "pag": 128, "nota": ""}, {"nombre": "Arándano congelado", "codigo": "0811.9090", "desc": "Otro", "base": "30", "cat": "A17", "anios": ["28,2", "26,5", "24,7", "22,9", "21,2", "19,4", "17,6", "15,9", "14,1", "12,4", "10,6", "8,8", "7,1", "5,3", "3,5", "1,8", "0", "0", "0", "0"], "no": 765, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Arándano deshidratado", "codigo": "0813.4090", "desc": "Otro", "base": "25", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 775, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}], "pitahaya": [{"nombre": "Pitahaya fresca", "codigo": "0810.9080", "desc": "fruta del dragón", "base": "20", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 760, "pag": 128, "nota": ""}, {"nombre": "Pitahaya congelada o pulpa", "codigo": "0811.9090", "desc": "Otro", "base": "30", "cat": "A17", "anios": ["28,2", "26,5", "24,7", "22,9", "21,2", "19,4", "17,6", "15,9", "14,1", "12,4", "10,6", "8,8", "7,1", "5,3", "3,5", "1,8", "0", "0", "0", "0"], "no": 765, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Pitahaya deshidratada", "codigo": "0813.4090", "desc": "Otro", "base": "25", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 775, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}], "quinua": [{"nombre": "Quinua en grano", "codigo": "1008.5090", "desc": "Otro", "base": "3", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 859, "pag": 131, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Harina de quinua", "codigo": "1102.9090", "desc": "Otro", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 868, "pag": 131, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Hojuelas de quinua", "codigo": "1104.1990", "desc": "Otro", "base": "20", "cat": "E", "anios": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E"], "no": 879, "pag": 132, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Quinua perlada o trabajada", "codigo": "1104.2990", "desc": "Otro", "base": "20", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 883, "pag": 132, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Quinua inflada o tostada", "codigo": "1904.1000", "desc": "Alimentos preparados obtenidos por inflado o tostado de cereales o productos de cereales", "base": "10", "cat": "A15", "anios": ["9,3", "8,7", "8", "7,3", "6,7", "6", "5,3", "4,7", "4", "3,3", "2,7", "2", "1,3", "0,7", "0", "0", "0", "0", "0", "0"], "no": 1211, "pag": 142, "nota": ""}], "cacao": [{"nombre": "Cacao en grano", "codigo": "1801.0000", "desc": "Granos de cacao, enteros o partidos, crudos o tostados", "base": "8", "cat": "A5", "anios": ["6,4", "4,8", "3,2", "1,6", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1187, "pag": 141, "nota": ""}, {"nombre": "Pasta o licor de cacao", "codigo": "1803.1000", "desc": "No desgrasado", "base": "10", "cat": "A5", "anios": ["8", "6", "4", "2", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1189, "pag": 141, "nota": ""}, {"nombre": "Manteca de cacao", "codigo": "1804.0000", "desc": "Manteca de cacao, grasa y aceite", "base": "22", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1191, "pag": 141, "nota": ""}, {"nombre": "Cacao en polvo sin azúcar", "codigo": "1805.0000", "desc": "Cacao en polvo, sin azúcar añadido ni otro edulcorante", "base": "15", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1192, "pag": 141, "nota": ""}], "chocolate": [{"nombre": "Chocolate en barra sin relleno", "codigo": "1806.3200", "desc": "No lleno", "base": "10", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1196, "pag": 141, "nota": ""}, {"nombre": "Chocolate en barra relleno", "codigo": "1806.3100", "desc": "Los demás, en bloques, losas o barras: --Relleno", "base": "8", "cat": "A10", "anios": ["7,2", "6,4", "5,6", "4,8", "4", "3,2", "2,4", "1,6", "0,8", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1195, "pag": 141, "nota": ""}, {"nombre": "Bombones y demás chocolates", "codigo": "1806.9000", "desc": "Otro", "base": "8", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1197, "pag": 141, "nota": ""}, {"nombre": "Cacao en polvo con azúcar", "codigo": "1806.1000", "desc": "Cacao en polvo, con adición de azúcar u otro edulcorante", "base": "10", "cat": "E", "anios": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E"], "no": 1193, "pag": 141, "nota": ""}], "snacks_procesados": [{"nombre": "Chips de papa", "codigo": "2005.2000", "desc": "Patatas", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1237, "pag": 143, "nota": ""}, {"nombre": "Chips de plátano y snacks de fruta", "codigo": "2008.9990", "desc": "Otro", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1296, "pag": 145, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Maní tostado", "codigo": "2008.1120", "desc": "Cacahuetes tostados", "base": "5", "cat": "A5", "anios": ["4", "3", "2", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1265, "pag": 144, "nota": ""}, {"nombre": "Mezclas de frutos secos y semillas", "codigo": "2008.1999", "desc": "Otro", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1272, "pag": 144, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Extruidos e inflados de cereales", "codigo": "1904.1000", "desc": "Alimentos preparados obtenidos por inflado o tostado de cereales o productos de cereales", "base": "10", "cat": "A15", "anios": ["9,3", "8,7", "8", "7,3", "6,7", "6", "5,3", "4,7", "4", "3,3", "2,7", "2", "1,3", "0,7", "0", "0", "0", "0", "0", "0"], "no": 1211, "pag": 142, "nota": ""}, {"nombre": "Granola y barras de cereal", "codigo": "1904.2000", "desc": "Preparaciones alimenticias obtenidas a partir de copos de cereales sin tostar o de mezclas de copos de cereales sin tostar y copos de cereales tostados o cereales hinchados", "base": "10", "cat": "A15", "anios": ["9,3", "8,7", "8", "7,3", "6,7", "6", "5,3", "4,7", "4", "3,3", "2,7", "2", "1,3", "0,7", "0", "0", "0", "0", "0", "0"], "no": 1212, "pag": 142, "nota": ""}, {"nombre": "Galletas dulces", "codigo": "1905.3100", "desc": "Galletas dulces; gofres y barquillos: --Galletas dulces", "base": "10", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1217, "pag": 142, "nota": ""}, {"nombre": "Fruta deshidratada", "codigo": "0813.4090", "desc": "Otro", "base": "25", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 775, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}]};
+
+const PRODUCTOS = [
+  {id:"quinua", nombre:"Quinua"}, {id:"arandanos", nombre:"Arándano"}, {id:"pitahaya", nombre:"Pitahaya"},
+  {id:"chocolate", nombre:"Chocolate"}, {id:"snacks_procesados", nombre:"Snacks"}, {id:"cacao", nombre:"Cacao"}
+];
+const MERCADOS = [
+  {id:"china", nombre:"China", listo:true},
+  {id:"canada", nombre:"Canadá"}, {id:"costa_rica", nombre:"Costa Rica"},
+  {id:"corea", nombre:"Corea del Sur"}, {id:"eau", nombre:"Emiratos Árabes", pend:true}
+];
+const CAPAS = [
+  {id:"comercial", nombre:"Comercial", sub:"Cuánto paga"},
+  {id:"operatividad", nombre:"Operatividad", sub:"Qué cumplir"},
+  {id:"formalidad", nombre:"Formalidad", sub:"Trámites"},
+  {id:"mas", nombre:"Más beneficios", sub:"Para profundizar"}
+];
+
+/* Regla de origen por presentación (Anexo 4 y Cap. 4 del TLC Ecuador–China) */
+const ORIGEN = [
+  {p:["0810.4","0810.9"], t:"Si la fruta fue cultivada y cosechada en Ecuador, ya cuenta como ecuatoriana.", c:"Art. 4.3 (c), p. 20; Anexo 4, cap. 08, p. 710"},
+  {p:["0811.9","0813.4"], t:"La fruta que usted congela o deshidrata tiene que ser ecuatoriana. Si compra fruta de otro país y la procesa aquí, no califica.", c:"Anexo 4, cap. 08 (cambio de capítulo), p. 710"},
+  {p:["1008.5"], t:"La quinua tiene que ser cultivada y cosechada en Ecuador.", c:"Anexo 4, cap. 10 (enteramente obtenida), p. 710"},
+  {p:["1102.9"], t:"Con quinua ecuatoriana, cumple. Si usa grano importado, consulte antes: la regla es técnica y moler no basta para dar origen.", c:"Anexo 4, 1102.90, p. 710; Art. 4.7 (k), p. 22", rev:true},
+  {p:["1104.1","1104.2"], t:"El grano tiene que ser ecuatoriano. La regla no acepta grano importado.", c:"Anexo 4, 1104.19 y 1104.29, págs. 710-711"},
+  {p:["1904."], t:"Puede usar cereales importados si los transforma en Ecuador en un producto inflado, tostado o en granola.", c:"Anexo 4, 19.04 (cambio de capítulo), p. 714"},
+  {p:["1905."], t:"Puede usar harinas e insumos importados si elabora la galleta en Ecuador.", c:"Anexo 4, 19.05 (cambio de capítulo), p. 714"},
+  {p:["1801."], t:"El cacao en grano tiene que ser cultivado en Ecuador.", c:"Anexo 4, 18.01, p. 714; Art. 4.3 (c)"},
+  {p:["1803.","1804.","1805."], t:"Tiene que elaborarse con cacao ecuatoriano. Si usa grano importado, no califica.", c:"Anexo 4, 18.03 a 18.05 (cambio de capítulo), p. 714"},
+  {p:["1806."], t:"Puede usar azúcar, leche en polvo u otros insumos importados, siempre que los transforme en chocolate en Ecuador.", c:"Anexo 4, 18.06 (cambio de partida), p. 714"},
+  {p:["2005.","2008."], t:"Puede usar materia prima importada de otro tipo (por ejemplo papa, plátano o maní en grano) si la transforma en Ecuador en el snack.", c:"Anexo 4, cap. 20 (cambio de capítulo), p. 715"}
+];
+const origenDe = cod => ORIGEN.find(o => o.p.some(x => cod.startsWith(x)));
+
+const ALERTAS = {
+  arandanos:["El arándano congelado baja muy despacio: paga 0% recién desde el año 17."],
+  pitahaya:["La pitahaya tiene línea propia en China (“fruta del dragón”).","La pitahaya congelada baja muy despacio: paga 0% recién desde el año 17."],
+  quinua:["Las hojuelas de quinua no tienen rebaja: siguen pagando 20%.","La quinua inflada o tostada llega a 0% en el año 15."],
+  chocolate:["El cacao en polvo con azúcar no tiene rebaja. El cacao en polvo sin azúcar paga 0% desde el inicio.","El chocolate relleno paga 0% recién desde el año 10."],
+  snacks_procesados:["Los extruidos y la granola llegan a 0% en el año 15.","El maní tostado llega a 0% en el año 5."],
+  cacao:["El cacao en grano y la pasta de cacao llegan a 0% en el año 5. La manteca y el cacao en polvo, desde el inicio."]
+};
+const FRESCO = ["0810.4","0810.9"];
+
+const BENEFICIOS = [
+  {g:"comercial", t:"Si China baja su arancel general, a usted se le aplica el más bajo", d:"Si China rebaja el arancel para todos los países por debajo de lo que fija el tratado, usted paga el menor.", c:"Art. 3.4.4, p. 10"},
+  {g:"comercial", t:"Las rebajas se pueden adelantar", d:"Los dos países pueden acordar acelerar el calendario, y cada uno puede adelantarlo por su cuenta.", c:"Art. 3.4.5 a 3.4.7, p. 10"},
+  {g:"comercial", t:"Sus muestras entran sin arancel", d:"Las muestras sin valor comercial que envíe a compradores en China no pagan arancel.", c:"Art. 3.9, p. 14"},
+  {g:"comercial", t:"Productos para ferias, sin arancel", d:"Lo que lleve para exhibir en ferias o eventos entra temporalmente sin pagar arancel. No lo puede vender allá y la aduana puede pedir una garantía.", c:"Art. 3.8, págs. 13-14"},
+  {g:"comercial", t:"Apoyo a pequeñas y medianas empresas", d:"Los países cooperarán para apoyar a nuevas PYMEs exportadoras y su participación en ferias y misiones comerciales.", c:"Art. 16.6, págs. 92-93"},
+  {g:"operatividad", t:"Despacho rápido de productos perecederos", d:"Si su fruta cumple todos los requisitos, la aduana china debe despacharla en el menor tiempo posible.", c:"Art. 5.12.5, p. 35"},
+  {g:"operatividad", t:"El empaque no afecta el origen", d:"Los envases de venta y los contenedores no cuentan para saber si su producto es ecuatoriano, aunque sean importados.", c:"Art. 4.10, págs. 23-24"},
+  {g:"operatividad", t:"Si retienen su producto por una norma técnica, deben decirle por qué", d:"China tiene que avisar sin demora al importador la razón de la retención.", c:"Art. 8.7, p. 51"},
+  {g:"operatividad", t:"Tiempo para adaptarse a normas nuevas", d:"Un reglamento técnico nuevo debe publicarse al menos 6 meses antes de aplicarse.", c:"Art. 8.8, p. 52"},
+  {g:"operatividad", t:"Un canal para resolver problemas sanitarios", d:"Si una medida sanitaria frena su producto, Ecuador puede pedir consultas técnicas, que deben hacerse dentro de 30 días hábiles.", c:"Art. 7.12, págs. 47-48"},
+  {g:"operatividad", t:"Cooperación para la pequeña agricultura", d:"Transferencia de tecnología, buenas prácticas agrícolas y asociatividad.", c:"Art. 16.4, p. 90"},
+  {g:"formalidad", t:"Sin cargos consulares", d:"China no puede exigirle trámites ni cobros consulares para importar su producto.", c:"Art. 3.7.2, p. 13"},
+  {g:"formalidad", t:"Si el certificado no llega a tiempo, no pierde el beneficio", d:"Su comprador paga el arancel normal o deja una garantía, y luego pide la devolución al presentar el certificado.", c:"Arts. 4.16 y 4.17, p. 27"},
+  {g:"formalidad", t:"Consulta previa a la aduana china", d:"Su comprador puede preguntar oficialmente el código o el origen antes de exportar. Respuesta en máximo 90 días.", c:"Art. 5.8, págs. 33-34"},
+  {g:"formalidad", t:"Puede apelar", d:"Si la aduana toma una decisión que lo perjudica, hay derecho a revisión administrativa y judicial.", c:"Art. 5.9, p. 34"},
+  {g:"formalidad", t:"Documentos digitales", d:"Los países se esforzarán por aceptar documentos electrónicos y crear una ventanilla única.", c:"Art. 10.8, págs. 61-62"},
+  {g:"formalidad", t:"Quién puede reclamar", d:"Usted no puede demandar directamente con base en el tratado. El reclamo lo hace el Estado ecuatoriano.", c:"Art. 13.19, p. 83"}
+];
+
+/* ---------- utilidades ---------- */
+const num = v => v === "E" ? null : parseFloat(String(v).replace(",", "."));
+const fmt = n => (Math.round(n * 10) / 10).toString().replace(".", ",") + "%";
+function estado(l){
+  if (l.cat === "E") return {cls:"p-bad", txt:"Sin rebaja", cero:null};
+  if (l.cat === "A0") return {cls:"p-ok", txt:"0% desde el inicio", cero:1};
+  const i = l.anios.findIndex(v => num(v) === 0);
+  return {cls:"p-warn", txt:`0% en el año ${i + 1}`, cero:i + 1};
+}
+function calendario(l){
+  const b = num(l.base), e = estado(l);
+  if (l.cat === "E") return `Sigue pagando ${fmt(b)}. Este producto quedó fuera de la rebaja.`;
+  if (l.cat === "A0") return `Antes pagaba ${fmt(b)}. Desde que el acuerdo entra en vigor, paga 0%.`;
+  return `Baja de ${fmt(b)} a 0% en ${e.cero} cortes anuales iguales. El año 1 paga ${fmt(num(l.anios[0]))}.`;
+}
+const el = (tag, attrs = {}, html = "") => { const n = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); n.innerHTML = html; return n; };
+
+function grafico(l){
+  const b = num(l.base); const W = 600, H = 120, padL = 34, padR = 8, padT = 10, padB = 22;
+  const iw = W - padL - padR, ih = H - padT - padB, n = 20, bw = iw / n;
+  const vals = l.anios.map(v => v === "E" ? b : num(v));
+  const color = l.cat === "E" ? "var(--bad)" : (l.cat === "A0" ? "var(--ok)" : "var(--warn)");
+  const y = v => padT + ih - (v / b) * ih;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Arancel por año, del año 1 al 20">`;
+  s += `<line x1="${padL}" x2="${W - padR}" y1="${y(b)}" y2="${y(b)}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+  s += `<text x="${padL - 6}" y="${y(b) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(b)}</text>`;
+  s += `<line x1="${padL}" x2="${W - padR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
+  s += `<text x="${padL - 6}" y="${y(0) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">0%</text>`;
+  vals.forEach((v, i) => {
+    const h = Math.max((v / b) * ih, v > 0 ? 1.5 : 0);
+    s += `<rect x="${padL + i * bw + 2}" y="${padT + ih - h}" width="${bw - 4}" height="${h}" rx="2" fill="${color}"><title>Año ${i + 1}: ${v === null ? "—" : fmt(v)}</title></rect>`;
+    if (v === 0) s += `<rect x="${padL + i * bw + 2}" y="${padT + ih - 2}" width="${bw - 4}" height="2" fill="var(--ok)" opacity=".5"/>`;
+  });
+  [1, 5, 10, 15, 20].forEach(a => s += `<text x="${padL + (a - .5) * bw}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">Año ${a}</text>`);
+  return s + "</svg>";
+}
+
+/* ---------- estado ---------- */
+let st = {prod:"pitahaya", mk:"china", capa:"comercial"};
+try { const g = JSON.parse(localStorage.getItem("exportando-estado") || "{}"); if (g.prod && LINEAS[g.prod]) st.prod = g.prod; if (g.capa) st.capa = g.capa; } catch (e) {}
+const guardar = () => { try { localStorage.setItem("exportando-estado", JSON.stringify({prod:st.prod, capa:st.capa})); } catch (e) {} };
+
+function pintarSelectores(){
+  const p = document.getElementById("productos"); p.innerHTML = "";
+  PRODUCTOS.forEach(x => { const b = el("button", {class:"chip", "aria-pressed":String(st.prod === x.id), id:"prod-" + x.id}, x.nombre + (x.tag ? `<span class="tag">${x.tag}</span>` : ""));
+    b.onclick = () => { st.prod = x.id; guardar(); render(); }; p.append(b); });
+  const m = document.getElementById("mercados"); m.innerHTML = "";
+  MERCADOS.forEach(x => {
+    let sub = x.listo ? resumenCorto() : "Datos en preparación";
+    if (x.pend) sub = `<span class="pend">Pendiente de ratificación</span> · En preparación`;
+    const b = el("button", {class:"mk", "aria-pressed":String(st.mk === x.id), id:"mk-" + x.id}, `<b>${x.nombre}</b><span>${sub}</span>`);
+    if (!x.listo) b.disabled = true; m.append(b);
+  });
+  const c = document.getElementById("capas"); c.innerHTML = "";
+  CAPAS.forEach(x => { const b = el("button", {class:"ly", role:"tab", "aria-selected":String(st.capa === x.id), id:"capa-" + x.id}, `${x.nombre}<small>${x.sub}</small>`);
+    b.onclick = () => { st.capa = x.id; guardar(); render(); }; c.append(b); });
+}
+function conteo(){
+  const ls = LINEAS[st.prod]; const r = {ok:0, warn:0, bad:0};
+  ls.forEach(l => { const e = estado(l); r[e.cls.slice(2)]++; }); return r;
+}
+function resumenCorto(){ const r = conteo(); return `${r.ok} de ${LINEAS[st.prod].length} con 0% desde el inicio`; }
+
+function pintarHero(){
+  const prod = PRODUCTOS.find(p => p.id === st.prod), ls = LINEAS[st.prod], r = conteo();
+  const mejor = ls.find(l => l.cat === "A0");
+  const frase = mejor ? `${mejor.nombre}: antes pagaba ${fmt(num(mejor.base))}, ahora entra sin arancel.` : "Revise el calendario de rebaja de cada presentación.";
+  document.getElementById("hero").innerHTML =
+    `<h2>Su ${prod.nombre.toLowerCase()} en China</h2><p>${frase}</p>
+     <div class="tally">${r.ok ? `<span class="pill p-ok">${r.ok} con 0% desde el inicio</span>` : ""}${r.warn ? `<span class="pill p-warn">${r.warn} con rebaja gradual</span>` : ""}${r.bad ? `<span class="pill p-bad">${r.bad} sin rebaja</span>` : ""}</div>`;
+}
+
+function panelComercial(){
+  const f = document.createDocumentFragment();
+  f.append(el("p", {class:"intro"}, "Lo que paga su comprador en China cuando entra su producto. Arancel base = lo que se pagaba antes del acuerdo."));
+  LINEAS[st.prod].forEach(l => {
+    const e = estado(l), a1 = l.anios[0];
+    f.append(el("article", {class:"card"},
+      `<div class="row"><h3>${l.nombre}</h3><span class="pill ${e.cls}">${e.txt}</span></div>
+       <div class="code">Línea ${l.codigo} · ${l.desc}</div>
+       <div class="nums"><span class="big">${a1 === "E" ? fmt(num(l.base)) : fmt(num(a1))}</span><span class="from">el año 1 · antes <s>${fmt(num(l.base))}</s></span></div>
+       <p class="cal">${calendario(l)}</p>
+       <div class="chart">${grafico(l)}</div>
+       ${l.nota ? `<div class="note">Usa la línea “Otro” de la partida: confirmar que incluye este producto.</div>` : ""}
+       <div class="src">Fuente: Anexo 2, lista de China, línea ${l.no}, pág. ${l.pag} del PDF · categoría ${l.cat}</div>`));
+  });
+  const al = ALERTAS[st.prod] || [];
+  if (al.length) f.append(el("div", {class:"card gap"}, `<h3>Ojo con…</h3><ul class="list" style="margin-top:8px">${al.map(a => `<li>${a}</li>`).join("")}</ul>`));
+  f.append(el("div", {class:"card"}, `<h3>¿Hay cupos o límites?</h3><p style="margin:6px 0 0">No hay cupos. Durante los primeros años, China podría frenar la rebaja por un tiempo (salvaguardia) si las importaciones dañan a sus productores: hasta 3 años, más 1 de prórroga.</p><div class="src">Fuente: Cap. 6, Arts. 6.3, 6.4 y 6.9, págs. 39-42</div>`));
+  return f;
+}
+
+function panelOperatividad(){
+  const f = document.createDocumentFragment(), ls = LINEAS[st.prod];
+  f.append(el("p", {class:"intro"}, "Lo que su producto tiene que cumplir para usar el tratado."));
+  const items = ls.map(l => { const o = origenDe(l.codigo); return `<li><b>${l.nombre}:</b> ${o ? o.t : "Revisar regla."}${o && o.rev ? ' <span class="pill p-warn" style="margin-left:4px">consultar</span>' : ""}<div class="src">${o ? o.c : ""}</div></li>`; }).join("");
+  f.append(el("div", {class:"card"}, `<h3>¿Qué tiene que ser ecuatoriano?</h3><ul class="list" style="margin-top:10px">${items}</ul>`));
+  f.append(el("div", {class:"card"}, `<h3>Reglas que valen para todos</h3><ul class="list" style="margin-top:10px">
+    <li><b>Margen de tolerancia:</b> si algún insumo importado no cumple la regla, igual califica si no pasa del 10% del valor FOB.</li>
+    <li><b>Solo empacar, etiquetar, lavar o seleccionar no basta</b> para que un producto de otro país cuente como ecuatoriano.</li>
+    <li><b>Envío directo:</b> la mercadería debe ir de Ecuador a China. Puede hacer escala o transbordo solo por razones de transporte y bajo control de aduana.</li>
+    <li><b>Insumos de China cuentan como ecuatorianos</b> al calcular el origen (acumulación).</li></ul>
+    <div class="src">Fuente: Cap. 4, Arts. 4.5, 4.6, 4.7 y 4.13, págs. 21-25</div>`));
+  const fresco = ls.some(l => FRESCO.some(x => l.codigo.startsWith(x)));
+  f.append(el("div", {class:"card gap"}, fresco
+    ? `<h3>Permiso sanitario</h3><p style="margin:6px 0 0">El tratado no reemplaza el permiso sanitario. Para fruta fresca, China puede exigir un protocolo fitosanitario: los dos países deben negociarlo pronto, con base científica, y China debe dar prioridad a las solicitudes de Ecuador.</p><p style="margin:8px 0 0"><b>Lo que el tratado no dice:</b> si su fruta ya tiene protocolo aprobado con China. Esta información se agregará desde otras fuentes.</p><div class="src">Fuente: Cap. 7, Arts. 7.3 a 7.5, págs. 44-45</div>`
+    : `<h3>Requisitos sanitarios y etiquetado</h3><p style="margin:6px 0 0">El tratado confirma las reglas sanitarias de la OMC y crea canales de consulta, pero no detalla los requisitos de China para este producto.</p><p style="margin:8px 0 0"><b>Lo que el tratado no dice:</b> registros, etiquetado en chino y normas del producto. Esta información se agregará desde otras fuentes.</p><div class="src">Fuente: Cap. 7, págs. 44-48; Cap. 8, págs. 49-54</div>`));
+  return f;
+}
+
+function panelFormalidad(){
+  const f = document.createDocumentFragment();
+  f.append(el("p", {class:"intro"}, "Los documentos y trámites para usar el arancel del tratado."));
+  f.append(el("div", {class:"card"}, `<h3>Certificado de origen</h3>
+    <div class="facts">
+      <div class="fact"><b>Quién lo emite</b><span>Un organismo autorizado por Ecuador</span></div>
+      <div class="fact"><b>Idioma</b><span>Inglés</span></div>
+      <div class="fact"><b>Cuándo</b><span>Antes o al momento del envío</span></div>
+      <div class="fact"><b>Validez</b><span>1 año</span></div>
+    </div>
+    <p style="margin:10px 0 0">Si no lo pidió a tiempo por una causa justificada, se puede emitir después, hasta 1 año desde el envío. Si se pierde, puede pedir una copia certificada.</p>
+    <div class="src">Fuente: Cap. 4, Art. 4.14, págs. 25-26; Anexo 5, pág. 719</div>`));
+  const cods = [...new Set(LINEAS[st.prod].map(l => l.codigo.slice(0, 7)))].join(", ");
+  f.append(el("div", {class:"card"}, `<h3>Paso a paso</h3><ol class="steps" style="margin-top:12px">
+    <li><div><b>Confirme el código de su producto</b> (${cods}). Si hay dudas, su comprador puede pedir una consulta previa a la aduana china: responde en máximo 90 días.</div></li>
+    <li><div><b>Verifique que cumple la regla de origen</b> (pestaña Operatividad).</div></li>
+    <li><div><b>Pida el certificado de origen</b> antes o al momento del envío, en inglés, con el código de 6 dígitos y el criterio de origen.</div></li>
+    <li><div><b>Envíe la mercadería directo a China.</b></div></li>
+    <li><div><b>Guarde los documentos</b> que prueban el origen (registros, compras, facturas) al menos 3 años. China puede verificar el origen después.</div></li>
+  </ol><div class="src">Fuente: Cap. 4, Arts. 4.13 a 4.18; Cap. 5, Art. 5.8</div>`));
+  f.append(el("div", {class:"card gap"}, `<h3>Lo que el tratado no dice</h3><p style="margin:6px 0 0">Qué institución de Ecuador emite el certificado. El tratado solo habla de “organismos autorizados”. Esta información se agregará desde otras fuentes.</p>`));
+  return f;
+}
+
+function panelMas(){
+  const f = document.createDocumentFragment();
+  f.append(el("p", {class:"intro"}, "Otros beneficios del tratado con China. Valen para todos los productos."));
+  [["comercial","Para vender más"],["operatividad","Para cumplir y entregar"],["formalidad","Para trámites y derechos"]].forEach(([g, t], i) => {
+    const xs = BENEFICIOS.filter(b => b.g === g);
+    const d = el("details", i === 0 ? {open:""} : {});
+    d.innerHTML = `<summary><span>${t} <span class="brecha">${g === "formalidad" ? "Formalidad" : g[0].toUpperCase() + g.slice(1)}</span></span></summary>
+      <div class="in bp">${xs.map(b => `<div><b>${b.t}</b><p>${b.d}</p><div class="src">${b.c}</div></div>`).join("")}</div>`;
+    f.append(d);
+  });
+  return f;
+}
+
+function render(){
+  pintarSelectores(); pintarHero();
+  const p = document.getElementById("panel"); p.innerHTML = "";
+  p.append({comercial:panelComercial, operatividad:panelOperatividad, formalidad:panelFormalidad, mas:panelMas}[st.capa]());
+}
+render();
+</script>
+
+</body></html>

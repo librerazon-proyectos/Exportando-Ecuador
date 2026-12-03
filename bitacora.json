@@ -1,0 +1,389 @@
+{
+ "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
+ "version_actual": "v0.14.1",
+ "versiones": [
+  {
+   "id": "v0.1",
+   "fecha": "2026-10-05",
+   "titulo": "Prototipo inicial",
+   "resumen": "Primera página navegable: elegir producto y mercado, capas Comercial, Operatividad, Formalidad y Más beneficios. Aranceles reales de China; diseño y textos provisionales.",
+   "archivo": "versiones/v0.1.html"
+  },
+  {
+   "id": "v0.2",
+   "fecha": "2026-10-05",
+   "titulo": "Marca del proyecto y trato de tú",
+   "resumen": "Logo, firma con Canadá, colores y lema del manual del proyecto. Nueva navegación por capas con barra inferior, fuentes en hoja y comparativo de 5 mercados.",
+   "archivo": "versiones/v0.2.html"
+  },
+  {
+   "id": "v0.3",
+   "fecha": "2026-10-06",
+   "titulo": "Datos reales del script (China)",
+   "resumen": "La app lee el archivo de datos del script del tratado con China: citas con página, texto literal, detalle técnico y estado de los datos.",
+   "archivo": "versiones/v0.3.html"
+  },
+  {
+   "id": "v0.4",
+   "fecha": "2026-10-06",
+   "titulo": "5 tratados, versión de prueba",
+   "resumen": "Datos de China, Canadá, Costa Rica, Corea del Sur y Emiratos. Marca de versión de prueba hasta validar las líneas con SENAE. Comparativo de 5 mercados con datos reales.",
+   "archivo": "versiones/v0.4.html"
+  },
+  {
+   "id": "v0.5",
+   "fecha": "2026-10-06",
+   "titulo": "Vigencias y año en curso",
+   "resumen": "Fechas de firma y entrada en vigor. En tratados vigentes la app muestra lo que se paga hoy y marca el año en curso en el gráfico.",
+   "archivo": "versiones/v0.5.html"
+  },
+  {
+   "id": "v0.6",
+   "fecha": "2026-10-06",
+   "titulo": "Versiones y bitácora",
+   "resumen": "Sistema de versiones archivadas que se pueden abrir y restaurar, y bitácora de trabajo dentro de la app.",
+   "archivo": "versiones/v0.6.html"
+  },
+  {
+   "id": "v0.7",
+   "fecha": "2026-10-06",
+   "titulo": "Respuesta clara y mercados ordenados",
+   "resumen": "Nuevo paso para elegir la presentación del producto, respuesta clara arriba de cada mercado, mercados ordenados por conveniencia y aviso grande cuando el tratado aún no rige.",
+   "archivo": "versiones/v0.7.html"
+  },
+  {
+   "id": "v0.8",
+   "fecha": "2026-10-06",
+   "titulo": "Beneficios por situación y comparador",
+   "resumen": "Los beneficios de cada tratado se organizan por situaciones del productor, con 3 destacados para su producto y texto corto que se abre con “Ver más”. Nuevo comparador de un beneficio entre los 5 mercados.",
+   "archivo": "versiones/v0.8.html"
+  },
+  {
+   "id": "v0.9",
+   "fecha": "2026-10-07",
+   "titulo": "Lo que necesitas en Ecuador",
+   "resumen": "Nueva capa con los trámites, requisitos y certificaciones de Ecuador debajo de cada pestaña del tratado. Ficha de cada tema con pasos, costos, enlaces oficiales y casillas de avance. Nueva pantalla “Mi ruta para exportar” con la pregunta “¿Cómo trabajas?”.",
+   "archivo": "versiones/v0.9.html"
+  },
+  {
+   "id": "v0.9.1",
+   "fecha": "2026-10-07",
+   "titulo": "Elegir qué ver desde Inicio",
+   "resumen": "Al elegir el producto, la app ya no salta al paso siguiente: pregunta qué quieres ver, “Dónde vender y cuánto paga” o “Mi ruta para exportar”.",
+   "archivo": "versiones/v0.9.1.html"
+  },
+  {
+   "id": "v0.9.2",
+   "fecha": "2026-10-07",
+   "titulo": "Sin desplazamiento automático en Inicio",
+   "resumen": "Al elegir el producto, la pantalla ya no baja sola: las opciones del paso 2 se ven en el mismo lugar.",
+   "archivo": "versiones/v0.9.2.html"
+  },
+  {
+   "id": "v0.9.3",
+   "fecha": "2026-10-07",
+   "titulo": "Mi ruta por niveles que se abren",
+   "resumen": "En Mi ruta, los tres niveles (1 sin esto no puedes exportar, 2 para crecer, 3 recomendable) aparecen cerrados y cada uno se abre al tocarlo, con su número de temas y avance.",
+   "archivo": "versiones/v0.9.3.html"
+  },
+  {
+   "id": "v0.10",
+   "fecha": "2026-10-07",
+   "titulo": "Navegación más eficiente",
+   "resumen": "Botón Inicio en cada pantalla, “Tu siguiente paso” en Mi ruta, acceso directo a Lo que necesitas en Ecuador arriba de cada pestaña, el tratado pregunta el mercado si no elegiste uno, nueva opción “Tengo un problema o una duda” en Inicio y las pantallas del equipo pasan al modo equipo.",
+   "archivo": "versiones/v0.10.html"
+  },
+  {
+   "id": "v0.10.1",
+   "fecha": "2026-10-07",
+   "titulo": "Un solo aviso para tratados no vigentes",
+   "resumen": "En los tratados que aún no rigen, un solo aviso arriba en las 4 pestañas reemplaza los tres mensajes repetidos.",
+   "archivo": "versiones/v0.10.1.html"
+  },
+  {
+   "id": "v0.10.2",
+   "fecha": "2026-10-07",
+   "titulo": "Primero el tratado, después Ecuador",
+   "resumen": "Se quita el botón “Lo que necesitas en Ecuador” de arriba de las pestañas: cada pestaña muestra primero toda la información del tratado y al final lo de Ecuador.",
+   "archivo": "versiones/v0.10.2.html"
+  },
+  {
+   "id": "v0.11",
+   "fecha": "2026-11-18",
+   "titulo": "Crédito, instituciones y datos de Ecuador 0.5",
+   "resumen": "Integra la capa de brechas 0.5 (contrato 1.4): 27 temas, hoja de líneas de crédito por piso, tarjeta de institución con nombres anteriores, registro de certificadoras y enlaces a muestras y ferias.",
+   "archivo": "versiones/v0.11.html"
+  },
+  {
+   "id": "v0.12",
+   "fecha": "2026-11-19",
+   "titulo": "Correcciones de la evaluación del productor",
+   "resumen": "Aplica los hallazgos de la evaluación de la v0.11 que le tocan a la app: unión entre Trámites y Ecuador, aviso de certificaciones faltantes, aviso sanitario para fruta fresca, pregunta en las tarjetas, frases y etiquetas corregidas, códigos detrás de “Ver detalle técnico”, Inicio sin producto marcado y puentes a Ecuador desde Tengo un problema.",
+   "archivo": "versiones/v0.12.html"
+  },
+  {
+   "id": "v0.13",
+   "fecha": "2026-11-19",
+   "titulo": "Decisiones de Paco tras la evaluación",
+   "resumen": "Dos opciones de perfil para quien vende a un exportador y quien exporta directo, aviso sanitario en letra más pequeña, fuentes internas ocultas al productor, opción “Necesito financiamiento” en Tengo un problema o una duda y nuevo texto para usar la app sin señal.",
+   "archivo": "versiones/v0.13.html"
+  },
+  {
+   "id": "v0.14",
+   "fecha": "2026-11-23",
+   "titulo": "Datos de Ecuador 0.6",
+   "resumen": "Integra la capa de brechas 0.6 (contrato 1.5): perfil propio para quien vende a un exportador, enlaces oficiales en las líneas de crédito, certificación orgánica para quinua y arándano, y fichas corregidas tras la evaluación.",
+   "archivo": "versiones/v0.14.html"
+  },
+  {
+   "id": "v0.14.1",
+   "fecha": "2026-11-23",
+   "titulo": "Nivel 1 para quien vende a un exportador y partidas del tratado",
+   "resumen": "Para quien vende a una empresa que exporta, el nivel 1 dice “Sin esto no puedes vender”. Se quita la validación con SENAE de los avisos: las partidas son las de cada tratado, y el detalle técnico explica la diferencia con la subpartida de Ecuador.",
+   "archivo": null
+  }
+ ],
+ "entradas": [
+  {
+   "fecha": "2026-10-05",
+   "tipo": "Decisión",
+   "titulo": "Alcance del diseño de la app",
+   "detalle": "Se acordó trabajar el diseño por etapas (lienzo y luego prototipo navegable), tono cálido y de campo, íconos de producto en ilustración plana con textura y solo español. La plataforma final queda por decidir."
+  },
+  {
+   "fecha": "2026-10-05",
+   "tipo": "Diseño",
+   "titulo": "Lienzo de diseño: concepto, pantallas y componentes",
+   "detalle": "Concepto visual, 7 pantallas de celular, sistema de 6 componentes (tarjeta de arancel, estado, gráfico de rebaja, requisito, aviso y cita de fuente) y guía de accesibilidad y baja conectividad."
+  },
+  {
+   "fecha": "2026-10-05",
+   "tipo": "Diseño",
+   "titulo": "Marca del proyecto aplicada",
+   "detalle": "Se recibió el paquete de 19 piezas del proyecto. Se aplicaron logo, firma con Libre Razón, CFLI/FCIL y Canadá (cláusula 11.1 del convenio), azul marino y naranja, y el lema “Lo que nace en nuestros territorios, también puede llegar más lejos”."
+  },
+  {
+   "fecha": "2026-10-05",
+   "tipo": "Decisión",
+   "titulo": "Trato de tú al productor",
+   "detalle": "La app le habla de tú al productor, igual que los afiches del proyecto."
+  },
+  {
+   "fecha": "2026-10-05",
+   "tipo": "Versión",
+   "version": "v0.2",
+   "titulo": "Prototipo navegable con la marca",
+   "detalle": "Primer recorrido completo en celular: inicio, elegir mercado, cuatro capas, comparativo y fuente de cada dato."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Datos",
+   "version": "v0.3",
+   "titulo": "Datos del script para China",
+   "detalle": "La app pasó a leer el archivo de datos generado por el script, sin copiar datos a mano. Se identificó qué falta en los datos: nombres sencillos por presentación y fecha de entrada en vigor."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Datos",
+   "version": "v0.4",
+   "titulo": "Datos de los 5 tratados en versión de prueba",
+   "detalle": "Se cargaron los 5 tratados. Los datos quedan marcados como versión de prueba hasta que el equipo confirme las líneas con SENAE. 12 líneas marcadas por revisar (Costa Rica 8, Emiratos 4)."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Datos",
+   "version": "v0.5",
+   "titulo": "Vigencia de los tratados",
+   "detalle": "China vigente desde mayo de 2024 y Costa Rica desde octubre de 2024 (2026 es el año 3 del calendario). Corea del Sur pendiente de ratificación; Canadá y Emiratos firmados, aún no vigentes."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Difusión",
+   "titulo": "Prototipo compartido con el equipo",
+   "detalle": "El prototipo está disponible por enlace para la organización y como archivo HTML que se abre en cualquier navegador sin internet."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Análisis",
+   "titulo": "14 mejoras de experiencia de usuario aprobadas",
+   "detalle": "Se revisó la capa de tratados con los datos reales. Primer grupo a implementar: elegir la presentación del producto, una respuesta clara arriba, ordenar mercados por conveniencia y advertir cuando el tratado aún no aplica."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Versión",
+   "version": "v0.6",
+   "titulo": "Sistema de versiones y bitácora",
+   "detalle": "Cada versión del prototipo queda archivada como página autónoma que se puede abrir desde la app y restaurar. Esta bitácora registra decisiones, datos y versiones para demostrar el avance."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Versión",
+   "version": "v0.7",
+   "titulo": "Primer grupo de mejoras de experiencia",
+   "detalle": "1) Paso “¿Cómo vendes tu producto?” para ver solo la presentación que aplica. 2) Respuesta en una frase arriba de cada mercado, con lo que se necesita para usar el tratado. 3) Mercados ordenados de menor a mayor arancel, primero los vigentes. 8) Aviso grande “Todavía no puedes usar este tratado” en Canadá, Corea del Sur y Emiratos. Las líneas por revisar se muestran al productor como “Dato en verificación”."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Decisión",
+   "titulo": "Nueva forma de mostrar los beneficios",
+   "detalle": "Se eligió combinar dos ideas: beneficios agrupados por situación del productor como vista principal, y un comparador de cada beneficio entre los 5 mercados como opción secundaria."
+  },
+  {
+   "fecha": "2026-10-06",
+   "tipo": "Versión",
+   "version": "v0.8",
+   "titulo": "Beneficios por situación y comparador",
+   "detalle": "7 situaciones (muestras y ferias, certificado, aduana, consultas previas, problemas, menos arancel, apoyo) que agrupan los 19 temas comunes de los tratados. 3 beneficios destacados según el producto. Cada beneficio muestra una frase y se abre con “Ver más”. Botón “Comparar en los 5 mercados” con tarjetas que se deslizan, primero los tratados vigentes."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Datos",
+   "titulo": "Capa de brechas recibida (datos 0.2)",
+   "detalle": "21 temas de formalización, operatividad y comercial, 11 instituciones, 31 proveedores, 11 certificaciones y 45 términos del glosario, según el contrato de datos 1.2. 8 temas en verificación. La app usa el archivo tal cual, sin cambios."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Decisión",
+   "titulo": "Reglas para mostrar la capa Ecuador",
+   "detalle": "Las certificaciones solo se muestran si están relacionadas con el producto; si no hay ninguna, el espacio queda vacío (el equipo buscará las de arándano, snacks y quinua). Las notas del equipo nunca se muestran al productor. Hasta completar la base de información no se construye el árbol de decisiones: la ruta se ordena por prioridad y se anuncian preguntas cortas."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Versión",
+   "version": "v0.9",
+   "titulo": "Lo que necesitas en Ecuador",
+   "detalle": "Temas por pestaña (Cuánto paga, Qué cumplir, Trámites) filtrados por producto y por forma de trabajar, ordenados por prioridad (1 sin esto no puedes exportar, 2 para crecer, 3 recomendable). Ficha con pregunta, respuesta corta y “Ver más”, pasos con costo, plazo y enlace oficial, tarjetas de instituciones, listas de proveedores con “No recomendamos a ninguno”, certificaciones de los compradores, casillas de avance, marca de Confianza, glosario que se toca y saltos al tratado. Las opciones de perfil quedan por decidir al navegar la app."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Versión",
+   "version": "v0.9.1",
+   "titulo": "Corrección: acceso a Mi ruta desde Inicio",
+   "detalle": "Paco detectó que al elegir un producto la app pasaba de inmediato a elegir la presentación, y para llegar a Mi ruta había que volver. Ahora elegir el producto solo lo marca y aparece el paso 2, “¿Qué quieres ver?”, con dos opciones: “Dónde vender y cuánto paga” (tratados) y “Mi ruta para exportar” (capa Ecuador). Los pasos de tratados se llaman “Dónde vender · paso 1 de 2” y “paso 2 de 2”."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Versión",
+   "version": "v0.9.2",
+   "titulo": "Se quita el desplazamiento automático",
+   "detalle": "A pedido de Paco, al elegir un producto en Inicio la pantalla ya no baja sola hasta el paso 2, porque las opciones ya se ven."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Versión",
+   "version": "v0.9.3",
+   "titulo": "Niveles de Mi ruta que se despliegan",
+   "detalle": "A pedido de Paco, para no mostrar tanta información a la vez, cada nivel de prioridad de Mi ruta es un botón que despliega sus temas. Cerrado muestra cuántos temas tiene y cuántos puntos van listos."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Decisión",
+   "titulo": "Niveles de Mi ruta cerrados al entrar",
+   "detalle": "Paco confirmó que los tres niveles de Mi ruta, incluido el nivel 1 (sin esto no puedes exportar), deben aparecer cerrados al entrar."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Análisis",
+   "titulo": "Revisión de eficiencia con el mapa y el árbol de navegación",
+   "detalle": "Se contaron los toques de 5 tareas del productor. El arancel llega en 3 toques; las certificaciones (6) y los problemas con la carga (6 a 7) eran los más lentos. Se identificaron pasos obligatorios innecesarios, contenido de Ecuador escondido al final de las pestañas, falta de un siguiente paso en Mi ruta, vuelta difícil a Inicio y pantallas del equipo en la vista del productor."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Versión",
+   "version": "v0.10",
+   "titulo": "Navegación más eficiente",
+   "detalle": "1) Botón Inicio en la barra de todas las pantallas internas. 2) Recuadro “Tu siguiente paso” en Mi ruta: el primer tema por prioridad que aún no tiene todas sus casillas. 3) Arriba de Cuánto paga, Qué cumplir y Trámites, un botón “Lo que necesitas en Ecuador · N temas” que baja a esa sección. 4) En la ficha, si el productor no eligió mercado, “¿Qué dice el tratado?” le pide elegirlo en vez de usar China. 5) Estado de los datos y Versiones y bitácora solo se ven en modo equipo (#equipo al final del enlace); la firma con Canadá y el aviso de versión de prueba siguen visibles. 6) Tercera opción en Inicio, “Tengo un problema o una duda”: 7 situaciones que muestran lo que dice cada tratado sin pedir presentación ni mercado."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Versión",
+   "version": "v0.10.1",
+   "titulo": "Aviso de tratado no vigente sin repetir",
+   "detalle": "A pedido de Paco: en Canadá, Corea del Sur y Emiratos el estado aparecía en la barra, en una franja y en un recuadro grande dentro de Cuánto paga. Ahora hay un solo aviso arriba, igual en las 4 pestañas, con el estado del tratado. En Cuánto paga queda solo la línea “Lo que tendrás cuando entre en vigor”. Los tratados vigentes no cambian."
+  },
+  {
+   "fecha": "2026-10-07",
+   "tipo": "Decisión",
+   "version": "v0.10.2",
+   "titulo": "Lo de Ecuador va después de la información del tratado",
+   "detalle": "Paco observó que el botón “Lo que necesitas en Ecuador” aparecía justo debajo de Cuánto paga, cuando el productor está consultando el arancel del país. Se quitó ese botón de arriba de Cuánto paga, Qué cumplir y Trámites; la sección de Ecuador queda al final de cada pestaña, después de todo lo del tratado. Reemplaza el cambio 3 de la v0.10."
+  },
+  {
+   "fecha": "2026-11-11",
+   "tipo": "Revisión",
+   "version": "v0.11",
+   "titulo": "Revisión previa de los datos 0.3 de la capa de brechas",
+   "detalle": "Antes de integrar se validó brechas.json 0.3 contra el contrato 1.3: sin errores de estructura ni de referencias. Las observaciones (fuentes repetidas, tasa vacía, palabras sin glosario, proveedores sin web) se enviaron a la capa 2 y se resolvieron en las versiones 0.4 y 0.5."
+  },
+  {
+   "fecha": "2026-11-18",
+   "tipo": "Versión",
+   "version": "v0.11",
+   "titulo": "Crédito, instituciones y datos de Ecuador 0.5",
+   "detalle": "1) Datos de la capa Ecuador 0.5 (contrato 1.4), sin cambios: 27 temas, 7 líneas de crédito, 65 términos del glosario. 2) Hoja de líneas de crédito desde la ficha “Busca crédito para producir y exportar”, en dos grupos: “Te prestan directo” y “Se piden en un banco o cooperativa”; con tasa o “Pregúntala en la entidad”, “Dato en verificación”, fecha de consulta, “No recomendamos a ninguna” y las palabras del glosario que aparecen. 3) Enlace a la lista oficial de cooperativas aliadas de CONAFIPS (se abre fuera de la app, no se despliega). 4) Tarjeta de institución con nombres anteriores y decreto (MDEP). 5) Listas de organismos de inspección BPM y de certificadoras orgánicas con su título, registro y vigencia, y aviso si el registro vence. 6) Botones a Muestras sin arancel y Admisión temporal desde la ficha de canales de venta. 7) Costos de producción pasa a Qué cumplir; Mi ruta queda 9 / 12 / 6 temas."
+  },
+  {
+   "fecha": "2026-11-18",
+   "tipo": "Decisión",
+   "version": "v0.11",
+   "titulo": "Lista de aliados de CONAFIPS: enlazar, no desplegar",
+   "detalle": "Paco decidió que la app envíe a la lista oficial de cooperativas aliadas de CONAFIPS (PDF de noviembre 2026) sin mostrarla dentro de la herramienta. Pendiente para la capa 2: llevar ese enlace a un campo del contrato para que no quede escrito en la app."
+  },
+  {
+   "fecha": "2026-11-19",
+   "tipo": "Evaluación",
+   "version": "v0.11",
+   "titulo": "Evaluación desde el productor (línea de base)",
+   "detalle": "Índice 3,6 sobre 5, sin bloqueantes, 13 de 14 tareas logradas (evaluacion-productor-v0.11.md). Los hallazgos de la app se corrigen en la v0.12; los de datos van a la capa de brechas y a la de tratados."
+  },
+  {
+   "fecha": "2026-11-19",
+   "tipo": "Versión",
+   "version": "v0.12",
+   "titulo": "Correcciones de la evaluación del productor",
+   "detalle": "Alta: H-UNI-01 Trámites ya no dice que falta la institución de Ecuador: botón “En Ecuador: quién emite tu certificado” en Prueba de origen y bloque con las fichas de Ecuador del paso a paso. H-ECU-02 si no hay certificaciones para el producto, aviso “Aún no tenemos certificaciones verificadas para [producto]. Pregunta a tu comprador cuáles pide.” H-TRA-06 en fruta fresca (arándano y pitahaya) línea fija “El 0% es el arancel. Antes de vender, confirma que tu fruta tiene permiso sanitario para entrar a ese país.” en Dónde vender y Cuánto paga. Media: H-ECU-03 la pregunta del productor arriba de la respuesta en cada tarjeta de tema. H-TRA-01 la prueba de origen en palabras (“un certificado de una entidad o tu propia declaración en la factura”). H-TRA-02 si las líneas de una presentación tienen estados distintos, “Depende de la línea”. H-UNI-02 “En la aduana del país que compra” y bloque “¿Tu carga está en la aduana de Ecuador?” con DAE, agente de aduana y ECUAPASS; puentes también en certificado, problema y muestras. H-NAV-01 ningún producto marcado la primera vez; el paso 2 dice “Primero elige tu producto”. H-ECU-04 sin perfil, aviso “Estás viendo los temas de todos los tipos de productor” sobre los botones de perfil. H-NAV-02 la página publicada no puede guardarse para abrir sin señal: el pie indica pedir el archivo de la app. H-TRA-03 (app) códigos y categorías entre paréntesis de “Ojo con…” y de las tarjetas de arancel van detrás de “Ver detalle técnico”. H-ECU-06 (app) cuando ningún proveedor tiene web, botón a la consulta oficial; el paso de certificadoras dice “Consulta oficial: certificadoras orgánicas registradas”. Baja: H-TRA-04 siempre “paga tu comprador”. H-TRA-05 en la tabla, “Año N” lleva “al regir” en la misma celda."
+  },
+  {
+   "fecha": "2026-11-19",
+   "tipo": "Decisión",
+   "version": "v0.13",
+   "titulo": "Decisiones de Paco sobre los pendientes de la evaluación",
+   "detalle": "1) H-PER-01: separar “Le vendo a una empresa que exporta” y “Mi empresa exporta directamente”. 2) H-TRA-06: se mantiene el aviso sanitario, en letra más pequeña. 3) H-CNT-01: el productor no ve las fuentes internas. 4) Se agrega la necesidad de financiamiento en Tengo un problema o una duda. 5) H-NAV-02: se mantienen las dos opciones, enlace y archivo sin internet; el archivo lo distribuye el equipo LIRA."
+  },
+  {
+   "fecha": "2026-11-19",
+   "tipo": "Versión",
+   "version": "v0.13",
+   "titulo": "Decisiones de Paco tras la evaluación",
+   "detalle": "1) ¿Cómo trabajas? tiene 6 opciones: se suman “Le vendo a una empresa que exporta” y “Mi empresa exporta directamente” (antes “Con una empresa que ya exporta”). Mientras la capa de brechas no defina un perfil propio, la primera usa los temas del perfil individual. 2) Aviso sanitario de fruta fresca en letra de 13 px. 3) En “De dónde sale” no aparecen las fuentes de tipo documento del proyecto, mesa o entrevista; en su lugar, una línea “Orientación del equipo de Exportando Ecuador… No es una fuente oficial”. En modo equipo se ven todas. 4) Nueva opción “Necesito financiamiento para producir o exportar” que abre la ficha de crédito. 5) Pie: “¿Tu señal es débil? El equipo de Exportando Ecuador te entrega el archivo de la app, que se abre sin internet.”"
+  },
+  {
+   "fecha": "2026-11-23",
+   "tipo": "Datos",
+   "version": "v0.14",
+   "titulo": "Capa de brechas 0.6 (contrato 1.5)",
+   "detalle": "Responde a las decisiones del 19 nov. Perfil proveedor_exportador (15 temas; ya no ve ECUAPASS, DAE, certificado de origen, fitosanitario, agente de aduana, logística ni Incoterms). Campo enlaces[] en las líneas de crédito. Certificación orgánica con quinua y arándano según la base oficial de Agrocalidad. Corrige H-ECU-01 (organización legal), H-ECU-05 (juntar producción, con fuentes oficiales), H-ECU-07 (costo de firma consultado en nov 2026) y H-ECU-08 (notificación sanitaria y BPM no son requisito para exportar chocolate). Se usa sin cambios."
+  },
+  {
+   "fecha": "2026-11-23",
+   "tipo": "Versión",
+   "version": "v0.14",
+   "titulo": "Datos de Ecuador 0.6",
+   "detalle": "1) “Le vendo a una empresa que exporta” usa el perfil proveedor_exportador; quien lo tenía guardado pasa solo al nuevo perfil. Su resumen dice “para venderle a una empresa que exporta”. 2) Las líneas de crédito muestran sus enlaces oficiales con fecha: circular de tasas de BanEcuador y lista de cooperativas aliadas de CONAFIPS; se quita el enlace que estaba escrito en la app. 3) Quinua y arándano ya ven la certificación orgánica; donde no hay certificaciones para el producto sigue el aviso. SPP no aparece en ningún producto porque no tiene productos asociados."
+  },
+  {
+   "fecha": "2026-11-23",
+   "tipo": "Decisión",
+   "version": "v0.14.1",
+   "titulo": "Partidas del tratado, sin validación con SENAE",
+   "detalle": "Paco decidió que no hace falta validar las partidas con SENAE: la app usa las de la lista de cada tratado. Al cotejarlas con la subpartida de Ecuador, solo difiere la pitahaya. También aprobó que el nivel 1 diga “Sin esto no puedes vender” para quien vende a un exportador."
+  },
+  {
+   "fecha": "2026-11-23",
+   "tipo": "Versión",
+   "version": "v0.14.1",
+   "titulo": "Nivel 1 para quien vende a un exportador y partidas del tratado",
+   "detalle": "1) Perfil “Le vendo a una empresa que exporta”: nivel 1 “Sin esto no puedes vender” y “N sin los que no puedes vender”. 2) La franja de versión de prueba dice “Los aranceles salen de la lista de cada tratado. El equipo todavía revisa los datos.” 3) Los demás avisos ya no mencionan SENAE; en las líneas “Otros”, “Confirma con tu comprador que tu producto va en esa línea”. 4) En “Ver detalle técnico”: los códigos son los del tratado; en la declaración se usa la subpartida de Ecuador, que comparte los primeros 6 dígitos; en pitahaya, aviso de que el código de Ecuador es distinto."
+  }
+ ]
+}

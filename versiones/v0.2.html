@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[v0.2] Exportando Ecuador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: app de una columna para celular (máx. 480 px), pantallas Inicio → Mercado → Capas (barra inferior) → 5 mercados; hoja inferior para fuentes */
+:root{
+  --brand:#173954; --on-brand:#FFFFFF; --brand-soft:#DCE4EB;
+  --bg:#F4F6F8; --surface:#FFFFFF; --surface-2:#E9EEF2; --line:#D5DDE4; --line-2:#E6EBF0; --dash:#9AABB9;
+  --ink:#173954; --muted:#4E6275;
+  --orange:#FE8918; --orange-ink:#A85200; --orange-soft:#FFE7CF;
+  --ok:#26692E; --ok-soft:#E2F0DC; --warn:#8A5200; --warn-soft:#FCEBC5; --warn-bar:#E9A21F; --warn-line:#E9B44C;
+  --bad:#B3261E; --bad-soft:#FADFDA; --hatch-a:#E8A79C; --hatch-b:#F3C9C1;
+  --pend:#5A3E66; --pend-soft:#EFE6F0; --scrim:rgba(14,30,45,.55);
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1C2B; --surface:#132B42; --surface-2:#1B3852; --line:#284866; --line-2:#21405C; --dash:#5B7590;
+  --ink:#E8EEF3; --muted:#A9B9C7; --brand-soft:#DCE4EB;
+  --orange-ink:#FFAA55; --orange-soft:#4A3015;
+  --ok:#7FD38F; --ok-soft:#173A24; --warn:#FFC35C; --warn-soft:#3D2E10; --warn-bar:#E9A21F; --warn-line:#8A6420;
+  --bad:#FF8A73; --bad-soft:#41201A; --hatch-a:#7A3B33; --hatch-b:#4F2722;
+  --pend:#D3B8E6; --pend-soft:#33263D; --scrim:rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1C2B; --surface:#132B42; --surface-2:#1B3852; --line:#284866; --line-2:#21405C; --dash:#5B7590;
+  --ink:#E8EEF3; --muted:#A9B9C7; --brand-soft:#DCE4EB;
+  --orange-ink:#FFAA55; --orange-soft:#4A3015;
+  --ok:#7FD38F; --ok-soft:#173A24; --warn:#FFC35C; --warn-soft:#3D2E10; --warn-bar:#E9A21F; --warn-line:#8A6420;
+  --bad:#FF8A73; --bad-soft:#41201A; --hatch-a:#7A3B33; --hatch-b:#4F2722;
+  --pend:#D3B8E6; --pend-soft:#33263D; --scrim:rgba(0,0,0,.6); color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;margin:0}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:8px}
+h1,h2,h3{margin:0;text-wrap:balance}
+.app{max-width:480px;margin:0 auto;min-height:100%;background:var(--bg);padding-bottom:24px}
+.app.con-nav{padding-bottom:104px}
+.pad{padding-inline:16px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.disp{font-family:var(--f-display);font-weight:800;letter-spacing:.005em}
+
+/* Inicio */
+.hero{background:var(--brand);color:var(--on-brand);border-radius:0 0 24px 24px;padding:16px 16px 22px;display:flex;flex-direction:column;gap:12px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hero img{width:190px;height:auto;display:block}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1.02;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{margin:0;color:var(--brand-soft)}
+.tag-proto{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 9px;color:var(--brand-soft)}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prod{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:112px;position:relative;font-weight:700}
+.prod[aria-pressed="true"]{border:3px solid var(--orange);padding:9px 3px}
+.prod .ico{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.check{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#173954;display:flex;align-items:center;justify-content:center}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+.list-row:last-child{border-bottom:none}
+.foot{margin-top:24px;background:var(--brand);color:var(--brand-soft);padding:18px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:13px}
+.foot img{width:300px;max-width:100%;height:auto;display:block}
+
+/* Barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:8px 8px 8px 4px}
+.icon-btn{width:48px;height:48px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;border-radius:12px;flex:none}
+.top .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.top .t b{font-size:18px;line-height:1.2}
+.top .t span{font-size:13px;font-weight:700}
+.link-btn{border:none;background:transparent;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:12px 10px;min-height:48px}
+
+/* Mercados */
+.mk{width:100%;text-align:left;background:var(--surface);border:3px solid var(--orange);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.mk-off{background:var(--surface);border:2px dashed var(--dash);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.mk-h{display:flex;align-items:center;gap:12px}
+.cc{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;background:var(--surface-2);color:var(--muted)}
+.cc.on{background:var(--brand);color:var(--on-brand)}
+.mk-n{font-family:var(--f-display);font-weight:800;font-size:24px;flex:1;line-height:1.05}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:700;font-size:17px;width:100%;border:2px solid var(--ink);background:var(--surface);color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+
+/* Estados */
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;align-self:flex-start;line-height:1.2}
+.pill svg{flex:none}
+.s-ok{background:var(--ok-soft);color:var(--ok)} .s-warn{background:var(--warn-soft);color:var(--warn)} .s-bad{background:var(--bad-soft);color:var(--bad)} .s-pend{background:var(--pend-soft);color:var(--pend)}
+.s-prep{background:var(--surface);color:var(--muted);border:2px dashed var(--dash);padding:3px 10px}
+
+/* Capas */
+.layer-h{display:flex;align-items:center;gap:12px;padding:16px 16px 6px}
+.sq{width:48px;height:48px;border-radius:14px;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:center;flex:none}
+.layer-h h1{font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2,.card h3{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.05}
+.sec-t{font-family:var(--f-display);font-weight:800;font-size:24px;margin-top:8px}
+.nums{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-weight:800;font-size:60px;line-height:.95;font-variant-numeric:tabular-nums}
+.chart{display:flex;flex-direction:column;gap:6px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:84px;border-bottom:2px solid var(--ink)}
+.bars i{flex:1;display:block;border-radius:3px 3px 0 0;background:var(--warn-bar)}
+.bars i.z{height:4px;border-radius:0;background:var(--ok)}
+.flat{height:4px;border-radius:2px;background:var(--ok)}
+.hatch{height:36px;border-radius:4px;background:repeating-linear-gradient(135deg,var(--hatch-a) 0 6px,var(--hatch-b) 6px 12px)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.axis .end{color:var(--ok);font-weight:700}
+.note{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--warn)}
+.note svg{flex:none;margin-top:1px}
+.soft{background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:14px}
+.cite{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line-2);padding-top:6px}
+.cite span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+.cite button{border:none;background:transparent;font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;flex:none}
+.ojo{background:var(--warn-soft);border:2px solid var(--warn-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.ojo ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.gap{background:var(--surface-2);border:2px dashed var(--dash);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.gap b{display:inline-flex;align-items:center;gap:6px}
+.yes,.no{display:flex;gap:8px;align-items:center;border-radius:10px;padding:8px 10px;font-weight:700;font-size:15px}
+.yes{background:var(--ok-soft);color:var(--ok)} .no{background:var(--bad-soft);color:var(--bad)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
+.rule{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.rule:last-of-type{border-bottom:none}
+.rule .k{width:44px;flex:none;font-family:var(--f-display);font-weight:800;font-size:22px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fact{background:var(--surface-2);border-radius:12px;padding:10px}
+.fact small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fact b{font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:flex;gap:12px}
+.steps .n{width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acc>button{width:100%;min-height:56px;border:none;background:var(--surface-2);display:flex;align-items:center;gap:10px;padding:0 14px;text-align:left;color:var(--ink)}
+.acc>button b{flex:1;font-size:17px}
+.acc .items{padding:0 14px}
+.ben{padding:12px 0;border-bottom:1px solid var(--line-2);display:flex;flex-direction:column;gap:3px}
+.ben:last-child{border-bottom:none}
+.ben p{margin:0;font-size:15px}
+.ben button{align-self:flex-start;border:none;background:transparent;padding:6px 0;min-height:36px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* Barra de capas */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);z-index:10;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 4px calc(10px + env(safe-area-inset-bottom,0px))}
+.nav button{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-weight:700;font-size:13px;color:var(--muted);min-height:56px}
+.nav button span{width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.nav button[aria-current="page"]{color:var(--ink)}
+.nav button[aria-current="page"] span{background:var(--orange-soft)}
+
+/* Comparativo */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--surface-2);border-radius:14px;padding:4px;gap:4px;overflow-x:auto}
+.seg button{min-height:44px;border:none;border-radius:10px;background:transparent;font-weight:700;font-size:14px;padding:4px 8px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.row-mk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.row-mk.off{border:2px dashed var(--dash)}
+.row-mk .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.row-mk .val{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.row-mk .val.dim{color:var(--dash);font-size:30px}
+.matrix-wrap{overflow-x:auto}
+.matrix{border-collapse:separate;border-spacing:4px;width:100%;font-size:13px}
+.matrix th{font-weight:700;color:var(--muted);text-align:center}
+.matrix th[scope="row"]{text-align:left;color:var(--ink);font-size:14px;min-width:110px}
+.matrix td{text-align:center;border-radius:8px;padding:6px 4px;font-weight:700;white-space:nowrap}
+.matrix td.prep{border:1px dashed var(--dash);color:var(--muted);font-weight:400}
+
+/* Hoja de fuente */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:min(100%,480px);background:var(--surface);border-radius:22px 22px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:85%;overflow:auto}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.sheet .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;font-size:15px}
+.sheet .grid small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.offline{margin:12px 16px 0;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.proto-note{font-size:12px;color:var(--muted);padding:16px 16px 0;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .2s ease}@keyframes in{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+
+</head>
+<body>
+<div id="banda-archivo" role="note" style="position:sticky;top:0;z-index:50;background:#173954;color:#fff;font:600 13px/1.35 system-ui,sans-serif;padding:8px 16px;text-align:center">Versión archivada v0.2 · 5 oct 2026 · Marca del proyecto y trato de tú. No es la versión actual: para volver, usa “Atrás”.</div>
+<div class="app" id="app"></div>
+<div id="hoja"></div>
+
+<script>
+const LOGO = "data:image/png;base64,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";
+const FIRMA = "data:image/png;base64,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";
+
+const LINEAS = {"arandanos": [{"nombre": "Arándano fresco", "codigo": "0810.4000", "desc": "Arándanos, arándanos y otras frutas del género Vaccinium", "base": "30", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 750, "pag": 128, "nota": ""}, {"nombre": "Arándano congelado", "codigo": "0811.9090", "desc": "Otro", "base": "30", "cat": "A17", "anios": ["28,2", "26,5", "24,7", "22,9", "21,2", "19,4", "17,6", "15,9", "14,1", "12,4", "10,6", "8,8", "7,1", "5,3", "3,5", "1,8", "0", "0", "0", "0"], "no": 765, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Arándano deshidratado", "codigo": "0813.4090", "desc": "Otro", "base": "25", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 775, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}], "pitahaya": [{"nombre": "Pitahaya fresca", "codigo": "0810.9080", "desc": "fruta del dragón", "base": "20", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 760, "pag": 128, "nota": ""}, {"nombre": "Pitahaya congelada o pulpa", "codigo": "0811.9090", "desc": "Otro", "base": "30", "cat": "A17", "anios": ["28,2", "26,5", "24,7", "22,9", "21,2", "19,4", "17,6", "15,9", "14,1", "12,4", "10,6", "8,8", "7,1", "5,3", "3,5", "1,8", "0", "0", "0", "0"], "no": 765, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Pitahaya deshidratada", "codigo": "0813.4090", "desc": "Otro", "base": "25", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 775, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}], "quinua": [{"nombre": "Quinua en grano", "codigo": "1008.5090", "desc": "Otro", "base": "3", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 859, "pag": 131, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Harina de quinua", "codigo": "1102.9090", "desc": "Otro", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 868, "pag": 131, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Hojuelas de quinua", "codigo": "1104.1990", "desc": "Otro", "base": "20", "cat": "E", "anios": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E"], "no": 879, "pag": 132, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Quinua perlada o trabajada", "codigo": "1104.2990", "desc": "Otro", "base": "20", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 883, "pag": 132, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Quinua inflada o tostada", "codigo": "1904.1000", "desc": "Alimentos preparados obtenidos por inflado o tostado de cereales o productos de cereales", "base": "10", "cat": "A15", "anios": ["9,3", "8,7", "8", "7,3", "6,7", "6", "5,3", "4,7", "4", "3,3", "2,7", "2", "1,3", "0,7", "0", "0", "0", "0", "0", "0"], "no": 1211, "pag": 142, "nota": ""}], "cacao": [{"nombre": "Cacao en grano", "codigo": "1801.0000", "desc": "Granos de cacao, enteros o partidos, crudos o tostados", "base": "8", "cat": "A5", "anios": ["6,4", "4,8", "3,2", "1,6", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1187, "pag": 141, "nota": ""}, {"nombre": "Pasta o licor de cacao", "codigo": "1803.1000", "desc": "No desgrasado", "base": "10", "cat": "A5", "anios": ["8", "6", "4", "2", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1189, "pag": 141, "nota": ""}, {"nombre": "Manteca de cacao", "codigo": "1804.0000", "desc": "Manteca de cacao, grasa y aceite", "base": "22", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1191, "pag": 141, "nota": ""}, {"nombre": "Cacao en polvo sin azúcar", "codigo": "1805.0000", "desc": "Cacao en polvo, sin azúcar añadido ni otro edulcorante", "base": "15", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1192, "pag": 141, "nota": ""}], "chocolate": [{"nombre": "Chocolate en barra sin relleno", "codigo": "1806.3200", "desc": "No lleno", "base": "10", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1196, "pag": 141, "nota": ""}, {"nombre": "Chocolate en barra relleno", "codigo": "1806.3100", "desc": "Los demás, en bloques, losas o barras: --Relleno", "base": "8", "cat": "A10", "anios": ["7,2", "6,4", "5,6", "4,8", "4", "3,2", "2,4", "1,6", "0,8", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1195, "pag": 141, "nota": ""}, {"nombre": "Bombones y demás chocolates", "codigo": "1806.9000", "desc": "Otro", "base": "8", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1197, "pag": 141, "nota": ""}, {"nombre": "Cacao en polvo con azúcar", "codigo": "1806.1000", "desc": "Cacao en polvo, con adición de azúcar u otro edulcorante", "base": "10", "cat": "E", "anios": ["E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E", "E"], "no": 1193, "pag": 141, "nota": ""}], "snacks_procesados": [{"nombre": "Chips de papa", "codigo": "2005.2000", "desc": "Patatas", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1237, "pag": 143, "nota": ""}, {"nombre": "Chips de plátano y snacks de fruta", "codigo": "2008.9990", "desc": "Otro", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1296, "pag": 145, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Maní tostado", "codigo": "2008.1120", "desc": "Cacahuetes tostados", "base": "5", "cat": "A5", "anios": ["4", "3", "2", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1265, "pag": 144, "nota": ""}, {"nombre": "Mezclas de frutos secos y semillas", "codigo": "2008.1999", "desc": "Otro", "base": "5", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1272, "pag": 144, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}, {"nombre": "Extruidos e inflados de cereales", "codigo": "1904.1000", "desc": "Alimentos preparados obtenidos por inflado o tostado de cereales o productos de cereales", "base": "10", "cat": "A15", "anios": ["9,3", "8,7", "8", "7,3", "6,7", "6", "5,3", "4,7", "4", "3,3", "2,7", "2", "1,3", "0,7", "0", "0", "0", "0", "0", "0"], "no": 1211, "pag": 142, "nota": ""}, {"nombre": "Granola y barras de cereal", "codigo": "1904.2000", "desc": "Preparaciones alimenticias obtenidas a partir de copos de cereales sin tostar o de mezclas de copos de cereales sin tostar y copos de cereales tostados o cereales hinchados", "base": "10", "cat": "A15", "anios": ["9,3", "8,7", "8", "7,3", "6,7", "6", "5,3", "4,7", "4", "3,3", "2,7", "2", "1,3", "0,7", "0", "0", "0", "0", "0", "0"], "no": 1212, "pag": 142, "nota": ""}, {"nombre": "Galletas dulces", "codigo": "1905.3100", "desc": "Galletas dulces; gofres y barquillos: --Galletas dulces", "base": "10", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 1217, "pag": 142, "nota": ""}, {"nombre": "Fruta deshidratada", "codigo": "0813.4090", "desc": "Otro", "base": "25", "cat": "A0", "anios": ["0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "no": 775, "pag": 129, "nota": "línea residual 'Otro/Demás' de la partida: confirmar que incluye este producto"}]};
+
+const PRODUCTOS = [
+  {id:"quinua", nombre:"Quinua", tu:"Tu quinua", bg:"#F6E3CF"},
+  {id:"arandanos", nombre:"Arándano", tu:"Tu arándano", bg:"#E3E6F3"},
+  {id:"pitahaya", nombre:"Pitahaya", tu:"Tu pitahaya", bg:"#FBE0EA"},
+  {id:"chocolate", nombre:"Chocolate", tu:"Tu chocolate", bg:"#EDDCCD"},
+  {id:"snacks_procesados", nombre:"Snacks", tu:"Tus snacks", bg:"#FCEBC5"},
+  {id:"cacao", nombre:"Cacao", tu:"Tu cacao", bg:"#F8E0C8"}
+];
+const MERCADOS = [
+  {id:"china", nombre:"China", cc:"CN", listo:true, estado:"Tratado vigente"},
+  {id:"canada", nombre:"Canadá", cc:"CA", estado:"Tratado aprobado"},
+  {id:"costa_rica", nombre:"Costa Rica", cc:"CR", estado:"Tratado aprobado"},
+  {id:"corea", nombre:"Corea del Sur", cc:"KR", estado:"Tratado aprobado"},
+  {id:"eau", nombre:"Emiratos Árabes Unidos", cc:"AE", pend:true, estado:"Pendiente de ratificación"}
+];
+
+const SVG_PROD = {
+  quinua:'<path d="M32 60 V26" stroke="#6E8B3D" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 48 C26 44 21 44 16 46" stroke="#6E8B3D" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="10" r="5" fill="#C2492B"/><circle cx="25.5" cy="17" r="5" fill="#D9682F"/><circle cx="38.5" cy="17" r="5" fill="#C2492B"/><circle cx="32" cy="22" r="5" fill="#E09A32"/><circle cx="24" cy="26" r="5" fill="#E09A32"/><circle cx="40" cy="26" r="5" fill="#D9682F"/><circle cx="28" cy="33" r="4.5" fill="#C2492B"/><circle cx="36" cy="33" r="4.5" fill="#E09A32"/><circle cx="30" cy="9" r="1.2" fill="#fff" opacity=".5"/><circle cx="38" cy="25" r="1" fill="#fff" opacity=".5"/><circle cx="27" cy="32" r=".9" fill="#5A3420" opacity=".35"/>',
+  arandanos:'<path d="M38 16 C44 6 54 7 57 9 C53 16 46 18 38 16z" fill="#5C9A3A"/><circle cx="33" cy="23" r="10" fill="#4A578F"/><circle cx="23" cy="40" r="13" fill="#3E4C8C"/><circle cx="43" cy="42" r="11" fill="#55639F"/><path d="M29 18 l4 3 4 -3" stroke="#26305E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 35 l5 3 5 -3" stroke="#26305E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M39 38 l4 3 4 -3" stroke="#26305E" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="17" cy="44" r="2.5" fill="#fff" opacity=".3"/><circle cx="28" cy="25" r="2" fill="#fff" opacity=".3"/><circle cx="47" cy="46" r="1.2" fill="#fff" opacity=".4"/>',
+  pitahaya:'<path d="M32 18 L27 5 L37 5z" fill="#5C9A3A"/><ellipse cx="32" cy="38" rx="17" ry="21" fill="#D6336C"/><path d="M17 31 L8 24 L19 25z" fill="#5C9A3A"/><path d="M47 31 L56 24 L45 25z" fill="#5C9A3A"/><path d="M17 48 L8 49 L17 42z" fill="#5C9A3A"/><path d="M47 48 L56 49 L47 42z" fill="#5C9A3A"/><path d="M25 25 L20 16 L30 20z" fill="#7DB04F"/><path d="M39 25 L44 16 L34 20z" fill="#7DB04F"/><path d="M24 36 q8 -5 16 0" stroke="#A8204F" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M24 46 q8 -5 16 0" stroke="#A8204F" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="23" cy="30" r="1.3" fill="#fff" opacity=".45"/><circle cx="38" cy="52" r="1" fill="#fff" opacity=".45"/>',
+  chocolate:'<rect x="14" y="8" width="36" height="48" rx="4" fill="#5A3420"/><rect x="18" y="12" width="13" height="10" rx="2" fill="#73452B"/><rect x="33" y="12" width="13" height="10" rx="2" fill="#73452B"/><rect x="18" y="25" width="13" height="10" rx="2" fill="#73452B"/><rect x="33" y="25" width="13" height="10" rx="2" fill="#73452B"/><circle cx="50" cy="9" r="7" fill="#EDDCCD"/><path d="M12 40 H52 V58 H12z" fill="#C97D2A"/><path d="M12 40 H52" stroke="#8F5B33" stroke-width="2"/><path d="M20 49 H44" stroke="#FFE2A8" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="16" r=".9" fill="#fff" opacity=".35"/>',
+  snacks_procesados:'<ellipse cx="22" cy="28" rx="10" ry="7" fill="#F2B233" transform="rotate(-20 22 28)"/><ellipse cx="42" cy="27" rx="10" ry="7" fill="#E9A21F" transform="rotate(16 42 27)"/><ellipse cx="32" cy="21" rx="9" ry="6" fill="#F6C453"/><path d="M8 34 H56 C56 47 46 55 32 55 C18 55 8 47 8 34z" fill="#C2492B"/><path d="M13 42 H51" stroke="#F96C28" stroke-width="2.5"/><circle cx="20" cy="27" r="1" fill="#8F5B33" opacity=".6"/><circle cx="33" cy="20" r="1" fill="#8F5B33" opacity=".6"/><circle cx="44" cy="27" r="1" fill="#8F5B33" opacity=".6"/>',
+  cacao:'<path d="M32 7 V2" stroke="#5C9A3A" stroke-width="3" stroke-linecap="round"/><path d="M32 6 C46 12 50 30 46 46 C43 56 37 60 32 60 C27 60 21 56 18 46 C14 30 18 12 32 6z" fill="#D9822B"/><path d="M32 8 V58" stroke="#B4621C" stroke-width="2" fill="none"/><path d="M25 11 C21 26 21 44 26 57" stroke="#B4621C" stroke-width="2" fill="none"/><path d="M39 11 C43 26 43 44 38 57" stroke="#B4621C" stroke-width="2" fill="none"/><circle cx="21" cy="30" r="1.2" fill="#fff" opacity=".4"/><circle cx="36" cy="22" r="1" fill="#fff" opacity=".4"/>'
+};
+const prodIco = (id, s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${SVG_PROD[id]}</svg>`;
+const ic = (d, s = 22, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  back:'<path d="M15 5l-7 7 7 7"/>', next:'<path d="M9 5l7 7-7 7"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  comercial:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  operatividad:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4"/><path d="M12 11v10"/>',
+  formalidad:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><circle cx="12" cy="15" r="3"/>',
+  mas:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>', warn:'<path d="M4 5v4h5v4h5v4h6"/>',
+  bad:'<circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/>', pend:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  prep:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 4-3 5-4 6"/>',
+  no:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>', alerta:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>',
+  tri:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>', duda:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/>',
+  libro:'<path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/>', mapa:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  flecha:'<path d="M3 12h15"/><path d="M13 6l6 6-6 6"/>', mas2:'<path d="M12 5v14M5 12h14"/>',
+  abajo:'<path d="M6 9l6 6 6-6"/>', arriba:'<path d="M6 15l6-6 6 6"/>', nube:'<path d="M3 3l18 18"/><path d="M7 18a5 5 0 0 1-.5-10M10 6.3A6 6 0 0 1 18 9a4.5 4.5 0 0 1 2.5 7.6"/>'
+};
+const CAPAS = [
+  {id:"comercial", nombre:"Cuánto paga", stack:"Capa Comercial"},
+  {id:"operatividad", nombre:"Qué cumplir", stack:"Capa Operatividad"},
+  {id:"formalidad", nombre:"Trámites", stack:"Capa Formalidad"},
+  {id:"mas", nombre:"Beneficios", stack:"Para profundizar"}
+];
+
+/* Regla de origen (Anexo 4 y Cap. 4 del TLC Ecuador–China) */
+const ORIGEN = [
+  {p:["0810.4","0810.9"], t:"Si la fruta fue cultivada y cosechada en Ecuador, ya cuenta como ecuatoriana.", si:"Fruta cultivada en Ecuador", c:"Art. 4.3 (c), pág. 20 · Anexo 4, cap. 08, pág. 710"},
+  {p:["0811.9","0813.4"], t:"La fruta que congelas o deshidratas tiene que ser ecuatoriana. Si compras fruta de otro país y la procesas aquí, no califica.", si:"Fruta ecuatoriana procesada aquí", no:"Fruta importada y procesada aquí", c:"Anexo 4, cap. 08 (cambio de capítulo), pág. 710"},
+  {p:["1008.5"], t:"La quinua tiene que ser cultivada y cosechada en Ecuador.", si:"Quinua cultivada en Ecuador", c:"Anexo 4, cap. 10 (enteramente obtenida), pág. 710"},
+  {p:["1102.9"], t:"Con quinua ecuatoriana, cumple. Si usas grano importado, consulta antes: la regla es técnica y moler no basta para dar origen.", c:"Anexo 4, 1102.90, pág. 710 · Art. 4.7 (k), pág. 22", rev:true},
+  {p:["1104.1","1104.2"], t:"El grano tiene que ser ecuatoriano. La regla no acepta grano importado.", si:"Grano ecuatoriano", no:"Grano importado", c:"Anexo 4, 1104.19 y 1104.29, págs. 710-711"},
+  {p:["1904."], t:"Puedes usar cereales importados si los transformas en Ecuador en un producto inflado, tostado o en granola.", si:"Cereal importado transformado aquí", c:"Anexo 4, 19.04 (cambio de capítulo), pág. 714"},
+  {p:["1905."], t:"Puedes usar harinas e insumos importados si elaboras la galleta en Ecuador.", si:"Galleta elaborada en Ecuador", c:"Anexo 4, 19.05 (cambio de capítulo), pág. 714"},
+  {p:["1801."], t:"El cacao en grano tiene que ser cultivado en Ecuador.", si:"Cacao cultivado en Ecuador", c:"Anexo 4, 18.01, pág. 714 · Art. 4.3 (c)"},
+  {p:["1803.","1804.","1805."], t:"Tiene que elaborarse con cacao ecuatoriano. Si usas grano importado, no califica.", si:"Cacao ecuatoriano", no:"Grano de cacao importado", c:"Anexo 4, 18.03 a 18.05 (cambio de capítulo), pág. 714"},
+  {p:["1806."], t:"Puedes usar azúcar, leche en polvo u otros insumos importados, siempre que los transformes en chocolate en Ecuador.", si:"Chocolate elaborado en Ecuador", c:"Anexo 4, 18.06 (cambio de partida), pág. 714"},
+  {p:["2005.","2008."], t:"Puedes usar materia prima importada de otro tipo (por ejemplo papa, plátano o maní en grano) si la transformas en Ecuador en el snack.", si:"Snack elaborado en Ecuador", c:"Anexo 4, cap. 20 (cambio de capítulo), pág. 715"}
+];
+const origenDe = cod => ORIGEN.find(o => o.p.some(x => cod.startsWith(x)));
+
+const ALERTAS = {
+  arandanos:["El arándano congelado baja muy despacio: paga 0% recién desde el año 17."],
+  pitahaya:["La pitahaya congelada baja muy despacio: paga 0% recién desde el año 17.","La pitahaya tiene línea propia en China (“fruta del dragón”)."],
+  quinua:["Las hojuelas de quinua no tienen rebaja: siguen pagando 20%.","La quinua inflada o tostada llega a 0% en el año 15."],
+  chocolate:["El cacao en polvo con azúcar no tiene rebaja. El cacao en polvo sin azúcar paga 0% desde el inicio.","El chocolate relleno paga 0% recién desde el año 10."],
+  snacks_procesados:["Los extruidos y la granola llegan a 0% en el año 15.","El maní tostado llega a 0% en el año 5."],
+  cacao:["El cacao en grano y la pasta de cacao llegan a 0% en el año 5. La manteca y el cacao en polvo, desde el inicio."]
+};
+const FRESCO = ["0810.4","0810.9"];
+
+const BENEFICIOS = [
+  {g:"comercial", t:"Tus muestras entran sin arancel", d:"Las muestras sin valor comercial que envíes a compradores en China no pagan arancel.", c:"Art. 3.9, pág. 14"},
+  {g:"comercial", t:"Productos para ferias, sin arancel", d:"Lo que lleves para exhibir en ferias o eventos entra temporalmente sin pagar arancel. No lo puedes vender allá y la aduana puede pedir una garantía.", c:"Art. 3.8, págs. 13-14"},
+  {g:"comercial", t:"Se te aplica el arancel más bajo", d:"Si China baja su arancel general por debajo de lo que fija el tratado, pagas el menor.", c:"Art. 3.4.4, pág. 10"},
+  {g:"comercial", t:"Las rebajas se pueden adelantar", d:"Los dos países pueden acordar acelerar el calendario, y cada uno puede adelantarlo por su cuenta.", c:"Arts. 3.4.5 a 3.4.7, pág. 10"},
+  {g:"comercial", t:"Apoyo a pequeñas y medianas empresas", d:"Los países cooperarán para apoyar a nuevas PYMEs exportadoras y su participación en ferias y misiones comerciales.", c:"Art. 16.6, págs. 92-93"},
+  {g:"operatividad", t:"Despacho rápido de perecederos", d:"Si tu fruta cumple todos los requisitos, la aduana china debe despacharla en el menor tiempo posible.", c:"Art. 5.12.5, pág. 35"},
+  {g:"operatividad", t:"El empaque no afecta el origen", d:"Los envases de venta y los contenedores no cuentan para saber si tu producto es ecuatoriano, aunque sean importados.", c:"Art. 4.10, págs. 23-24"},
+  {g:"operatividad", t:"Si retienen tu producto por una norma técnica, deben decirte por qué", d:"China tiene que avisar sin demora al importador la razón de la retención.", c:"Art. 8.7, pág. 51"},
+  {g:"operatividad", t:"Tiempo para adaptarte a normas nuevas", d:"Un reglamento técnico nuevo debe publicarse al menos 6 meses antes de aplicarse.", c:"Art. 8.8, pág. 52"},
+  {g:"operatividad", t:"Un canal para resolver problemas sanitarios", d:"Si una medida sanitaria frena tu producto, Ecuador puede pedir consultas técnicas, que deben hacerse dentro de 30 días hábiles.", c:"Art. 7.12, págs. 47-48"},
+  {g:"operatividad", t:"Cooperación para la pequeña agricultura", d:"Transferencia de tecnología, buenas prácticas agrícolas y asociatividad.", c:"Art. 16.4, pág. 90"},
+  {g:"formalidad", t:"Sin cargos consulares", d:"China no puede exigirte trámites ni cobros consulares para importar tu producto.", c:"Art. 3.7.2, pág. 13"},
+  {g:"formalidad", t:"Si el certificado no llega a tiempo, no pierdes el beneficio", d:"Tu comprador paga el arancel normal o deja una garantía, y luego pide la devolución al presentar el certificado.", c:"Arts. 4.16 y 4.17, pág. 27"},
+  {g:"formalidad", t:"Consulta previa a la aduana china", d:"Tu comprador puede preguntar oficialmente el código o el origen antes de exportar. Respuesta en máximo 90 días.", c:"Art. 5.8, págs. 33-34"},
+  {g:"formalidad", t:"Puedes apelar", d:"Si la aduana toma una decisión que te perjudica, hay derecho a revisión administrativa y judicial.", c:"Art. 5.9, pág. 34"},
+  {g:"formalidad", t:"Documentos digitales", d:"Los países se esforzarán por aceptar documentos electrónicos y crear una ventanilla única.", c:"Art. 10.8, págs. 61-62"},
+  {g:"formalidad", t:"Quién puede reclamar", d:"No puedes demandar directamente con base en el tratado. El reclamo lo hace el Estado ecuatoriano.", c:"Art. 13.19, pág. 83"}
+];
+
+/* ---------- utilidades ---------- */
+const num = v => v === "E" ? null : parseFloat(String(v).replace(",", "."));
+const fmt = n => (Math.round(n * 10) / 10).toString().replace(".", ",") + "%";
+function estado(l){
+  if (l.cat === "E") return {k:"bad", txt:"Sin rebaja", corto:"Sin rebaja"};
+  if (l.cat === "A0") return {k:"ok", txt:"0% desde el inicio", corto:"0%"};
+  const i = l.anios.findIndex(v => num(v) === 0) + 1;
+  return {k:"warn", txt:`Rebaja gradual · 0% en el año ${i}`, corto:`Año ${i}`, cero:i};
+}
+const pill = (k, txt) => `<span class="pill s-${k}">${ic(I[k], 16, 2.5)}${txt}</span>`;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const prod = () => PRODUCTOS.find(p => p.id === st.prod);
+let CITAS = [];
+function cita(texto, extra){
+  const i = CITAS.push({texto, extra}) - 1;
+  return `<div class="cite"><span>${ic(I.libro, 16, 2)}${texto}</span><button type="button" data-cita="${i}">Ver fuente</button></div>`;
+}
+
+function grafico(l){
+  if (l.cat === "A0") return `<div class="chart"><div class="flat" role="img" aria-label="0% todos los años"></div><div class="axis"><span>Año 1</span><span class="end">0% desde el inicio</span></div></div>`;
+  if (l.cat === "E") return `<div class="chart"><div class="hatch" role="img" aria-label="Sigue en ${fmt(num(l.base))} todos los años"></div><div class="axis"><span>Año 1 a 20</span><span>Sigue en ${fmt(num(l.base))}</span></div></div>`;
+  const b = num(l.base), e = estado(l);
+  const bars = l.anios.map((v, i) => { const n = num(v); return n === 0 ? `<i class="z" title="Año ${i+1}: 0%"></i>` : `<i style="height:${Math.max(4, Math.round(n / b * 80))}px" title="Año ${i+1}: ${fmt(n)}"></i>`; }).join("");
+  const mid = num(l.anios[9]);
+  return `<div class="chart"><div class="bars" role="img" aria-label="Arancel por año: ${fmt(num(l.anios[0]))} el año 1, 0% desde el año ${e.cero}">${bars}</div>
+    <div class="axis"><span>Año 1</span><span>${e.cero > 10 ? `Año 10 · ${fmt(mid)}` : ""}</span><span class="end">Año ${e.cero} · 0%</span></div></div>`;
+}
+
+/* ---------- estado ---------- */
+let st = {pantalla:"inicio", prod:"pitahaya", capa:"comercial", pres:0, abiertos:{comercial:true}};
+try { const g = JSON.parse(localStorage.getItem("exportando-v2") || "{}"); if (g.prod && LINEAS[g.prod]) st.prod = g.prod; if (g.capa) st.capa = g.capa; if (g.pantalla) st.pantalla = g.pantalla; } catch (e) {}
+const guardar = () => { try { localStorage.setItem("exportando-v2", JSON.stringify({prod:st.prod, capa:st.capa, pantalla:st.pantalla})); } catch (e) {} };
+function ir(cambios){ Object.assign(st, cambios); guardar(); render(); window.scrollTo(0, 0); }
+
+function conteo(){ const r = {ok:0, warn:0, bad:0}; LINEAS[st.prod].forEach(l => r[estado(l).k]++); return r; }
+function resumen(){
+  const r = conteo(), n = LINEAS[st.prod].length;
+  return r.ok === n ? "Todas sus presentaciones entran con 0% desde el inicio." : `${r.ok} de ${n} presentaciones entran con 0% desde el inicio.`;
+}
+const offline = () => (typeof navigator !== "undefined" && navigator.onLine === false) ? `<div class="offline" role="status"><b>Sin internet.</b> Estás viendo los datos guardados.</div>` : "";
+const barra = (titulo, sub, atras, cambiar) => `<header class="top">
+  <button class="icon-btn" type="button" data-ir="${atras}" aria-label="Volver">${ic(I.back, 26, 2.5)}</button>
+  <div class="t"><b>${titulo}</b>${sub ? `<span style="color:var(--ok)">${sub}</span>` : ""}</div>
+  ${cambiar ? `<button class="link-btn" type="button" data-ir="inicio">Cambiar</button>` : ""}</header>`;
+
+/* ---------- pantallas ---------- */
+function pInicio(){
+  const prods = PRODUCTOS.map(p => `<button class="prod" type="button" data-prod="${p.id}" aria-pressed="${st.prod === p.id}">
+      ${st.prod === p.id ? `<span class="check">${ic('<path d="M5 12.5l4.5 4.5L19 7"/>', 14, 3)}</span>` : ""}
+      <span class="ico" style="background:${p.bg}">${prodIco(p.id, 50)}</span>${p.nombre}</button>`).join("");
+  const mks = MERCADOS.map(m => `<div class="list-row"><b>${m.nombre}</b>${m.listo ? `<span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ok)">${ic(I.ok,16,2.5)}Vigente · Datos listos</span>` : m.pend ? `<span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--pend)">${ic(I.pend,16,2.5)}Pendiente de ratificación</span>` : `<span class="muted" style="font-size:14px">Aprobado · En preparación</span>`}</div>`).join("");
+  return `<section class="hero">
+      <div class="hero-top"><img src="${LOGO}" alt="Exportando Ecuador" width="190" height="54"><span class="tag-proto">Prototipo</span></div>
+      <h1>Lo que nace en nuestros territorios, también puede llegar <em>más lejos</em>.</h1>
+      <p>Primero, conoce el camino: aranceles, requisitos y trámites de 5 tratados.</p>
+    </section>
+    ${offline()}
+    <section class="pad stack" style="margin-top:18px">
+      <div class="eyebrow">Paso 1 · Elige tu producto</div>
+      <div class="prods">${prods}</div>
+    </section>
+    <section class="pad stack" style="margin-top:20px">
+      <div class="eyebrow">Mercados con tratado</div>
+      <div class="list">${mks}</div>
+    </section>
+    <footer class="foot"><img src="${FIRMA}" alt="Libre Razón · CFLI/FCIL Fondo Canadá para Iniciativas Locales · Canadá" width="300" height="65">
+      <span>Datos revisados el [FECHA] · Fuente: textos oficiales de los tratados</span></footer>`;
+}
+
+function pMercado(){
+  const p = prod();
+  const china = `<button class="mk" type="button" data-ir="capa">
+      <div class="mk-h"><span class="cc on">CN</span><span class="mk-n">China</span>${ic(I.next, 24, 2.5)}</div>
+      ${pill("ok", "Tratado vigente")}
+      <div>${resumen()}</div></button>`;
+  const otros = MERCADOS.filter(m => !m.listo).map(m => `<div class="mk-off">
+      <div class="mk-h"><span class="cc">${m.cc}</span><span class="mk-n" style="font-size:22px">${m.nombre}</span></div>
+      ${m.pend ? pill("pend", "Pendiente de ratificación") + `<div class="muted" style="font-size:15px">Aún no rige. Datos en preparación.</div>` : `<div class="muted" style="font-size:15px">${m.estado} · Datos en preparación</div>`}</div>`).join("");
+  return `${barra("Paso 2 de 2", "", "inicio", false)}${offline()}
+    <section class="pad stack" style="margin-top:14px">
+      <div class="list-row list" style="border-bottom:1px solid var(--line)"><span style="display:flex;align-items:center;gap:12px"><span class="ico" style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:${p.bg}">${prodIco(p.id, 38)}</span><span><span class="muted" style="font-size:13px;display:block">Tu producto</span><b style="font-size:18px">${p.nombre}</b></span></span><button class="link-btn" type="button" data-ir="inicio">Cambiar</button></div>
+      <h1 class="disp" style="font-size:34px;line-height:1.02">¿A dónde quieres vender?</h1>
+      ${china}${otros}
+      <button class="btn" type="button" data-ir="comparativo">${ic(I.mapa, 20, 2.5)}Ver ${p.tu.toLowerCase()} en los 5 mercados</button>
+    </section>`;
+}
+
+function capaComercial(){
+  const r = conteo();
+  let h = `<div style="display:flex;flex-wrap:wrap;gap:8px">${r.ok ? pill("ok", `${r.ok} con 0% desde el inicio`) : ""}${r.warn ? pill("warn", `${r.warn} con rebaja gradual`) : ""}${r.bad ? pill("bad", `${r.bad} sin rebaja`) : ""}</div>`;
+  LINEAS[st.prod].forEach(l => {
+    const e = estado(l), a1 = l.anios[0];
+    const cifra = l.cat === "E" ? fmt(num(l.base)) : fmt(num(a1));
+    const ctx = l.cat === "E" ? "igual que antes del acuerdo" : l.cat === "A0" ? `antes pagaba <s>${fmt(num(l.base))}</s>` : `en el año 1 · antes <s>${fmt(num(l.base))}</s>`;
+    h += `<article class="card"><h2>${l.nombre}</h2>${pill(e.k, e.txt)}
+      <div class="nums"><span class="big">${cifra}</span><span class="muted">${ctx}</span></div>
+      ${grafico(l)}
+      ${l.cat !== "A0" && l.cat !== "E" ? `<div class="soft">Año en curso: <b>por confirmar</b> (falta la fecha de entrada en vigor).</div>` : ""}
+      ${l.nota ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Usa la línea “Otro” de la partida. Por confirmar que incluye este producto.</span></div>` : ""}
+      ${cita(`Anexo 2 · línea ${l.no} · pág. ${l.pag}`, l)}</article>`;
+  });
+  const al = ALERTAS[st.prod] || [];
+  if (al.length) h += `<aside class="ojo"><b style="display:flex;align-items:center;gap:8px;font-size:18px;color:var(--warn)">${ic(I.tri, 22, 2.5)}Ojo con…</b><ul>${al.map(a => `<li>${a}</li>`).join("")}</ul></aside>`;
+  h += `<article class="card"><h3>¿Hay cupos o límites?</h3><p style="margin:0">No hay cupos. Durante los primeros años, China podría frenar la rebaja por un tiempo (salvaguardia) si las importaciones dañan a sus productores: hasta 3 años, más 1 de prórroga.</p>${cita("Cap. 6, Arts. 6.3, 6.4 y 6.9, págs. 39-42")}</article>`;
+  return h;
+}
+
+function capaOperatividad(){
+  const ls = LINEAS[st.prod];
+  const grupos = [];
+  ls.forEach(l => { const o = origenDe(l.codigo); const g = grupos.find(x => x.o === o); g ? g.n.push(l.nombre) : grupos.push({o, n:[l.nombre]}); });
+  let h = `<h2 class="sec-t">¿Qué tiene que ser ecuatoriano?</h2>`;
+  grupos.forEach(({o, n}) => {
+    h += `<article class="card"><div class="kicker">${n.join(" · ")}</div>
+      <p style="margin:0;font-size:17px">${o ? o.t : "Revisar regla."}</p>
+      ${o && o.rev ? pill("warn", "Consulta antes de exportar") : ""}
+      ${o && o.si ? `<div class="yes">${ic(I.ok, 20, 2.5)}Sí cuenta: ${o.si}</div>` : ""}
+      ${o && o.no ? `<div class="no">${ic(I.no, 20, 2.5)}No cuenta: ${o.no}</div>` : ""}
+      ${o ? cita(o.c) : ""}</article>`;
+  });
+  h += `<h2 class="sec-t">Reglas que valen para todos</h2>
+    <article class="card" style="gap:0;padding-block:6px">
+      <div class="rule"><span class="k">10%</span><span>Insumos importados que no cumplen la regla: se aceptan hasta el 10% del valor FOB.</span></div>
+      <div class="rule"><span class="k" style="color:var(--bad)">${ic(I.no, 26)}</span><span>Solo empacar, etiquetar, lavar o seleccionar <b>no basta</b> para que cuente como ecuatoriano.</span></div>
+      <div class="rule"><span class="k">${ic(I.flecha, 26)}</span><span><b>Envío directo</b> de Ecuador a China. Escalas solo por transporte y bajo control de aduana.</span></div>
+      <div class="rule"><span class="k">${ic(I.mas2, 26)}</span><span>Insumos de China <b>cuentan como ecuatorianos</b> al calcular el origen.</span></div>
+      ${cita("Cap. 4, Arts. 4.5, 4.6, 4.7 y 4.13, págs. 21-25")}
+    </article>`;
+  const fresco = ls.some(l => FRESCO.some(x => l.codigo.startsWith(x)));
+  h += fresco
+    ? `<h2 class="sec-t">Permiso sanitario</h2><article class="card"><p style="margin:0;font-size:17px">El tratado <b>no reemplaza</b> el permiso sanitario. Para fruta fresca, China puede exigir un protocolo fitosanitario.</p><p class="muted" style="margin:0">Los dos países deben negociarlo pronto, con base científica, y China debe dar prioridad a las solicitudes de Ecuador.</p>
+       <div class="gap"><b>${ic(I.duda, 18, 2.5)}Lo que el tratado no dice</b><span>Si tu fruta ya tiene protocolo aprobado con China. Lo agregaremos desde otras fuentes.</span></div>${cita("Cap. 7, Arts. 7.3 a 7.5, págs. 44-45")}</article>`
+    : `<h2 class="sec-t">Requisitos sanitarios y etiquetado</h2><article class="card"><p style="margin:0;font-size:17px">El tratado confirma las reglas sanitarias de la OMC y crea canales de consulta, pero no detalla los requisitos de China para este producto.</p>
+       <div class="gap"><b>${ic(I.duda, 18, 2.5)}Lo que el tratado no dice</b><span>Registros, etiquetado en chino y normas del producto. Lo agregaremos desde otras fuentes.</span></div>${cita("Cap. 7, págs. 44-48 · Cap. 8, págs. 49-54")}</article>`;
+  return h;
+}
+
+function capaFormalidad(){
+  const cods = [...new Set(LINEAS[st.prod].map(l => l.codigo.slice(0, 7)))].join(" · ");
+  return `<article class="card"><h2>Certificado de origen</h2>
+      <div class="facts">
+        <div class="fact"><small>Quién lo emite</small><b>Un organismo autorizado por Ecuador</b></div>
+        <div class="fact"><small>Idioma</small><b>Inglés</b></div>
+        <div class="fact"><small>Cuándo</small><b>Antes o al momento del envío</b></div>
+        <div class="fact"><small>Validez</small><b>1 año</b></div>
+      </div>
+      <p class="muted" style="margin:0;font-size:15px">¿Se te pasó? Con causa justificada, se puede emitir después, hasta 1 año desde el envío. Si se pierde, puedes pedir una copia certificada.</p>
+      ${cita("Cap. 4, Art. 4.14, págs. 25-26 · Anexo 5, pág. 719")}</article>
+    <article class="card"><h2>Paso a paso</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>Confirma el código de tu producto</b><div class="muted" style="font-size:15px">${cods}. Tu comprador puede consultar a la aduana china: responde en máximo 90 días.</div></div></li>
+        <li><span class="n">2</span><div><b>Verifica la regla de origen</b><div class="muted" style="font-size:15px">En la pestaña “Qué cumplir”.</div></div></li>
+        <li><span class="n">3</span><div><b>Pide el certificado de origen</b><div class="muted" style="font-size:15px">Antes o al enviar, en inglés, con el código de 6 dígitos y el criterio de origen.</div></div></li>
+        <li><span class="n">4</span><div><b>Envía directo a China</b></div></li>
+        <li><span class="n">5</span><div><b>Guarda tus documentos 3 años</b><div class="muted" style="font-size:15px">Registros, compras y facturas. China puede verificar el origen después.</div></div></li>
+      </ol>
+      ${cita("Cap. 4, Arts. 4.13 a 4.18 · Cap. 5, Art. 5.8")}</article>
+    <div class="gap" style="border-radius:16px;padding:14px 16px"><b style="font-size:17px">${ic(I.duda, 20, 2.5)}Lo que el tratado no dice</b><span>Qué institución de Ecuador emite el certificado. El tratado solo habla de “organismos autorizados”. Lo agregaremos desde otras fuentes.</span></div>`;
+}
+
+function capaMas(){
+  const G = [["comercial","Para vender más"],["operatividad","Para cumplir y entregar"],["formalidad","Para trámites y derechos"]];
+  return `<p class="muted" style="margin:0">Del tratado con China. Valen para todos los productos.</p>` + G.map(([g, t]) => {
+    const xs = BENEFICIOS.filter(b => b.g === g), abierto = !!st.abiertos[g];
+    return `<div class="acc"><button type="button" data-acc="${g}" aria-expanded="${abierto}">${ic(I[g], 22)}<b>${t}</b><span class="muted" style="font-size:14px">${xs.length}</span>${ic(abierto ? I.arriba : I.abajo, 20, 2.5)}</button>
+      ${abierto ? `<div class="items">${xs.map(b => { const i = CITAS.push({texto:b.c}) - 1; return `<div class="ben"><b>${b.t}</b><p>${b.d}</p><button type="button" data-cita="${i}">${b.c}</button></div>`; }).join("")}</div>` : ""}</div>`;
+  }).join("");
+}
+
+function pCapa(){
+  const p = prod(), c = CAPAS.find(x => x.id === st.capa);
+  const cuerpo = {comercial:capaComercial, operatividad:capaOperatividad, formalidad:capaFormalidad, mas:capaMas}[st.capa]();
+  const sub = {comercial:"Arancel que paga tu comprador en China", operatividad:"Para que tu producto use el tratado", formalidad:"Documentos para usar el arancel del tratado", mas:"Para profundizar"}[st.capa];
+  const nav = CAPAS.map(x => `<button type="button" data-capa="${x.id}" ${x.id === st.capa ? 'aria-current="page"' : ""}><span>${ic(I[x.id], 22)}</span>${x.nombre}</button>`).join("");
+  return `${barra(`${p.nombre} · China`, "Tratado vigente", "mercado", true)}${offline()}
+    <div class="layer-h"><div class="sq">${ic(I[c.id], 26, 2)}</div><div><h1>${c.id === "mas" ? "Más beneficios" : c.nombre}</h1><div class="muted" style="font-size:14px">${sub}</div></div></div>
+    <section class="pad stack" style="margin-top:8px">${cuerpo}</section>
+    <nav class="nav" aria-label="Capas">${nav}</nav>`;
+}
+
+function pComparativo(){
+  const p = prod(), ls = LINEAS[st.prod];
+  if (st.pres >= ls.length) st.pres = 0;
+  const l = ls[st.pres], e = estado(l);
+  const seg = ls.map((x, i) => `<button type="button" data-pres="${i}" aria-pressed="${i === st.pres}">${cap(x.nombre.replace(new RegExp("^" + p.nombre + "\\s*", "i"), "") || x.nombre)}</button>`).join("");
+  const cifra = l.cat === "E" ? fmt(num(l.base)) : fmt(num(l.anios[0]));
+  const filas = MERCADOS.map(m => m.listo
+    ? `<button type="button" class="row-mk" data-ir="capa" style="text-align:left;width:100%"><span class="cc on">${m.cc}</span><span class="info"><b style="font-size:18px">${m.nombre}</b>${pill(e.k, e.txt)}<span class="muted" style="font-size:13px">Antes ${fmt(num(l.base))} · Anexo 2, línea ${l.no}, pág. ${l.pag}</span></span><span class="val">${cifra}</span></button>`
+    : `<div class="row-mk off"><span class="cc">${m.cc}</span><span class="info"><b style="font-size:18px">${m.nombre}</b>${m.pend ? pill("pend", "Pendiente de ratificación") : ""}<span class="muted" style="font-size:14px">Datos en preparación</span></span><span class="val dim" aria-hidden="true">…</span></div>`).join("");
+  const celda = x => { const s = estado(x); return `<td class="s-${s.k}">${s.corto}</td>`; };
+  const filasM = ls.map(x => `<tr><th scope="row">${x.nombre}</th>${celda(x)}${'<td class="prep">…</td>'.repeat(4)}</tr>`).join("");
+  return `${barra("Mi producto en 5 mercados", "", "mercado", false)}${offline()}
+    <section class="pad stack" style="margin-top:14px">
+      <h1 class="disp" style="font-size:34px;line-height:1.02">${p.tu} en 5 mercados</h1>
+      <div class="seg" role="group" aria-label="Presentación">${seg}</div>
+      ${filas}
+      <h2 class="sec-t">Todo de un vistazo</h2>
+      <div class="card" style="padding:10px"><div class="matrix-wrap"><table class="matrix"><thead><tr><th></th>${MERCADOS.map(m => `<th scope="col">${m.cc}</th>`).join("")}</tr></thead><tbody>${filasM}</tbody></table></div>
+      <div class="muted" style="font-size:13px;border-top:1px solid var(--line-2);padding-top:8px">“0%” = desde el inicio · “Año N” = llega a 0% ese año · “…” = en preparación</div></div>
+      <button class="btn primary" type="button" data-ir="capa" data-capa-dest="mas">Ver beneficios del tratado</button>
+    </section>`;
+}
+
+function hoja(i){
+  const c = CITAS[i], h = document.getElementById("hoja");
+  if (!c) { h.innerHTML = ""; return; }
+  const l = c.extra;
+  const det = l ? `<div class="grid">
+      <div><small>Tratado</small>TLC Ecuador–China</div><div><small>Parte</small>Anexo 2 · lista de China</div>
+      <div><small>Código</small>${l.codigo}</div><div><small>Descripción</small>${l.desc}</div>
+      <div><small>Categoría</small>${l.cat}</div><div><small>Línea</small>${l.no}</div>
+      <div><small>Arancel base</small>${fmt(num(l.base))}</div><div><small>Página del PDF</small>${l.pag}</div></div>`
+    : `<div style="font-size:17px"><b>TLC Ecuador–China</b><br>${c.texto}</div>`;
+  h.innerHTML = `<div class="scrim" data-cerrar="1"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hoja-t">
+      <div class="grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><b id="hoja-t" class="disp" style="font-size:26px">De dónde sale este dato</b><button class="icon-btn" type="button" data-cerrar="1" aria-label="Cerrar">${ic(I.close, 24, 2.5)}</button></div>
+      ${det}
+      <div class="muted" style="font-size:14px">Texto sencillo redactado por el proyecto, por validar. Revisado el [FECHA].</div></div></div>`;
+  h.querySelector(".sheet button").focus();
+}
+
+function render(){
+  CITAS = [];
+  const app = document.getElementById("app");
+  const f = {inicio:pInicio, mercado:pMercado, capa:pCapa, comparativo:pComparativo}[st.pantalla] || pInicio;
+  app.className = "app" + (st.pantalla === "capa" ? " con-nav" : "");
+  app.innerHTML = `<div class="screen">${f()}</div>` + (st.pantalla === "inicio" ? "" : `<div class="proto-note"><span><b>Prototipo.</b> Aranceles y reglas de origen leídos del texto oficial del TLC Ecuador–China (Anexo 2, lista de China; Anexo 4). Los textos sencillos deben validarse.</span><span>Canadá, Costa Rica, Corea del Sur y Emiratos se agregarán cuando se procesen sus textos oficiales.</span></div>`);
+}
+
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-prod],[data-ir],[data-capa],[data-pres],[data-acc],[data-cita],[data-cerrar]");
+  if (!t) return;
+  if (t.dataset.cerrar !== undefined) { if (ev.target === t || t.tagName === "BUTTON") document.getElementById("hoja").innerHTML = ""; return; }
+  if (t.dataset.cita !== undefined) return hoja(+t.dataset.cita);
+  if (t.dataset.prod) return ir({prod:t.dataset.prod, pantalla:"mercado", pres:0});
+  if (t.dataset.capa) return ir({capa:t.dataset.capa});
+  if (t.dataset.pres) { st.pres = +t.dataset.pres; return render(); }
+  if (t.dataset.acc) { st.abiertos[t.dataset.acc] = !st.abiertos[t.dataset.acc]; return render(); }
+  if (t.dataset.ir) return ir(t.dataset.capaDest ? {pantalla:t.dataset.ir, capa:t.dataset.capaDest} : {pantalla:t.dataset.ir});
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.getElementById("hoja").innerHTML) document.getElementById("hoja").innerHTML = ""; });
+window.addEventListener("online", render); window.addEventListener("offline", render);
+render();
+</script>
+
+</body>
+</html>
