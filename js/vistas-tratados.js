@@ -20,6 +20,7 @@ function pInicio(){
     <footer class="foot"><img src="${FIRMA}" alt="Libre Razón · CFLI/FCIL Fondo Canadá para Iniciativas Locales · Canadá" width="300" height="65">
       <span>Fuente: textos oficiales de los 5 tratados.${VERSION_PRUEBA ? " Versión de prueba, sin validación final." : ""}</span>
       <span>¿Tu señal es débil? Abre la app una vez con señal y agrégala a tu pantalla de inicio: después funciona sin internet. Los enlaces a otras páginas sí necesitan señal.</span>
+      ${botonInstalarPie()}
       ${EQUIPO ? `<button type="button" class="datos-btn" style="color:inherit" data-datos="1">Ver estado de los datos</button>
       <button type="button" class="datos-btn" style="color:inherit" data-ir="avance">Versiones y bitácora · ${APP_VERSION}</button>` : `<span style="opacity:.8">${APP_VERSION}</span>`}</footer>`;
 }

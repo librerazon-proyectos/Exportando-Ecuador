@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.2",
+ "version_actual": "v0.15.3",
  "versiones": [
   {
    "id": "v0.1",
@@ -161,6 +161,13 @@
    "fecha": "2026-12-03",
    "titulo": "Inicio y mercados en filas",
    "resumen": "En computadora y tablet, las tres opciones de Inicio (Dónde vender, Mi ruta, Tengo un problema) van en una fila, y los mercados con tratado son tarjetas: los 5 en una fila en computadora, 3 por fila en tablet. Las tarjetas de mercados de “¿A dónde quieres vender?” van de 3 en 3. En el celular todo sigue en una columna.",
+   "archivo": "versiones/v0.15.2.html"
+  },
+  {
+   "id": "v0.15.3",
+   "fecha": "2026-12-10",
+   "titulo": "Botón para instalar la app",
+   "resumen": "La primera vez que se abre la app en un celular con Chrome o Edge aparece un mensaje con el botón azul “Instalar la app”, sin instrucciones. Sale una sola vez y desaparece al instalarla. En el pie de Inicio queda el enlace “Instalar la app”. En iPhone y Firefox no aparece, porque ahí el navegador no permite instalar con un botón.",
    "archivo": null
   }
  ],
@@ -461,6 +468,20 @@
    "version": "v0.15.2",
    "titulo": "Inicio y mercados en filas",
    "detalle": "A pedido de Paco, tras una prueba aprobada: 1) Inicio, paso 2: las tres opciones en una fila de tarjetas desde tablet. 2) Mercados con tratado en tarjetas con bandera, nombre y estado: 5 en una fila en computadora, 3 por fila en tablet. 3) En “¿A dónde quieres vender?” y en el ranking, 3 tarjetas por fila en computadora. En el celular no cambia nada."
+  },
+  {
+   "fecha": "2026-12-10",
+   "tipo": "Decisión",
+   "version": "v0.15.3",
+   "titulo": "Mensaje de instalación solo con el botón",
+   "detalle": "Paco revisó tres pruebas (tarjeta en Inicio con pasos, mensaje con pasos y mensaje solo con botón) y eligió un único mensaje al abrir la app en el celular, solo con el botón azul “Instalar la app”, sin instrucciones, que desaparece tras instalarla."
+  },
+  {
+   "fecha": "2026-12-10",
+   "tipo": "Versión",
+   "version": "v0.15.3",
+   "titulo": "Botón para instalar la app",
+   "detalle": "1) Mensaje “Instala la app en tu celular” con el botón “Instalar la app”, que abre la ventana de instalación del navegador; se cierra con la ×. 2) Aparece una sola vez por teléfono y nunca después de instalarla. 3) Solo donde el navegador permite instalar con un toque (Chrome y Edge en Android); en iPhone y Firefox no aparece. 4) Enlace “Instalar la app” en el pie de Inicio mientras se pueda instalar (también en computadora con Chrome o Edge)."
   }
  ]
 }
