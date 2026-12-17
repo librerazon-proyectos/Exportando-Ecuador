@@ -13,7 +13,7 @@ function hojaProv(clave){
   const ps = p.proveedores_ids.map(B.prov).filter(Boolean).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   const titulo = SERVICIO[(ps[0] || {}).servicio] || "Opciones";
   const fu = [...new Set(ps.map(q => q.fuente && q.fuente.titulo).filter(Boolean))];
-  abrirHoja(`<div class="soft" role="note"><b>No recomendamos a ninguno.</b> Es la lista oficial, en orden alfabético.</div>
+  abrirHoja(`<div class="soft" role="note"><b>No recomendamos a ninguna entidad.</b> Es la lista oficial, en orden alfabético.</div>
     <div>${ps.map(q => `<div class="cita-item"><b>${esc(q.nombre)}</b><span class="muted" style="font-size:13px">${q.tipo === "publico" ? "Pública" : "Privada"}</span>${q.registro || q.vigente_hasta ? `<span style="font-size:14px">${q.registro ? `Registro ${esc(q.registro)}` : ""}${q.registro && q.vigente_hasta ? " · " : ""}${q.vigente_hasta ? `vigente hasta ${esc(fechaTxt(q.vigente_hasta))}` : ""}</span>${q.vigente_hasta && q.vigente_hasta < new Date().toISOString().slice(0, 10) ? `<span>${pill("bad", "Registro vencido: confírmalo antes de contratar")}</span>` : ""}` : ""}
       ${q.web ? `<a href="${esc(q.web)}" target="_blank" rel="noopener" class="lnk">${esc(host(q.web))}</a>` : `<span class="muted" style="font-size:14px">Sin web publicada</span>`}</div>`).join("")}</div>
     ${ps.every(q => !q.web) ? [...new Set(ps.map(q => q.fuente && q.fuente.url).filter(Boolean))].map(u => `<a class="btn primary" href="${esc(u)}" target="_blank" rel="noopener">Ver la consulta oficial con sus datos · ${esc(host(u))}${ic(I.ext, 18, 2.5)}</a>`).join("") + `<span class="muted" style="font-size:13px">La fuente oficial no publica la web ni el contacto de cada uno.</span>` : ""}
@@ -26,7 +26,7 @@ function hojaCerts(tid){
     <div>${cs.map(c => `<div class="cita-item"><b>${esc(c.nombre)}</b>
       <span style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0">${pill(c.alcance === "nacional" ? "ok" : "pend", c.alcance === "nacional" ? "Nacional" : "Internacional")}${c.estado !== "verificado" ? pill("prep", "Dato en verificación") : ""}</span>
       <span style="font-size:15px">${esc(c.que_garantiza)}</span>
-      <a href="${esc(c.web)}" target="_blank" rel="noopener" class="lnk">Web oficial · ${esc(host(c.web))}</a>
+      <a class="btn sm" href="${esc(c.web)}" target="_blank" rel="noopener">Web oficial · ${esc(host(c.web))}${ic(I.ext, 18, 2.5)}</a>
       ${c.fuente_productos ? `<span class="muted" style="font-size:13px">Usada en ${esc(meta().corto.toLowerCase())} según: ${esc(c.fuente_productos.titulo)}${c.fuente_productos.referencia ? ", " + esc(c.fuente_productos.referencia) : ""}</span>` : ""}
       ${EQUIPO && c.nota_equipo ? `<span class="equipo" style="margin-top:4px"><b>Nota del equipo</b><span>${esc(c.nota_equipo)}</span></span>` : ""}</div>`).join("")}</div>`, `Certificaciones para ${esc(meta().corto.toLowerCase())}`);
 }
@@ -42,21 +42,20 @@ function palabrasEn(txt){
 function hojaLcs(tid){
   const x = B.tema(tid); if (!x) return;
   const ls = lineasDe(x), dato = (k, v) => `<div class="fact"><small>${k}</small><b>${esc(v)}</b></div>`;
-  const tarjeta = l => `<div class="cita-item" style="gap:8px;padding:14px 0"><div><b style="font-size:17px">${esc(l.nombre)}</b><span class="muted" style="display:block;font-size:14px">${esc(l.entidad)} · ${l.tipo === "publico" ? "Pública" : "Privada"}</span></div>
-      ${l.estado !== "verificado" ? `<span style="display:flex;gap:6px;flex-wrap:wrap">${pill("prep", "Dato en verificación")}</span>` : ""}
+  const tarjeta = l => `<details class="desp lc"><summary><span class="desp-t"><b>${esc(l.nombre)}</b><span class="muted">${esc(l.entidad)} · ${l.tipo === "publico" ? "Pública" : "Privada"}${l.estado !== "verificado" ? " · dato en verificación" : ""}</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary><div class="desp-i">
       ${l.para_quien ? `<span style="font-size:15px"><b>Para quién:</b> ${esc(l.para_quien)}</span>` : ""}
       <div class="facts">${l.monto ? dato("Monto", l.monto) : ""}${l.plazo ? dato("Plazo", l.plazo) : ""}${l.garantia ? dato("Garantía", l.garantia) : ""}${dato("Tasa", l.tasa || "Pregúntala en la entidad")}</div>
       ${(l.requisitos || []).length ? `<div><b style="font-size:15px">Requisitos</b><ul class="req">${l.requisitos.map(r => `<li>${ic(I.ok, 18, 2.2)}<span>${esc(r)}</span></li>`).join("")}</ul></div>` : ""}
       <a class="btn sm" href="${esc(l.web)}" target="_blank" rel="noopener">Ir a la página oficial · ${esc(host(l.web))}${ic(I.ext, 18, 2.5)}</a>
       ${(l.enlaces || []).map(e => `<a class="btn sm" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto)}${ic(I.ext, 18, 2.5)}</a><span class="muted" style="font-size:13px">${e.fecha ? `Publicado el ${esc(fechaTxt(e.fecha))}. ` : ""}Se abre fuera de la app.</span>`).join("")}
       <span class="muted" style="font-size:13px">Dato consultado el ${esc(fechaTxt(l.fecha_consulta))}. Las tasas cambian cada mes.</span>
-      ${EQUIPO && l.nota_equipo ? `<span class="equipo" style="margin-top:4px"><b>Nota del equipo</b><span>${esc(l.nota_equipo)}</span></span>` : ""}</div>`;
-  const grupo = (t, sub, xs) => xs.length ? `<h3 style="margin:14px 0 0;font-size:18px">${t} · ${xs.length}</h3><p class="muted" style="margin:2px 0 0;font-size:14px">${sub}</p><div>${xs.map(tarjeta).join("")}</div>` : "";
+      ${EQUIPO && l.nota_equipo ? `<span class="equipo" style="margin-top:4px"><b>Nota del equipo</b><span>${esc(l.nota_equipo)}</span></span>` : ""}</div></details>`;
+  const grupo = (t, sub, xs) => xs.length ? `<h3 style="margin:14px 0 0;font-size:18px">${t} · ${xs.length}</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">${sub} Toca una línea para ver sus condiciones.</p><div class="desp-l">${xs.map(tarjeta).join("")}</div>` : "";
   const ps = palabrasEn(ls.map(l => [l.para_quien, l.monto, l.plazo, l.tasa, l.garantia, ...(l.requisitos || [])].filter(Boolean).join(" · ")).join(" · "));
   abrirHoja(`<div class="soft" role="note"><b>No recomendamos a ninguna.</b> Son líneas de la banca pública, en orden alfabético. Las condiciones cambian: confírmalas en la entidad antes de pedir.</div>
     ${grupo("Te prestan directo", "Vas a la agencia de la entidad.", ls.filter(l => !l.segundo_piso))}
     ${grupo("Se piden en un banco o cooperativa", "La entidad da los fondos; el banco o la cooperativa te presta y pone sus condiciones.", ls.filter(l => l.segundo_piso))}
-    ${ps.length ? `<div class="soft" style="margin-top:12px"><b>Palabras que aparecen aquí</b>${ps.map(g => `<p style="margin:6px 0 0;font-size:15px"><b>${esc(g.termino)}:</b> ${esc(g.definicion)}</p>`).join("")}</div>` : ""}`, `Líneas de crédito · ${ls.length}`);
+    ${ps.length ? `<details class="desp" style="margin-top:12px"><summary><span class="desp-t"><b>Palabras que aparecen aquí · ${ps.length}</b></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary><div class="desp-i">${ps.map(g => `<p style="margin:0;font-size:15px"><b>${esc(g.termino)}:</b> ${esc(g.definicion)}</p>`).join("")}</div></details>` : ""}`, `Líneas de crédito · ${ls.length}`);
 }
 function hojaGlos(term){
   const g = BRECHAS && BRECHAS.glosario.find(x => x.termino === term); if (!g) return;
@@ -99,11 +98,11 @@ function hojaCita(i){
     ${VERSION_PRUEBA ? `<div class="soft">Versión de prueba: dato pendiente de revisión del equipo. Las líneas son las de la lista del tratado.</div>` : ""}`, "De dónde sale este dato");
 }
 function hojaDatos(){
-  const filas = MERCADOS.map(mk => { const t = TT(mk.id); if (!t) return `<tr><td>${mk.nombre}</td><td colspan="3">Sin datos</td></tr>`;
+  const filas = MERCADOS.map(mk => { const t = TT(mk.id); if (!t) return `<tr><td data-l="Mercado">${mk.nombre}</td><td colspan="3">Sin datos</td></tr>`;
     const ls = t.productos.flatMap(p => p.lineas_arancelarias), rev = ls.filter(l => l.estado !== "encontrado").length;
-    return `<tr><td><b>${mk.nombre}</b><br><span class="muted" style="font-size:13px">${estadoTratado(t).txt}</span></td><td class="n">${ls.length}</td><td class="n">${rev}</td><td>${t.tratado.fecha_firma ? `Firma: ${fechaTxt(t.tratado.fecha_firma)}<br>` : ""}${t.tratado.fecha_entrada_vigor ? `Vigor: ${fechaTxt(t.tratado.fecha_entrada_vigor)}` : "Aún no vigente"}</td></tr>`; }).join("");
+    return `<tr><td class="mk"><b>${mk.nombre}</b><br><span class="muted" style="font-size:13px">${estadoTratado(t).txt}</span></td><td class="n" data-l="Líneas">${ls.length}</td><td class="n" data-l="Por revisar">${rev}</td><td data-l="Fechas">${t.tratado.fecha_firma ? `Firma: ${fechaTxt(t.tratado.fecha_firma)}<br>` : ""}${t.tratado.fecha_entrada_vigor ? `Vigor: ${fechaTxt(t.tratado.fecha_entrada_vigor)}` : "Aún no vigente"}</td></tr>`; }).join("");
   abrirHoja(`${VERSION_PRUEBA ? `<div class="soft"><b>Versión de prueba.</b> Todos los datos están pendientes de revisión del equipo. Las líneas arancelarias son las de la lista de cada tratado.</div>` : ""}
     <p class="muted" style="margin:0;font-size:14px">${esc(DATOS.descripcion || "")}</p>
-    <div style="overflow-x:auto"><table class="est-table"><thead><tr><th>Mercado</th><th style="text-align:right">Líneas</th><th style="text-align:right">Por revisar</th><th>Fechas</th></tr></thead><tbody>${filas}</tbody></table></div>${BRECHAS ? `<b style="font-size:17px">Lo que necesitas en Ecuador</b><p class="muted" style="margin:0;font-size:14px">Datos ${esc(BRECHAS.meta.version_datos)} · contrato ${esc(BRECHAS.meta.version_contrato)} · ${esc(fechaTxt(BRECHAS.meta.fecha_proceso))}. ${BRECHAS.temas.length} temas: ${BRECHAS.temas.filter(x => x.estado === "en_verificacion").length} en verificación. ${(BRECHAS.lineas_credito || []).length} líneas de crédito y ${BRECHAS.proveedores.length} proveedores en lista. Pendiente de validación del equipo.</p>` : ""}`, "Estado de los datos");
+    <div class="est-wrap"><table class="est-table"><thead><tr><th>Mercado</th><th style="text-align:right">Líneas</th><th style="text-align:right">Por revisar</th><th>Fechas</th></tr></thead><tbody>${filas}</tbody></table></div>${BRECHAS ? `<b style="font-size:17px">Lo que necesitas en Ecuador</b><p class="muted" style="margin:0;font-size:14px">Datos ${esc(BRECHAS.meta.version_datos)} · contrato ${esc(BRECHAS.meta.version_contrato)} · ${esc(fechaTxt(BRECHAS.meta.fecha_proceso))}. ${BRECHAS.temas.length} temas: ${BRECHAS.temas.filter(x => x.estado === "en_verificacion").length} en verificación. ${(BRECHAS.lineas_credito || []).length} líneas de crédito y ${BRECHAS.proveedores.length} proveedores en lista. Pendiente de validación del equipo.</p>` : ""}`, "Estado de los datos");
 }
 

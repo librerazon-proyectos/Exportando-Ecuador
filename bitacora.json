@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.3",
+ "version_actual": "v0.15.4",
  "versiones": [
   {
    "id": "v0.1",
@@ -168,6 +168,13 @@
    "fecha": "2026-12-10",
    "titulo": "Botón para instalar la app",
    "resumen": "La primera vez que se abre la app en un celular con Chrome o Edge aparece un mensaje con el botón azul “Instalar la app”, sin instrucciones. Sale una sola vez y desaparece al instalarla. En el pie de Inicio queda el enlace “Instalar la app”. En iPhone y Firefox no aparece, porque ahí el navegador no permite instalar con un botón.",
+   "archivo": "versiones/v0.15.3.html"
+  },
+  {
+   "id": "v0.15.4",
+   "fecha": "2026-12-17",
+   "titulo": "Mi ruta más liviana y ventanas para celular",
+   "resumen": "Mi ruta muestra primero cómo trabajas, una franja corta de avance y cada paso solo con su número y título, en tres etapas: Para iniciar, Para crecer y Recomendable. En cada trámite queda un solo botón naranja hacia el siguiente paso y la pestaña “Apoyos” pasa a llamarse “Fuentes y ayudas”. Las ventanas de líneas de crédito, certificaciones, proveedores y estado de los datos se leen bien en celular, Qué cumplir usa secciones que se abren al tocar y las fichas abiertas desde Preguntas frecuentes vuelven a la pregunta.",
    "archivo": null
   }
  ],
@@ -482,6 +489,27 @@
    "version": "v0.15.3",
    "titulo": "Botón para instalar la app",
    "detalle": "1) Mensaje “Instala la app en tu celular” con el botón “Instalar la app”, que abre la ventana de instalación del navegador; se cierra con la ×. 2) Aparece una sola vez por teléfono y nunca después de instalarla. 3) Solo donde el navegador permite instalar con un toque (Chrome y Edge en Android); en iPhone y Firefox no aparece. 4) Enlace “Instalar la app” en el pie de Inicio mientras se pueda instalar (también en computadora con Chrome o Edge)."
+  },
+  {
+   "fecha": "2026-12-15",
+   "tipo": "Revisión",
+   "version": "v0.15.3",
+   "titulo": "Segundo informe de diagnóstico (Álvaro Pérez)",
+   "detalle": "Se leyó el Informe de Observaciones, Auditoría y Recomendaciones — Fase 2 (12 de diciembre de 2026, 10 hallazgos H2.1–H2.10 y 12 acciones R2.1–R2.12) y se clasificó: lo que se resuelve en la app, lo que choca con decisiones vigentes y lo que depende de las capas o del equipo."
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "Decisión",
+   "version": "v0.15.4",
+   "titulo": "Mi ruta y ficha de trámite",
+   "detalle": "Paco revisó capturas y decidió: “¿Cómo trabajas?” arriba; avance y siguiente paso en una franja corta; pasos solo con número y título (dos por fila en computadora); la etapa 1 se llama “Para iniciar”; las tres etapas y los resaltados en naranja; se mantienen las tres pestañas de cada trámite, “Apoyos” pasa a “Fuentes y ayudas”; abajo, solo el botón naranja “Siguiente paso” con una línea que dice a dónde lleva y un enlace al paso anterior."
+  },
+  {
+   "fecha": "2026-12-17",
+   "tipo": "Versión",
+   "version": "v0.15.4",
+   "titulo": "Mi ruta más liviana y ventanas para celular",
+   "detalle": "1) Mi ruta: perfil arriba, franja de avance de dos líneas, pasos numerados sin texto repetido, etapas “Para iniciar”, “Para crecer” y “Recomendable”. 2) Ficha de trámite: “Ver más detalle” se abre dentro de “En corto” en cualquier pestaña; pestañas que caben en 360 px y la activa en naranja; un solo botón “Siguiente paso” y “Volver al paso anterior”; sin desplazamiento lateral. 3) Ventanas en celular: líneas de crédito en secciones que se abren al tocar y en una columna; enlace de certificaciones en botón ancho; estado de los datos como tarjetas por mercado; “No recomendamos a ninguna entidad”. 4) Qué cumplir: reglas generales, medidas sanitarias y normas técnicas en secciones cerradas que se abren al tocar (y se abren solas al llegar desde otra pantalla). 5) Preguntas frecuentes: la ficha abierta desde una pregunta muestra “Preguntas frecuentes · Volver a la pregunta” y el buscador usa un ejemplo corto. Responde a H2.1, H2.2, H2.3, H2.4 (en parte), H2.5 y H2.6 del segundo informe."
   }
  ]
 }

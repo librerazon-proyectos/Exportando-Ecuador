@@ -64,7 +64,7 @@ function pFaq(){
       <h1 class="disp" style="font-size:34px;line-height:1.02">Preguntas frecuentes</h1>
       <p class="muted" style="margin:0">Respuestas cortas con los datos de la app. Funcionan sin señal.</p>
       ${EQUIPO ? `<div class="equipo"><b>Modo equipo</b><span>Ves también las preguntas por revisar. El público solo ve las aprobadas.${ver ? " " + esc(ver) + "." : ""}${malas.length ? ` ${malas.length} apagadas: ${malas.slice(0, 6).map(x => esc(x[0].id + " (" + x[1] + ")")).join("; ")}${malas.length > 6 ? "…" : ""}` : ""}</span></div>` : ""}
-      <label class="buscar"><span>Busca tu pregunta</span><input type="search" id="faq-buscar" value="${esc(FAQ_FILTRO)}" placeholder="Por ejemplo: RUC, crédito, muestras" autocomplete="off"></label>
+      <label class="buscar"><span>Busca tu pregunta</span><input type="search" id="faq-buscar" value="${esc(FAQ_FILTRO)}" placeholder="Ej.: RUC, crédito, muestras" autocomplete="off"></label>
       <div id="faq-lista" aria-live="polite">${faqLista(faqFiltrar(qs))}</div>
     </section>`;
 }
@@ -128,10 +128,10 @@ function pFaqRespuesta(){
       ${r.tipo === "no_sabemos" ? `<div class="gap"><b>${ic(I.duda, 18, 2.5)}Eso aún no lo sabemos</b><span>No está en los datos de la app. Te dejamos lo más cercano.</span></div>` : ""}
       ${(r.campos || []).map(c => { const h = faqCampo(c); return c.fuente === "brechas" && !/^<(article|ol|ul)/.test(h) ? `<article class="card">${h}</article>` : h; }).join("")}
       ${verif ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Dato en verificación.</span></div>` : ""}
-      ${av.includes("no_recomendamos") ? `<div class="soft" role="note"><b>No recomendamos a ninguno/ninguna.</b> Compara y confirma en la fuente oficial.</div>` : ""}
+      ${av.includes("no_recomendamos") ? `<div class="soft" role="note"><b>No recomendamos a ninguna entidad.</b> Compara y confirma en la fuente oficial.</div>` : ""}
       ${av.includes("no_obligatoria") ? `<div class="soft" role="note"><b>No son obligatorias:</b> las piden algunos compradores.</div>` : ""}
       ${FAQ_DEST.map(faqBoton).join("")}
-      ${temasCita.length ? `<article class="card"><h2>De dónde sale</h2>${temasCita.map(x => `<div class="cita-item"><b>Ficha: ${esc(x.titulo)}</b><span class="muted" style="font-size:13px">Las fuentes están en la ficha, en la parte "Apoyos y fuentes".</span></div>`).join("")}</article>` : ""}
+      ${temasCita.length ? `<article class="card"><h2>De dónde sale</h2>${temasCita.map(x => `<div class="cita-item"><b>Ficha: ${esc(x.titulo)}</b><span class="muted" style="font-size:13px">Las fuentes están en la ficha, en la parte "Fuentes y ayudas".</span></div>`).join("")}</article>` : ""}
     </section>`;
 }
 /* Clics propios de las preguntas frecuentes. Devuelve true si lo atendió. */
@@ -143,7 +143,7 @@ function faqClick(t){
   if (t.dataset.faqIr === undefined) return false;
   const d = FAQ_DEST[+t.dataset.faqIr]; if (!d) return true;
   const mk = st.faqMk, pres = st.faqPres;
-  ({tema:() => ir({pantalla:"tema", temaB:d.tema_id, sub:"pasos"}),
+  ({tema:() => ir({pantalla:"tema", temaB:d.tema_id, sub:"pasos", desdeFaq:st.faq}),
     pestana:() => { ir({pantalla:"capa", mk, capa:FAQ_PEST[d.pestana] || "comercial", pres6:pres || "todas"}); if (d.ancla) resaltar("tr-" + d.ancla); },
     beneficio:() => ir({pantalla:"capa", mk, capa:"mas", pres6:pres || "todas"}),
     comparar_beneficio:() => ir({pantalla:"comparar", tema:d.tema, sit:null}),

@@ -147,3 +147,91 @@ a.lnk[target="_blank"]::after{content:" · necesita internet";font-weight:500;co
 .sheet .inst-pasos li{flex-direction:row !important}
 .sheet .inst-cab p{color:var(--muted);font-size:15px}
 .foot .datos-btn svg{vertical-align:-3px}
+
+/* Mi ruta compacta (prototipo v0.15.4) */
+@media (min-width:768px){ .perfil-q .chips{flex-wrap:wrap;overflow:visible} }
+.av-mini{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.av-fila{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.av-link{background:none;border:0;color:var(--ink);text-decoration:underline;font-weight:700;min-height:44px;padding:0 4px}
+.av-sig{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:10px 0 2px;color:var(--ink);min-height:44px}
+.av-sig-k{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+.av-sig-t{flex:1;font-weight:700;font-size:15px;min-width:0}
+.paso-n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:var(--surface-2);border:2px solid var(--line);color:var(--ink)}
+.pasos-l{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+.paso-f{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px;color:var(--ink)}
+.paso-t{flex:1;font-weight:700;font-size:16px;line-height:1.25;min-width:0}
+.paso-av{font-size:13px;font-weight:700;color:var(--ok)}
+.paso-go{color:var(--muted);display:inline-flex}
+.paso-f.hecho .paso-n{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.pasos-v2{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:768px){
+  .pasos-v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pasos-v1{max-width:760px}
+}
+@media (min-width:1024px){ .pasos-v2{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* Pasos iniciales: color propio (verde azulado), distinto del naranja */
+:root{--p1:var(--orange);--p1-soft:var(--orange-soft);--p1-ink:var(--orange-ink)}
+.pri1{background:var(--p1-soft);color:var(--p1-ink)} .pri1 .pri-n{background:var(--p1);color:#1b1b1b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pri1 .pri-n{color:#1b1b1b}}
+:root[data-theme="dark"] .pri1 .pri-n{color:#1b1b1b}
+@media (min-width:1024px){ .pasos-v2{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Las 3 etapas con el mismo color; el número y el nombre las distinguen */
+.pri2,.pri3{background:var(--p1-soft);color:var(--p1-ink);border:0} .pri2 .pri-n,.pri3 .pri-n{background:var(--p1);color:#fff;border:0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pri2 .pri-n,:root:not([data-theme="light"]) .pri3 .pri-n{color:#1b1b1b}}
+:root[data-theme="dark"] .pri2 .pri-n,:root[data-theme="dark"] .pri3 .pri-n{color:#1b1b1b}
+/* Selección, foco y botón activo: verde azulado en lugar de naranja */
+:focus-visible{outline-color:var(--p1)}
+.nav button[aria-current="page"] span,.nav-global button[aria-current="page"] span{background:var(--p1-soft);color:var(--p1-ink)}
+@media (min-width:768px){ .nav-global button[aria-current="page"] span{background:var(--p1);color:#1b1b1b} .nav-global button:focus-visible{outline-color:var(--p1)} }
+.tabs button[aria-current="page"]{background:var(--p1-soft);box-shadow:inset 0 -3px 0 var(--p1)}
+.prod[aria-pressed="true"]{border-color:var(--p1)} .check{background:var(--p1);color:#1b1b1b}
+.resalta{outline-color:var(--p1)} .bar-av i{background:var(--p1)}
+
+/* Franja de avance compacta: una línea con barra + una línea con el siguiente paso */
+.av-mini{padding:8px 12px;gap:4px}
+.av-fila{gap:10px;font-size:14px}
+.av-fila .bar-av{flex:1;height:8px;margin:0;background:var(--line)}
+.av-num{white-space:nowrap;font-weight:700}
+.av-link{min-height:40px;font-size:14px;white-space:nowrap}
+.av-sig{padding:6px 0 0;min-height:40px}
+.av-sig-t{font-size:14px}
+.av-sig .paso-n{width:24px;height:24px;font-size:12px}
+
+/* Ficha de trámite: detalle dentro de "En corto", pestañas que caben en 360 px y un solo botón naranja */
+.resp-det{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--on-brand);border-top:1px solid rgba(255,255,255,.25);padding-top:10px}
+.subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.subtabs button{white-space:normal;line-height:1.15;padding:6px 8px;text-align:center;border-radius:14px}
+@media (min-width:768px){ .subtabs{display:flex} .subtabs button{border-radius:999px;padding:6px 16px} }
+.sig-nav{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;max-width:760px}
+.btn-sig{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:0;border-radius:14px;background:var(--orange);color:#1b1b1b;font-weight:800;font-size:17px;padding:0 16px}
+.sig-exp{font-size:13px;color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sig-ant{align-self:center;display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;min-height:44px}
+.subtabs button[aria-current="page"]{background:var(--orange);border-color:var(--orange);color:#1b1b1b}
+
+/* v0.15.4 · desplegables (Qué cumplir, líneas de crédito) */
+.desp-l{display:flex;flex-direction:column;gap:8px}
+.desp{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.desp>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:56px;cursor:pointer}
+.desp>summary::-webkit-details-marker{display:none}
+.desp-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.desp-t b{font-size:17px}
+.desp-t .muted{font-size:13px}
+.desp-c{color:var(--muted);display:inline-flex;transition:transform .15s}
+.desp[open]>summary .desp-c{transform:rotate(180deg)}
+.desp-i{display:flex;flex-direction:column;gap:10px;padding:0 14px 14px}
+.desp-i .card{padding:0;border:0;background:none}
+.sheet .desp{background:var(--surface-2);border-color:var(--line-2)}
+/* Enlaces externos: el aviso "necesita internet" sigue al texto, sin partirse en columnas */
+.lnk{display:inline-block;min-height:0;padding:8px 0;line-height:1.4}
+/* Estado de los datos: en celular, cada mercado es una tarjeta (sin tabla con doble scroll) */
+@media (max-width:599px){
+  .sheet .facts{grid-template-columns:1fr}
+  .est-table thead{display:none}
+  .est-table,.est-table tbody,.est-table tr,.est-table td{display:block;width:100%}
+  .est-table tr{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .est-table td{border:0;padding:3px 0;text-align:left !important;display:flex;gap:8px}
+  .est-table td.mk{display:block;padding-bottom:6px}
+  .est-table td[data-l]::before{content:attr(data-l) ":";font-weight:700;color:var(--muted);min-width:96px;flex:none}
+}
+@media (min-width:600px){ .est-wrap{overflow-x:auto} }
+@media (max-width:599px){ .est-table td{background:none !important} }

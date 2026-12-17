@@ -30,6 +30,7 @@ function render(){
 }
 function resaltar(id){
   const el = document.getElementById(id); if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true;
   el.scrollIntoView({block:"start"}); window.scrollBy(0, -80); el.classList.add("resalta"); setTimeout(() => el.classList.remove("resalta"), 1800);
 }
 

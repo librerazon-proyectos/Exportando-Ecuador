@@ -4,7 +4,7 @@ let BRECHAS = null;
 const BRECHA_DE_CAPA = {comercial:"comercial", operatividad:"operatividad", formalidad:"formalizacion"};
 const BRECHA_CAPA = {comercial:"comercial", operatividad:"operatividad", formalizacion:"formalidad"};
 const BRECHA_NOMBRE = {comercial:"Cuánto paga", operatividad:"Qué cumplir", formalizacion:"Trámites"};
-const PRIORIDAD = {1:"Sin esto no puedes exportar", 2:"Para crecer", 3:"Recomendable"};
+const PRIORIDAD = {1:"Para iniciar", 2:"Para crecer", 3:"Recomendable"};
 const CONFIANZA = {empresarialidad:"Empresarialidad", asociatividad:"Asociatividad", trazabilidad:"Trazabilidad"};
 const PERFILES = [
   {id:"individual", t:"Solo o con mi familia", c:"Solo o en familia", d:"Produces y vendes por tu cuenta"},
@@ -100,7 +100,7 @@ function glosar(txt){
 }
 
 const vendeAExportador = () => st.perfil === "proveedor_exportador";
-const prioTxt = p => p === 1 && vendeAExportador() ? "Sin esto no puedes vender" : (PRIORIDAD[p] || "");
+const prioTxt = p => (PRIORIDAD[p] || "");
 const pri = p => `<span class="pri pri${p}"><span class="pri-n">${p}</span>${prioTxt(p)}</span>`;
 const conf = x => x.confianza && x.confianza.length ? `<span class="conf">${ic(I.escudo, 16, 2.2)}Confianza: ${x.confianza.map(c => CONFIANZA[c] || c).join(" · ")}</span>` : "";
 const enVerif = x => x.estado === "en_verificacion" ? pill("prep", "Dato en verificación") : "";

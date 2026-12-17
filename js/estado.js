@@ -66,6 +66,9 @@ const HIST = {
   atras(){ if (this.nav) { history.back(); return; } this.mem.pop(); alVolver(); }
 };
 function ir(c, reemplazar){
+  /* Si la ficha se abrió desde una pregunta frecuente, su cabecera vuelve a esa pregunta; al ir a otra pantalla se olvida. */
+  if (!("desdeFaq" in c) && c.pantalla && c.pantalla !== "tema") st.desdeFaq = null;
+  if (c.temaB && !("desdeFaq" in c)) st.desdeFaq = null;
   Object.assign(st, c); guardar();
   const h = aRuta(st), e = HIST.state();
   if (e && e.hoja) reemplazar = true; /* la hoja se cerró para navegar: su entrada se reemplaza */
@@ -108,6 +111,13 @@ function bloque(o, titulo, nivel){
   const h = nivel || "h3";
   if (o.estado === "no_encontrado") return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${vacio(o.texto_sencillo)}</article>`;
   return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${revisar(o)}<p class="lect" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}</article>`;
+}
+/* Desplegable cerrado por defecto (Qué cumplir): el título siempre visible y el texto al tocar. */
+function desplegable(o, titulo, id){
+  if (!o) return "";
+  const nada = o.estado === "no_encontrado";
+  return `<details class="desp"${id ? ` id="${id}"` : ""}><summary><span class="desp-t"><b>${titulo}</b><span class="muted">${nada ? "El tratado no lo dice" : o.estado === "requiere_revision" ? "Por revisar · toca para leer" : "Toca para leer"}</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
+    <div class="desp-i">${nada ? vacio(o.texto_sencillo) : `<p class="lect" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}`}</div></details>`;
 }
 const offline = () => (navigator.onLine === false) ? `<div class="offline" role="status"><b>Sin internet.</b> Estás viendo los datos guardados. Los enlaces a otras páginas necesitan señal.</div>` : "";
 const prueba = () => VERSION_PRUEBA ? `<div class="prueba corta" role="note">${ic(I.prueba, 14, 2)}<span><b>Versión ${APP_VERSION}</b></span></div>` : "";

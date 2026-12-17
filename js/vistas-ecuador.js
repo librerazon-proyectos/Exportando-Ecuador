@@ -10,19 +10,26 @@ function pRuta(){
       <div class="rejilla">${PERFILES.map(p => `<button class="opc" type="button" data-perfil="${p.id}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>${esc(p.t)}</b><span class="muted">${esc(p.d)}</span></span>${ic(I.next, 22, 2.5)}</button>`).join("")}</div>
       <button class="btn" type="button" data-perfil="todos">Prefiero ver todo</button></section>`;
   const xs = temasDe(null), tot = xs.reduce((s, x) => s + avance(x).n, 0), ok = xs.reduce((s, x) => s + avance(x).c, 0);
-  /* La prioridad 1 se ve abierta al entrar (R04, decisión del 3 dic 2026); la 2 y la 3 empiezan cerradas. */
+  const num = new Map(xs.map((x, i) => [x.id, i + 1]));
+  /* La prioridad 1 se ve abierta al entrar (decisión del 3 dic 2026); la 2 y la 3 empiezan cerradas. */
   const grupos = [1, 2, 3].map(p => { const g = xs.filter(x => x.prioridad === p); if (!g.length) return "";
     const k = "ruta:" + p, ab = st.abiertos[k] ?? (p === 1), n = g.reduce((s, x) => s + avance(x).n, 0), c = g.reduce((s, x) => s + avance(x).c, 0);
-    return `<div class="grp"><button type="button" class="grp-b" data-acc="${k}" data-def="${p === 1}" aria-expanded="${ab}">${pri(p)}<span class="grp-m">${g.length} ${g.length === 1 ? "tema" : "temas"} · ${c} de ${n} listos · ${ab ? "toca para cerrar" : "toca para ver"}</span><span class="grp-c">${ic(ab ? I.arriba : I.abajo, 24, 2.5)}</span></button>${ab ? `<div class="grp-i rejilla">${g.map(x => tarjetaTema(x, true)).join("")}</div>` : ""}</div>`; }).join("");
+    const desde = num.get(g[0].id), hasta = num.get(g[g.length - 1].id);
+    return `<div class="grp"><button type="button" class="grp-b" data-acc="${k}" data-def="${p === 1}" aria-expanded="${ab}">${pri(p)}<span class="grp-m">Pasos ${desde} al ${hasta}${c ? ` · ${c} de ${n} listos` : ""}</span><span class="grp-c">${ic(ab ? I.arriba : I.abajo, 24, 2.5)}</span></button>${ab ? `<ol class="grp-i pasos-l pasos-v2">${g.map(x => filaPaso(x, num.get(x.id))).join("")}</ol>` : ""}</div>`; }).join("");
+  const sig = xs.find(x => { const a = avance(x); return a.n && a.c < a.n; });
   return cab + contexto([["Producto", m.corto]], 'data-ir="inicio"') + `<h1 class="disp" style="font-size:34px;line-height:1.02">Tu ruta, paso a paso</h1>
-      <div class="resp"><span class="k">Tu avance</span><span class="t">${xs.filter(x => x.prioridad === 1).length} cosas que no pueden faltar ${vendeAExportador() ? "para venderle a una empresa que exporta" : "para exportar"}.</span>
-        <p>Llevas ${ok} de ${tot} puntos revisados. Empieza por arriba: ordenamos los temas por importancia.</p>
-        <div class="bar-av" role="img" aria-label="${ok} de ${tot} puntos revisados"><i style="width:${tot ? Math.round(ok / tot * 100) : 0}%"></i></div>
-        <div class="acts"><button type="button" data-ir="miavance">Mi avance</button></div></div>
-      ${(() => { const sig = xs.find(x => { const a = avance(x); return a.n && a.c < a.n; });
-        return sig ? `<div class="sig"><span class="k">Tu siguiente paso</span>${tarjetaTema(sig, false)}</div>` : `<div class="sig"><span class="k">Tu siguiente paso</span><b>Revisaste todos los puntos de tu ruta.</b></div>`; })()}
-      ${chipsPerfil()}${grupos}
-      <p class="muted" style="font-size:13px">Pronto: unas preguntas cortas para armar la ruta a tu medida. Tus casillas se guardan solo en este teléfono.</p></section>`;
+      ${chipsPerfil()}
+      <div class="av-mini">
+        <div class="av-fila"><span class="av-num">${ok} de ${tot} puntos</span><div class="bar-av" role="img" aria-label="${ok} de ${tot} puntos revisados"><i style="width:${tot ? Math.round(ok / tot * 100) : 0}%"></i></div><button type="button" class="av-link" data-ir="miavance">Mi avance</button></div>
+        ${sig ? `<button type="button" class="av-sig" data-tema="${sig.id}"><span class="av-sig-k">Sigue con</span><span class="paso-n">${num.get(sig.id)}</span><span class="av-sig-t">${esc(sig.titulo)}</span>${ic(I.next, 20, 2.5)}</button>` : `<b>Revisaste todos los puntos de tu ruta.</b>`}
+      </div>
+      ${grupos}
+      <p class="muted" style="font-size:13px">Tus casillas se guardan solo en este teléfono.</p></section>`;
+}
+/* Fila compacta de un paso: número + título; la marca de avance solo aparece cuando ya marcaste algo. */
+function filaPaso(x, n){
+  const a = avance(x), lleno = a.n && a.c === a.n;
+  return `<li><button type="button" class="paso-f${lleno ? " hecho" : ""}" data-tema="${x.id}"><span class="paso-n">${lleno ? "✓" : n}</span><span class="paso-t">${esc(x.titulo)}</span>${a.c && !lleno ? `<span class="paso-av">${a.c}/${a.n}</span>` : ""}${lleno ? `<span class="paso-av">Listo</span>` : ""}<span class="paso-go">${ic(I.next, 20, 2.5)}</span></button></li>`;
 }
 
 /* ---------- Mi avance (R04): solo los temas que ya empezaste, para retomarlos en un toque ---------- */
@@ -51,7 +58,7 @@ function hojaReiniciar(){
 }
 
 /* ---------- Ficha de tema: tres partes cortas (R09) ---------- */
-const SUBS = [{id:"pasos", t:"Pasos"}, {id:"avance", t:"Requisitos y avance"}, {id:"apoyos", t:"Apoyos"}];
+const SUBS = [{id:"pasos", t:"Pasos"}, {id:"avance", t:"Requisitos y avance"}, {id:"apoyos", t:"Fuentes y ayudas"}];
 function pTema(){
   const x = B.tema(st.temaB);
   if (!x) return pRuta();
@@ -70,13 +77,14 @@ function pTema(){
   const INTERNA = f => ["documento_lira", "mesa_expertos", "entrevista"].includes(f.tipo), hayInt = (x.fuentes || []).some(INTERNA);
   const fs = (x.fuentes || []).filter(f => EQUIPO || !INTERNA(f)).map(f => `<div class="cita-item"><b>${esc(f.titulo)}</b>${f.referencia || f.fecha ? `<span class="muted" style="font-size:13px">${[f.referencia, fechaCorta(f.fecha)].filter(Boolean).map(esc).join(" · ")}</span>` : ""}${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" class="lnk">Abrir · ${esc(host(f.url))}</a>` : ""}</div>`).join("");
 
-  const parte1 = `${ab ? `<article class="card"><h2>Más detalle</h2><p class="lect" style="margin:0">${glosar(x.explicacion)}</p></article>` : ""}
-      ${x.estado === "en_verificacion" ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Estamos confirmando parte de esta información con las instituciones. Antes de hacer el trámite, revisa la página oficial.</span></div>` : ""}
+  const parte1 = `${x.estado === "en_verificacion" ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Estamos confirmando parte de esta información con las instituciones. Antes de hacer el trámite, revisa la página oficial.</span></div>` : ""}
       ${pasos ? `<article class="card"><h2>Paso a paso</h2><ol class="steps">${pasos}</ol></article>` : ""}`;
   const parte2 = `${x.requisitos && x.requisitos.length ? `<article class="card"><h2>Lo que necesitas</h2><ul class="req">${x.requisitos.map(r => `<li>${ic(I.ok, 18, 2.2)}<span>${glosar(r)}</span></li>`).join("")}</ul></article>` : ""}
       ${ver ? `<article class="card"><h2>Revisa tu avance</h2><div class="muted" style="font-size:14px" id="av-${x.id}" aria-live="polite">${a.c} de ${a.n} listos · se guarda solo en este teléfono</div>
         <div class="muted" style="font-size:13px">${ALCANCE(x) === "global" ? "Este tema es igual para todos los productos: lo que marques aquí vale para todos." : `Este avance es solo para ${esc(meta().corto.toLowerCase())}.`}</div>${ver}</article>` : ""}`;
-  const parte3 = `${!certs.length && (x.certificaciones_ids || []).length ? `<article class="card"><h2>Lo que piden los compradores</h2><div class="gap"><b>${ic(I.duda, 18, 2.5)}Aún no tenemos certificaciones verificadas para ${esc(meta().corto.toLowerCase())}</b><span>Pregunta a tu comprador cuáles pide.</span></div></article>` : ""}
+  const queHay = [lcs.length && "créditos", (certs.length || (x.certificaciones_ids || []).length) && "certificaciones", (rel.length || relB.length) && "lo que dicen los tratados", (fs || hayInt) && "de dónde sale esta información"].filter(Boolean);
+  const intro3 = queHay.length ? `<p class="muted" style="margin:0;font-size:15px">Aquí encuentras ${queHay.length > 1 ? queHay.slice(0, -1).join(", ") + " y " + queHay[queHay.length - 1] : queHay[0]}.</p>` : "";
+  const parte3 = `${intro3}${!certs.length && (x.certificaciones_ids || []).length ? `<article class="card"><h2>Lo que piden los compradores</h2><div class="gap"><b>${ic(I.duda, 18, 2.5)}Aún no tenemos certificaciones verificadas para ${esc(meta().corto.toLowerCase())}</b><span>Pregunta a tu comprador cuáles pide.</span></div></article>` : ""}
       ${certs.length ? `<article class="card"><h2>Lo que piden los compradores</h2>
         <p class="lect" style="margin:0;font-size:15px">Certificaciones que usan los exportadores. <b>No son obligatorias por ley:</b> las piden algunos compradores.</p>
         <button class="btn" type="button" data-certs="${x.id}">${ic(I.sello, 20, 2.2)}Ver ${certs.length} ${certs.length === 1 ? "certificación" : "certificaciones"} para ${esc(meta().corto.toLowerCase())}</button></article>` : ""}
@@ -92,21 +100,24 @@ function pTema(){
   const sub = llenas.some(s => s.id === st.sub) ? st.sub : (llenas[0] || SUBS[0]).id;
   /* Orden de la ruta para "anterior / siguiente": el mismo de Mi ruta (prioridad y perfil del productor). */
   const orden = temasDe(null), i = orden.findIndex(t => t.id === x.id), ant = orden[i - 1], sig = orden[i + 1];
-  const enRuta = i >= 0;
-  return `${barra("Mi ruta", "", "", `#/ruta/${st.prod}`, enRuta ? migas(`Paso ${i + 1} de ${orden.length}`) : "")}${prueba()}${offline()}
+  const enRuta = i >= 0 && !st.desdeFaq;
+  return `${st.desdeFaq ? barra("Preguntas frecuentes", "", "", `#/dudas/preguntas/${st.desdeFaq}`, migas("Volver a la pregunta")) : barra("Mi ruta", "", "", `#/ruta/${st.prod}`, enRuta ? migas(`Paso ${i + 1} de ${orden.length}`) : "")}${prueba()}${offline()}
     <section class="pad stack" style="margin-top:14px">
       ${ctxRuta()}
-      ${enRuta ? "" : `<div class="note" role="note">${ic(I.alerta, 18, 2.5)}<span>Este tema no está en tu ruta para ${esc(meta().corto.toLowerCase())}${perfilActivo() ? " y tu forma de trabajar" : ""}. Lo ves porque lo abriste directamente.</span></div>`}
+      ${enRuta || st.desdeFaq ? "" : `<div class="note" role="note">${ic(I.alerta, 18, 2.5)}<span>Este tema no está en tu ruta para ${esc(meta().corto.toLowerCase())}${perfilActivo() ? " y tu forma de trabajar" : ""}. Lo ves porque lo abriste directamente.</span></div>`}
       <div class="eyebrow">${ic(I[BRECHA_CAPA[x.brecha]], 16, 2.2)} ${esc(x.titulo)}</div>
       <h1 class="disp" style="font-size:34px;line-height:1.02">${esc(x.pregunta_productor)}</h1>
       <div style="display:flex;flex-wrap:wrap;gap:6px">${pri(x.prioridad)}${enVerif(x)}</div>
       ${conf(x)}
       <div class="resp"><span class="k">En corto</span><span class="t" style="font-size:24px">${glosar(x.respuesta_corta)}</span>
-        ${x.explicacion ? `<div class="acts"><button type="button" data-acc="t:${x.id}" aria-expanded="${ab}">${ab ? "Ver menos" : "Ver más detalle"}</button></div>` : ""}</div>
+        ${x.explicacion ? `<div class="acts"><button type="button" data-acc="t:${x.id}" aria-expanded="${ab}">${ab ? "Ver menos" : "Ver más detalle"}</button></div>` : ""}
+        ${ab && x.explicacion ? `<p class="resp-det lect">${glosar(x.explicacion)}</p>` : ""}</div>
       ${EQUIPO && x.nota_equipo ? `<aside class="equipo"><b>Nota del equipo · el productor no la ve</b><span>${esc(x.nota_equipo)}</span></aside>` : ""}
       <nav class="subtabs" aria-label="Partes del tema">${llenas.map(s => `<button type="button" data-sub="${s.id}" ${s.id === sub ? 'aria-current="page"' : ""}>${esc(s.t)}${s.id === "avance" && a.n ? ` <small>${a.c}/${a.n}</small>` : ""}</button>`).join("")}</nav>
       <div class="stack">${partes[sub]}</div>
-      ${(() => { const k = llenas.findIndex(s => s.id === sub), nx = llenas[k + 1]; return nx ? `<button class="btn" type="button" data-sub="${nx.id}">Seguir: ${esc(nx.t)}${ic(I.next, 20, 2.5)}</button>` : ""; })()}
-      ${enRuta ? `<nav class="pasos-nav" aria-label="Pasos de tu ruta">${ant ? `<button type="button" class="btn" data-tema-paso="${ant.id}">${ic(I.back, 20, 2.5)}<span>Paso anterior<small>${esc(ant.titulo)}</small></span></button>` : "<span></span>"}${sig ? `<button type="button" class="btn primary" data-tema-paso="${sig.id}"><span>Siguiente paso<small>${esc(sig.titulo)}</small></span>${ic(I.next, 20, 2.5)}</button>` : `<button type="button" class="btn primary" data-ir="miavance">Ver mi avance</button>`}</nav>` : ""}
+      ${enRuta ? `<nav class="sig-nav" aria-label="Pasos de tu ruta">${sig ? `<button type="button" class="btn-sig" data-tema-paso="${sig.id}"><span>Siguiente paso</span>${ic(I.next, 22, 2.5)}</button>
+        <span class="sig-exp">Te lleva al paso ${i + 2} de ${orden.length}: ${esc(sig.titulo)}</span>` : `<button type="button" class="btn-sig" data-ir="miavance"><span>Ver mi avance</span>${ic(I.next, 22, 2.5)}</button>
+        <span class="sig-exp">Llegaste al último paso de tu ruta.</span>`}
+        ${ant ? `<button type="button" class="sig-ant" data-tema-paso="${ant.id}">${ic(I.back, 16, 2.5)}Volver al paso anterior (${i} de ${orden.length})</button>` : ""}</nav>` : ""}
     </section>`;
 }

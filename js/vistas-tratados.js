@@ -163,10 +163,10 @@ function capaOperatividad(t, p){
   const rg = t.uso_del_tratado.reglas_generales_origen;
   const R = [["totalmente_obtenido","100% ecuatoriano"],["acumulacion","Acumulación"],["transporte_directo","Transporte directo"],["de_minimis","Margen de tolerancia"]];
   return `<h2 class="sec-t" id="tr-reglas_origen">¿Qué tiene que ser ecuatoriano?</h2>${bloque(p.regla_origen_especifica)}${alertas(p, "operatividad")}
-    <h2 class="sec-t">Reglas que valen para todos</h2>${R.map(([k, ti]) => bloque(rg[k], ti)).join("")}
+    <h2 class="sec-t">Reglas que valen para todos</h2><div class="desp-l">${R.map(([k, ti]) => desplegable(rg[k], ti)).join("")}</div>
     <h2 class="sec-t">Sanidad y normas técnicas</h2>
-    <div id="tr-medidas_sanitarias">${bloque(t.uso_del_tratado.medidas_sanitarias_fitosanitarias, "Medidas sanitarias")}</div>
-    <div id="tr-normas_tecnicas">${bloque(t.uso_del_tratado.normas_tecnicas_etiquetado, "Normas técnicas y etiquetado")}</div>
+    <div class="desp-l">${desplegable(t.uso_del_tratado.medidas_sanitarias_fitosanitarias, "Medidas sanitarias", "tr-medidas_sanitarias")}
+    ${desplegable(t.uso_del_tratado.normas_tecnicas_etiquetado, "Normas técnicas y etiquetado", "tr-normas_tecnicas")}</div>
     ${puenteRuta()}`;
 }
 /* Fichas de Ecuador que apuntan a un bloque del tratado (relacion_tratados), filtradas por producto y perfil. */
