@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.4",
+ "version_actual": "v0.15.5",
  "versiones": [
   {
    "id": "v0.1",
@@ -175,6 +175,13 @@
    "fecha": "2026-12-17",
    "titulo": "Mi ruta más liviana y ventanas para celular",
    "resumen": "Mi ruta muestra primero cómo trabajas, una franja corta de avance y cada paso solo con su número y título, en tres etapas: Para iniciar, Para crecer y Recomendable. En cada trámite queda un solo botón naranja hacia el siguiente paso y la pestaña “Apoyos” pasa a llamarse “Fuentes y ayudas”. Las ventanas de líneas de crédito, certificaciones, proveedores y estado de los datos se leen bien en celular, Qué cumplir usa secciones que se abren al tocar y las fichas abiertas desde Preguntas frecuentes vuelven a la pregunta.",
+   "archivo": "versiones/v0.15.4.html"
+  },
+  {
+   "id": "v0.15.5",
+   "fecha": "2026-12-18",
+   "titulo": "Cuánto paga más compacto",
+   "resumen": "En Cuánto paga, el arancel se ve de inicio: un recuadro con lo que paga hoy tu comprador por cada presentación y, debajo, las tarjetas en dos columnas en computadora. Ojo con… y ¿Hay cupos o límites? se abren al tocar, abajo queda un solo botón naranja hacia la pestaña siguiente y en el celular el producto va arriba de las pestañas. Comparar los 5 mercados muestra las tarjetas de dos en dos en computadora. Qué cumplir y Trámites aprovechan el ancho en computadora: textos largos en dos columnas, reglas y bloques del certificado de dos en dos, y Ojo con… cerrado también ahí.",
    "archivo": null
   }
  ],
@@ -510,6 +517,20 @@
    "version": "v0.15.4",
    "titulo": "Mi ruta más liviana y ventanas para celular",
    "detalle": "1) Mi ruta: perfil arriba, franja de avance de dos líneas, pasos numerados sin texto repetido, etapas “Para iniciar”, “Para crecer” y “Recomendable”. 2) Ficha de trámite: “Ver más detalle” se abre dentro de “En corto” en cualquier pestaña; pestañas que caben en 360 px y la activa en naranja; un solo botón “Siguiente paso” y “Volver al paso anterior”; sin desplazamiento lateral. 3) Ventanas en celular: líneas de crédito en secciones que se abren al tocar y en una columna; enlace de certificaciones en botón ancho; estado de los datos como tarjetas por mercado; “No recomendamos a ninguna entidad”. 4) Qué cumplir: reglas generales, medidas sanitarias y normas técnicas en secciones cerradas que se abren al tocar (y se abren solas al llegar desde otra pantalla). 5) Preguntas frecuentes: la ficha abierta desde una pregunta muestra “Preguntas frecuentes · Volver a la pregunta” y el buscador usa un ejemplo corto. Responde a H2.1, H2.2, H2.3, H2.4 (en parte), H2.5 y H2.6 del segundo informe."
+  },
+  {
+   "fecha": "2026-12-18",
+   "tipo": "Decisión",
+   "version": "v0.15.5",
+   "titulo": "Capa de tratados más eficiente",
+   "detalle": "Paco revisó una prueba con la pitahaya en China y eligió la opción A: recuadro “Lo que paga hoy tu comprador” arriba y las tarjetas completas debajo. También pidió el producto sobre las pestañas en el celular y el aviso sanitario al final de las presentaciones. Después pidió aprovechar el espacio en Qué cumplir y Trámites y cerrar también ahí Ojo con…"
+  },
+  {
+   "fecha": "2026-12-18",
+   "tipo": "Versión",
+   "version": "v0.15.5",
+   "titulo": "Cuánto paga más compacto",
+   "detalle": "1) Comparar los 5 mercados: tarjetas de dos en dos en computadora, con el arancel junto al país. 2) Cuánto paga con todas las presentaciones: recuadro con una fila por presentación (estado y arancel de hoy o del año 1); tocar una fila lleva a su tarjeta; se quitan el párrafo de resumen y las etiquetas de conteo. 3) Tarjeta de arancel en dos columnas en computadora (cifra a la izquierda, gráfico y notas a la derecha; detalle técnico y fuente en una línea). 4) Aviso sanitario al final de las presentaciones, en letra pequeña. 5) En corto sin los botones Qué cumplir y Trámites, que repetían las pestañas. 6) Ojo con… y ¿Hay cupos o límites? en secciones cerradas que dicen qué contienen. 7) Abajo, un solo botón naranja “Siguiente: [pestaña]” con una línea que dice a dónde lleva y “Volver a…”; Lo que necesitas en Ecuador pasa a una fila corta hacia Mi ruta; en Beneficios, “Ver otro mercado”. 8) En el celular, el producto va arriba de las pestañas del tratado. 9) Qué cumplir y Trámites en computadora: la regla de origen y En la aduana, si son largas, se leen en dos columnas; las reglas generales, sanidad y normas técnicas y los cuatro bloques del certificado (Qué es, Quién lo emite, Cuándo y cuánto vale, Qué debe llevar) van de dos en dos; Ojo con… cerrado en las tres pestañas. En el celular todo sigue en una columna."
   }
  ]
 }

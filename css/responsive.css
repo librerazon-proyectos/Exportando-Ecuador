@@ -235,3 +235,44 @@ a.lnk[target="_blank"]::after{content:" · necesita internet";font-weight:500;co
 }
 @media (min-width:600px){ .est-wrap{overflow-x:auto} }
 @media (max-width:599px){ .est-table td{background:none !important} }
+
+/* v0.15.5 (prueba) · capa 1 más compacta */
+.mk-filas{display:flex;flex-direction:column;gap:10px}
+@media (min-width:900px){ .mk-filas{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px} .mk-filas .row-mk{height:100%} }
+.res-p{gap:8px}
+.res-l{display:flex;flex-direction:column}
+.res-f{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line-2);color:var(--ink);text-decoration:none;min-height:56px}
+.res-f:first-child{border-top:0}
+.res-n{flex:1;display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0}
+.res-n b{font-size:16px}
+.res-v{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.res-v small{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted)}
+@media (min-width:900px){ .res-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px} .res-f{border-top:0;border-left:1px solid var(--line-2);padding:6px 0 6px 16px} .res-f:first-child{border-left:0;padding-left:0} }
+.tar-l{display:flex;flex-direction:column;gap:12px}
+.tar .tar-a,.tar .tar-b,.tar .tar-pie{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (min-width:900px){
+  .tar{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:8px 28px;align-items:start}
+  .tar .tar-pie{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line-2);padding-top:4px}
+  .tar .tar-pie .cite{border-top:0;padding-top:0;flex:1;justify-content:flex-end}
+  .tar .big{font-size:52px}
+}
+.ojo-d{background:var(--warn-soft);border-color:var(--warn-line)}
+.ojo-d .desp-t b{color:var(--warn);display:inline-flex;align-items:center;gap:6px}
+.puente-l{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:56px;color:var(--ink)}
+.puente-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.puente-t .muted{font-size:13px}
+.res-f{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;text-align:left;cursor:pointer}
+@media (min-width:900px){.res-f{border-top:0}}
+/* Celular: el producto va arriba de las pestañas del tratado */
+.ctx-pc{display:none}
+@media (min-width:768px){ .ctx-movil{display:none} .ctx-pc{display:block} }
+
+/* v0.15.5 · Qué cumplir y Trámites sin espacio vacío en computadora */
+@media (min-width:1024px){
+  .lect-2{max-width:none;column-count:2;column-gap:32px}
+  .desp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+  .bloques2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+  .desp-2 .lect,.bloques2 .lect{max-width:none}
+}
+.bloques2{display:flex;flex-direction:column;gap:12px}
+@media (min-width:1024px){ .bloques2{display:grid} }

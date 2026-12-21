@@ -106,11 +106,13 @@ const FRESCA = s6 => /^0810/.test(String(s6 || "").replace(".", ""));
 const avisoSanitario = () => `<div class="note" role="note" style="font-size:13px;line-height:1.35">${ic(I.alerta, 18, 2.5)}<span><b>El 0% es el arancel.</b> Antes de vender, confirma que tu fruta tiene permiso sanitario para entrar a ese país.</span></div>`;
 const vacio = texto => `<div class="gap"><b>${ic(I.duda, 18, 2.5)}Lo que el tratado no dice</b><span>${esc(texto)}</span></div>`;
 const revisar = o => o && o.estado === "requiere_revision" ? pill("prep", "Por revisar") : "";
-function bloque(o, titulo, nivel){
+function bloque(o, titulo, nivel, ancho){
   if (!o) return "";
   const h = nivel || "h3";
   if (o.estado === "no_encontrado") return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${vacio(o.texto_sencillo)}</article>`;
-  return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${revisar(o)}<p class="lect" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}</article>`;
+  /* ancho: texto largo a todo el ancho; en computadora se reparte en dos columnas para que se lea bien */
+  const largo = ancho && String(o.texto_sencillo || "").length > 280;
+  return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${revisar(o)}<p class="lect${largo ? " lect-2" : ""}" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}</article>`;
 }
 /* Desplegable cerrado por defecto (Qué cumplir): el título siempre visible y el texto al tocar. */
 function desplegable(o, titulo, id){

@@ -97,10 +97,13 @@ function sinCodigos(txt){
   const tec = x => /^\s*(?:(?:línea|líneas|subpartida|partida|partidas)\s+)?\d{2,4}(?:[.\d-]*)\s*$/i.test(x) || /^\s*(?:línea\s+)?["'“‘][^"'”’]+["'”’]\s*$/i.test(x) || /^\s*categor[ií]a\s+[A-Z][\w]*(?:\(\d+\))?\s*$/i.test(x) || /^\s*(?:otros|otras|los demás|las demás)\s*$/i.test(x);
   return String(txt).replace(/\s*\(((?:[^()]|\([^()]*\))*)\)/g, (m, dentro) => { const ps = dentro.split(/,\s*/), quedan = ps.filter(x => !tec(x)); return quedan.length === ps.length ? m : quedan.length ? ` (${quedan.join(", ")})` : ""; }).replace(/\s+([.,;:])/g, "$1");
 }
-function alertas(p, brecha){
+function alertas(p, brecha, plegado){
   const xs = (p.alertas || []).filter(a => (a.brechas || []).includes(brecha));
   if (!xs.length) return "";
   const cambia = xs.some(a => sinCodigos(a.texto) !== a.texto);
+  if (plegado) return `<details class="desp ojo-d"><summary><span class="desp-t"><b>${ic(I.tri, 18, 2.5)} Ojo con…</b><span class="muted">${xs.length} ${xs.length === 1 ? "aviso" : "avisos"} para tu producto en este tratado · toca para leer</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
+    <div class="desp-i"><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">${xs.map(a => `<li>${esc(sinCodigos(a.texto))}</li>`).join("")}</ul>
+    ${cambia ? `<details class="tec"><summary>Ver detalle técnico</summary><ul>${xs.map(a => `<li>${esc(a.texto)}</li>`).join("")}</ul></details>` : ""}</div></details>`;
   return `<div class="ojo" role="note"><b style="display:flex;align-items:center;gap:8px;font-size:18px;color:var(--warn)">${ic(I.tri, 22, 2.5)}Ojo con…</b><ul>${xs.map(a => `<li>${esc(sinCodigos(a.texto))}</li>`).join("")}</ul>
     ${cambia ? `<details class="tec"><summary>Ver detalle técnico</summary><ul>${xs.map(a => `<li>${esc(a.texto)}</li>`).join("")}</ul></details>` : ""}</div>`;
 }
@@ -113,18 +116,29 @@ function tarjetaArancel(g, t, unica){
     : e.k === "ok" ? (b === null ? "libre desde el inicio" : b === 0 ? "la base ya era 0%" : `antes pagaba <s>${fmt(b)}</s>`)
     : hoy !== null ? `en ${yr} (año ${h}) · antes <s>${fmt(b)}</s>` : `el año 1 · antes <s>${fmt(b)}</s>`;
   const otro = g.lineas.some(x => /^(-|\s)*(otro|otros|los demás|las demás|demás)\b/i.test(limpiar(x.descripcion_lista)) || /^(-|\s)*(otro|otros|los demás|las demás)\s*$/i.test(x.descripcion_lista));
-  return `<article class="card"><h2>${unica ? "Detalle del arancel" : esc(g.nombre)}</h2>${g.detalle ? `<div class="sublabel">${esc(g.detalle)}</div>` : ""}
+  return `<article class="card tar" id="tar-${g.s6.replace(".", "")}"><div class="tar-a"><h2>${unica ? "Detalle del arancel" : esc(g.nombre)}</h2>${g.detalle ? `<div class="sublabel">${esc(g.detalle)}</div>` : ""}
     <div style="display:flex;flex-wrap:wrap;gap:6px">${pill(e.k, e.txt)}${g.revisar ? pill("prep", "Dato en verificación") : ""}</div>
-    <div class="nums"><span class="big">${cifra}</span><span class="muted">${ctx}</span></div>
-    ${grafico(l, t)}
+    <div class="nums"><span class="big">${cifra}</span><span class="muted">${ctx}</span></div></div>
+    <div class="tar-b">${grafico(l, t)}
     ${e.k === "warn" ? (h ? `<div class="soft">En ${yr} corre el <b>año ${h}</b>. Cada rebaja empieza el 1 de enero.</div>` : vigente(t) ? `<div class="soft">Año en curso: <b>por confirmar</b> (falta la fecha de entrada en vigor).</div>` : `<div class="soft">El calendario empieza cuando el tratado entre en vigor: ese año será el año 1.</div>`) : ""}
     ${g.notas.length ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>${g.notas.some(n => /por confirmar/i.test(n)) ? "Hay líneas por confirmar" : "Hay notas de la lista"}: ${g.notas.length === 1 ? "1 nota" : g.notas.length + " notas"}. Toca “Ver fuente” para leerlas.</span></div>` : ""}
-    ${otro ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Usa una línea “Otros / Los demás”. Confirma con tu comprador que tu producto va en esa línea.</span></div>` : ""}
-    <details class="tec"><summary>Ver detalle técnico</summary><div class="lines">Línea${g.lineas.length > 1 ? "s" : ""} del tratado: ${g.lineas.map(x => x.codigo).join(" · ")} · categoría ${esc(l.categoria_desgravacion)}</div>
+    ${otro ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Usa una línea “Otros / Los demás”. Confirma con tu comprador que tu producto va en esa línea.</span></div>` : ""}</div>
+    <div class="tar-pie"><details class="tec"><summary>Ver detalle técnico</summary><div class="lines">Línea${g.lineas.length > 1 ? "s" : ""} del tratado: ${g.lineas.map(x => x.codigo).join(" · ")} · categoría ${esc(l.categoria_desgravacion)}</div>
       <p style="margin:6px 0 0">Son los códigos de la lista del tratado, los que usa la aduana del país comprador. En tu declaración de exportación usas la subpartida de Ecuador${st.prod === "pitahaya" ? ". <b>Para la pitahaya, el código de Ecuador es distinto al del tratado.</b>" : ", que comparte los primeros 6 dígitos."}</p></details>
-    ${fuente({titulo:g.nombre, fuente:g.lineas.map(x => x.fuente).join("; "), lineas:g.lineas}, g.lineas.length > 1 ? `${g.lineas.length} líneas de la lista arancelaria` : null)}</article>`;
+    ${fuente({titulo:g.nombre, fuente:g.lineas.map(x => x.fuente).join("; "), lineas:g.lineas}, g.lineas.length > 1 ? `${g.lineas.length} líneas de la lista arancelaria` : null)}</div></article>`;
 }
 
+/* Resumen arriba de Cuánto paga cuando se ven todas las presentaciones: una fila por presentación, con lo que paga hoy. */
+function cifraArancel(g, t){
+  const l = g.lineas[0], e = estado(l, t), b = num(l.arancel_base), v = calendario(l), a1 = num(l.arancel_al_entrar_en_vigor), hoy = tasaHoy(l, t);
+  return e.k === "bad" ? (b !== null ? fmt(b) : "—") : e.k === "ok" ? "0%" : hoy !== null ? fmt(hoy) : fmt(a1 !== null ? a1 : v[0]);
+}
+function resumenPres(gs, t){
+  const v = vigente(t);
+  return `<article class="card res-p"><h2>${v ? "Lo que paga hoy tu comprador" : "Lo que pagará tu comprador el año 1"}</h2>
+    <div class="res-l">${gs.map(g => { const l = g.lineas[0], e = estado(l, t), b = num(l.arancel_base);
+      return `<button type="button" class="res-f" data-ancla="tar-${g.s6.replace(".", "")}"><span class="res-n"><b>${esc(g.nombre)}</b>${pill(e.k, e.txt)}</span><span class="res-v">${cifraArancel(g, t)}<small>${b !== null && e.k !== "bad" ? `antes ${fmt(b)}` : e.k === "bad" ? "sin rebaja" : "libre"}</small></span></button>`; }).join("")}</div></article>`;
+}
 function respuesta(t, p){
   const s6 = st.pres6, m = mercado(), co = t.uso_del_tratado.certificacion_origen;
   if (!s6 || s6 === "todas") return "";
@@ -138,8 +152,7 @@ function respuesta(t, p){
       : v ? `Hoy paga ${fmt(r)}. Llega a 0% en ${a + e.cero - 1}.` : `Pagará ${fmt(r)} el año 1 y llegará a 0% en el año ${e.cero}.`; }
   const modo = MODALIDAD_TU[co.modalidad] || "una prueba de origen";
   return `<div class="resp"><span class="k">En corto</span><span class="t">${esc(tx)}</span>
-    <p>Para usar el tratado, tu producto debe cumplir la regla de origen y necesitas ${esc(modo)}.</p>
-    <div class="acts"><button type="button" data-capa="operatividad">Qué cumplir</button><button type="button" data-capa="formalidad">Trámites</button></div></div>`;
+    <p>Para usar el tratado, tu producto debe cumplir la regla de origen y necesitas ${esc(modo)}.</p></div>`;
 }
 
 function capaComercial(t, p){
@@ -147,25 +160,25 @@ function capaComercial(t, p){
   const mias = foco ? gsT.filter(g => g.s6 === st.pres6) : gsT, otras = foco ? gsT.filter(g => g.s6 !== st.pres6) : [];
   let h = vigente(t) ? "" : `<div class="eyebrow">Lo que tendrás cuando entre en vigor</div>`;
   h += respuesta(t, p);
-  if (foco ? FRESCA(st.pres6) : gsT.some(g => FRESCA(g.s6))) h += avisoSanitario();
-  h += foco ? mias.map(g => tarjetaArancel(g, t, mias.length === 1)).join("") : `<div class="resumen">${esc(p.resumen_sencillo)}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px">${r.ok ? pill("ok", `${r.ok} con 0% desde el inicio`) : ""}${r.warn ? pill("warn", `${r.warn} con rebaja gradual`) : ""}${r.bad ? pill("bad", `${r.bad} sin rebaja`) : ""}</div>` + gsT.map(g => tarjetaArancel(g, t)).join("");
+  const sani = (foco ? FRESCA(st.pres6) : gsT.some(g => FRESCA(g.s6))) ? avisoSanitario() : "";
+  h += foco ? mias.map(g => tarjetaArancel(g, t, mias.length === 1)).join("") + sani : resumenPres(gsT, t) + `<div class="tar-l">${gsT.map(g => tarjetaArancel(g, t)).join("")}</div>` + sani;
   if (otras.length) h += acordeon("otras", "Otras presentaciones", I.mapa, otras.length, () => `<div style="display:flex;flex-direction:column;gap:12px;padding:12px 0">${otras.map(g => tarjetaArancel(g, t)).join("")}</div>`);
-  h += alertas(p, "comercial");
+  h += `<div class="desp-l">${alertas(p, "comercial", true)}`;
   const cup = p.contingentes_cupos, sal = p.salvaguardias_producto, sg = t.normativa_general.salvaguardias_generales;
   const nada = (!cup || cup.estado === "no_encontrado") && (!sal || sal.estado === "no_encontrado");
-  h += `<article class="card"><h2>¿Hay cupos o límites?</h2>
-    ${nada ? vacio("Cupos o salvaguardias propias para este producto.") : [cup, sal].filter(x => x && x.estado !== "no_encontrado").map(x => `${revisar(x)}<p style="margin:0">${esc(x.texto_sencillo)}</p>${fuente(x)}`).join("")}
-    ${sg && sg.estado !== "no_encontrado" ? `<p style="margin:0">${esc(sg.texto_sencillo)}</p>${fuente(sg)}` : ""}</article>`;
+  const propios = [cup, sal].filter(x => x && x.estado !== "no_encontrado");
+  h += `<details class="desp"><summary><span class="desp-t"><b>¿Hay cupos o límites?</b><span class="muted">${nada ? "El tratado no pone cupos propios para este producto" : "Hay cupos o salvaguardias para este producto"} · toca para leer</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
+    <div class="desp-i">${nada ? `<p class="lect" style="margin:0"><b>Cupos o salvaguardias propias:</b> el tratado no los menciona para este producto.</p>` : propios.map(x => `${revisar(x)}<p style="margin:0">${esc(x.texto_sencillo)}</p>${fuente(x)}`).join("")}
+    ${sg && sg.estado !== "no_encontrado" ? `<p style="margin:0"><b>Para todos los productos:</b> ${esc(sg.texto_sencillo)}</p>${fuente(sg)}` : ""}</div></details></div>`;
   return h + puenteRuta();
 }
 function capaOperatividad(t, p){
   const rg = t.uso_del_tratado.reglas_generales_origen;
   const R = [["totalmente_obtenido","100% ecuatoriano"],["acumulacion","Acumulación"],["transporte_directo","Transporte directo"],["de_minimis","Margen de tolerancia"]];
-  return `<h2 class="sec-t" id="tr-reglas_origen">¿Qué tiene que ser ecuatoriano?</h2>${bloque(p.regla_origen_especifica)}${alertas(p, "operatividad")}
-    <h2 class="sec-t">Reglas que valen para todos</h2><div class="desp-l">${R.map(([k, ti]) => desplegable(rg[k], ti)).join("")}</div>
+  return `<h2 class="sec-t" id="tr-reglas_origen">¿Qué tiene que ser ecuatoriano?</h2>${bloque(p.regla_origen_especifica, "", "", true)}${alertas(p, "operatividad", true)}
+    <h2 class="sec-t">Reglas que valen para todos</h2><div class="desp-l desp-2">${R.map(([k, ti]) => desplegable(rg[k], ti)).join("")}</div>
     <h2 class="sec-t">Sanidad y normas técnicas</h2>
-    <div class="desp-l">${desplegable(t.uso_del_tratado.medidas_sanitarias_fitosanitarias, "Medidas sanitarias", "tr-medidas_sanitarias")}
+    <div class="desp-l desp-2">${desplegable(t.uso_del_tratado.medidas_sanitarias_fitosanitarias, "Medidas sanitarias", "tr-medidas_sanitarias")}
     ${desplegable(t.uso_del_tratado.normas_tecnicas_etiquetado, "Normas técnicas y etiquetado", "tr-normas_tecnicas")}</div>
     ${puenteRuta()}`;
 }
@@ -180,13 +193,13 @@ function capaFormalidad(t, p){
   const co = t.uso_del_tratado.certificacion_origen;
   const pasos = t.uso_del_tratado.pasos_para_exportar.slice().sort((a, b) => a.orden - b.orden);
   return `<article class="card" id="tr-certificacion_origen"><h2>Prueba de origen</h2><div class="fact"><small>Cómo se prueba el origen</small><b>${esc(MODALIDAD[co.modalidad] || cap(String(co.modalidad).replace(/_/g, " ")))}</b></div>${botonesEcuador(["certificacion_origen"], "En Ecuador: quién emite tu certificado")}</article>
-    ${bloque(co.explicacion, "Qué es")}${bloque(co.quien_emite, "Quién lo emite")}${bloque(co.validez, "Cuándo y cuánto vale")}${bloque(co.documentos, "Qué debe llevar")}
+    <div class="bloques2">${bloque(co.explicacion, "Qué es")}${bloque(co.quien_emite, "Quién lo emite")}${bloque(co.validez, "Cuándo y cuánto vale")}${bloque(co.documentos, "Qué debe llevar")}</div>
     <article class="card" id="tr-pasos_para_exportar"><h2>Paso a paso</h2><ol class="steps">${pasos.map(x => { const i = CITAS.push({titulo:x.paso, fuente:x.fuente}) - 1;
       return `<li><span class="n">${x.orden}</span><div><b>${esc(x.paso)}</b><div class="muted" style="font-size:15px">${esc(x.descripcion_sencilla)}</div>
         ${x.institucion ? `<div style="font-size:14px;margin-top:4px"><b>Dónde:</b> ${esc(x.institucion)}</div>` : ""}
         <button type="button" data-cita="${i}" style="border:none;background:transparent;padding:4px 0;min-height:32px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:left">${esc(fuentes(x.fuente)[0] || "Ver fuente")}</button></div></li>`; }).join("")}</ol></article>
-    ${bloque(t.uso_del_tratado.procedimientos_aduaneros, "En la aduana")}
-    ${alertas(p, "formalizacion")}
+    ${bloque(t.uso_del_tratado.procedimientos_aduaneros, "En la aduana", "", true)}
+    ${alertas(p, "formalizacion", true)}
     ${puenteRuta()}`;
 }
 function acordeon(id, titulo, icono, n, cuerpo){
@@ -282,8 +295,9 @@ function pCapa(){
   const tabs = CAPAS.map(x => `<button type="button" data-capa="${x.id}" ${x.id === c.id ? 'aria-current="page"' : ""}>${ic(I[x.id], 20)}<span>${x.nombre}</span></button>`).join("");
   const nomP = st.pres6 && st.pres6 !== "todas" ? nombre6(st.prod, st.pres6) : meta().corto;
   return `${barra(`<span style="display:inline-flex;align-items:center;gap:8px">${bandera(m, false, true)}Tratado con ${esc(m.nombre)}</span>`, vigente(t) ? e.txt : "", e.k, `#/mercados/${st.prod}/${st.pres6 || "todas"}`, "")}
+    <div class="pad ctx-movil" style="margin:12px 0">${contexto([["Producto", nomP]], 'data-ir="mercado"', "Cambiar mercado")}</div>
     <nav class="tabs" aria-label="Partes del tratado">${tabs}</nav>${prueba()}${offline()}
-    <div class="pad" style="margin-top:12px">${contexto([["Producto", nomP]], 'data-ir="mercado"', "Cambiar mercado")}</div>
+    <div class="pad ctx-pc" style="margin-top:12px">${contexto([["Producto", nomP]], 'data-ir="mercado"', "Cambiar mercado")}</div>
     ${vigente(t) ? ""  : `<div class="aun-no compacto" role="note"><span class="t">Todavía no puedes usar este tratado</span><span>${esc(String(t.tratado.aviso_estado || "").replace(/^Este acuerdo todavía no está vigente\.\s*/, ""))}</span></div>`}
     <h1 class="sr-only">${c.titulo} · ${esc(m.nombre)}</h1><p class="pad muted" style="margin:12px 0 0;font-size:14px">${c.sub}${c.id === "comercial" ? " " + m.nombre : ""}.</p>
     <section class="pad stack" style="margin-top:8px">${cuerpo}
@@ -320,7 +334,7 @@ function pComparativo(){
     <section class="pad stack" style="margin-top:14px">
       <h1 class="disp" style="font-size:34px;line-height:1.02">${m.tu} en 5 mercados</h1>
       <div class="chips" role="group" aria-label="Presentación">${chips}</div>
-      ${filas}
+      <div class="mk-filas">${filas}</div>
       <h2 class="sec-t">Todo de un vistazo</h2>
       <div class="card" style="padding:10px"><div class="matrix-wrap" tabindex="0" role="region" aria-label="Tabla de presentaciones y mercados"><table class="matrix"><thead><tr><th><span class="sr-only">Presentación</span></th>${MERCADOS.map(x => `<th scope="col"><span class="th-flag">${bandera(x, false, true)}<abbr title="${esc(x.nombre)}">${x.cc}</abbr></span></th>`).join("")}</tr></thead><tbody>${filasM}</tbody></table></div>
       <div class="muted" style="font-size:13px;border-top:1px solid var(--line-2);padding-top:8px">“0%” = desde el inicio · un año (2040) = llega a 0% ese año, en tratados vigentes · “Año N” = llega a 0% en ese año del calendario, cuando el tratado entre en vigor · “Varía” = depende de la línea · “—” = sin línea en los datos. Vigentes: ${MERCADOS.filter(x => TT(x.id) && vigente(TT(x.id))).map(x => x.nombre).join(" y ") || "ninguno"}.</div></div>
@@ -356,11 +370,13 @@ function pAvance(){
 
 
 /* Puente único hacia Mi ruta (R01): la capa de Ecuador ya no va dentro de las pestañas del tratado. */
-const puenteRuta = () => `<article class="card puente"><div style="display:flex;align-items:center;gap:10px"><span class="cc on">EC</span><h2 style="flex:1">Lo que necesitas en Ecuador</h2></div>
-  <p class="lect" style="margin:0;font-size:15px">Los trámites, registros y certificados en Ecuador son los mismos para cualquier mercado. Están en Mi ruta.</p>
-  <button class="btn" type="button" data-ir="ruta">${ic(I.ruta, 20, 2.5)}Ver cómo tramitarlo en Ecuador</button></article>`;
+const puenteRuta = () => `<button type="button" class="puente-l" data-ir="ruta"><span class="cc on">EC</span><span class="puente-t"><b>Trámites en Ecuador</b><span class="muted">Son los mismos para cualquier mercado y están en Mi ruta</span></span>${ic(I.next, 20, 2.5)}</button>`;
 /* Anterior / siguiente entre las pestañas del tratado (R04). */
 function pasoCapa(id){
   const i = CAPAS.findIndex(x => x.id === id), a = CAPAS[i - 1], b = CAPAS[i + 1];
-  return `<nav class="pasos-nav" aria-label="Pestañas del tratado">${a ? `<button type="button" class="btn" data-capa="${a.id}">${ic(I.back, 20, 2.5)}${a.nombre}</button>` : "<span></span>"}${b ? `<button type="button" class="btn primary" data-capa="${b.id}">${b.nombre}${ic(I.next, 20, 2.5)}</button>` : "<span></span>"}</nav>`;
+  const m = mercado();
+  return `<nav class="sig-nav" aria-label="Pestañas del tratado">${b ? `<button type="button" class="btn-sig" data-capa="${b.id}"><span>Siguiente: ${esc(b.nombre)}</span>${ic(I.next, 22, 2.5)}</button>
+    <span class="sig-exp">Te lleva a la pestaña ${esc(b.nombre)} del tratado con ${esc(m ? m.nombre : "este país")}</span>` : `<button type="button" class="btn-sig" data-ir="mercado"><span>Ver otro mercado</span>${ic(I.next, 22, 2.5)}</button>
+    <span class="sig-exp">Vuelve a la lista de mercados para tu producto</span>`}
+    ${a ? `<button type="button" class="sig-ant" data-capa="${a.id}">${ic(I.back, 16, 2.5)}Volver a ${esc(a.nombre)}</button>` : ""}</nav>`;
 }

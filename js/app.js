@@ -31,13 +31,13 @@ function render(){
 function resaltar(id){
   const el = document.getElementById(id); if (!el) return;
   if (el.tagName === "DETAILS") el.open = true;
-  el.scrollIntoView({block:"start"}); window.scrollBy(0, -80); el.classList.add("resalta"); setTimeout(() => el.classList.remove("resalta"), 1800);
+  el.scrollIntoView({block:"start"}); { const tb = document.querySelector(".tabs"); window.scrollBy(0, -((tb ? tb.getBoundingClientRect().bottom : 72) + 8)); } el.classList.add("resalta"); setTimeout(() => el.classList.remove("resalta"), 1800);
 }
 
 document.addEventListener("click", ev => {
   const s = ev.target.closest("#saltar");
   if (s) { ev.preventDefault(); const h = document.getElementById("contenido"); if (h) h.focus(); return; }
-  const t = ev.target.closest("[data-nav],[data-atras],[data-sub],[data-tema-paso],[data-reiniciar],[data-reiniciar-si],[data-prod],[data-pres6],[data-mk],[data-ir],[data-capa],[data-pres],[data-acc],[data-cita],[data-cerrar],[data-datos],[data-filtro],[data-cmp],[data-tema],[data-perfil],[data-inst],[data-prov],[data-certs],[data-glos],[data-relb],[data-lcs],[data-sit],[data-elmk],[data-faq],[data-faq-ir],[data-faq-mk],[data-faq-pres],[data-faq-q]");
+  const t = ev.target.closest("[data-nav],[data-atras],[data-sub],[data-tema-paso],[data-reiniciar],[data-reiniciar-si],[data-prod],[data-pres6],[data-mk],[data-ir],[data-capa],[data-pres],[data-acc],[data-cita],[data-cerrar],[data-datos],[data-filtro],[data-cmp],[data-tema],[data-perfil],[data-inst],[data-prov],[data-certs],[data-glos],[data-relb],[data-lcs],[data-sit],[data-elmk],[data-faq],[data-faq-ir],[data-faq-mk],[data-faq-pres],[data-faq-q],[data-ancla]");
   if (!t) return;
   if (t.dataset.cerrar !== undefined) { if (ev.target === t || t.tagName === "BUTTON") cerrarHoja(); return; }
   if (faqClick(t)) return;
@@ -69,6 +69,7 @@ document.addEventListener("click", ev => {
   /* Desde una ficha de Ecuador: el productor elige el mercado (no se arrastra el último que miró). */
   if (t.dataset.elmk) { const rels = (t.dataset.rels || "").split(",").filter(r => REL_TRATADO[r]); const r = rels[0];
     ir({pantalla:"capa", mk:t.dataset.elmk, capa:r ? REL_TRATADO[r].capa : "comercial", pres6:st.pres6 || "todas"}); if (r) resaltar("tr-" + r); return; }
+  if (t.dataset.ancla) return resaltar(t.dataset.ancla);
   if (t.dataset.filtro) { st.filtro = t.dataset.filtro; return render(); }
   if (t.dataset.prod) { Object.assign(st, {prod:t.dataset.prod, pres:0, pres6:null}); guardar(); render(); const q = document.getElementById("que-ver"); if (q && window.innerWidth < 768) q.scrollIntoView({block:"start", behavior:"smooth"}); return; }
   if (t.dataset.pres6) { const cs = presentacionesProducto(st.prod); return ir({pres6:t.dataset.pres6, pantalla:"mercado", pres:Math.max(0, cs.indexOf(t.dataset.pres6))}); }
