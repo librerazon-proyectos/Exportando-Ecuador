@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.5",
+ "version_actual": "v0.15.6",
  "versiones": [
   {
    "id": "v0.1",
@@ -182,6 +182,13 @@
    "fecha": "2026-12-18",
    "titulo": "Cuánto paga más compacto",
    "resumen": "En Cuánto paga, el arancel se ve de inicio: un recuadro con lo que paga hoy tu comprador por cada presentación y, debajo, las tarjetas en dos columnas en computadora. Ojo con… y ¿Hay cupos o límites? se abren al tocar, abajo queda un solo botón naranja hacia la pestaña siguiente y en el celular el producto va arriba de las pestañas. Comparar los 5 mercados muestra las tarjetas de dos en dos en computadora. Qué cumplir y Trámites aprovechan el ancho en computadora: textos largos en dos columnas, reglas y bloques del certificado de dos en dos, y Ojo con… cerrado también ahí.",
+   "archivo": "versiones/v0.15.5.html"
+  },
+  {
+   "id": "v0.15.6",
+   "fecha": "2026-12-21",
+   "titulo": "Qué cumplir y Trámites más claros, cambiar sin salir del tratado y portada",
+   "resumen": "Qué tiene que ser ecuatoriano se lee como dos caminos que se abren al tocar: si lo cultivas y cosechas en Ecuador (100% ecuatoriano) y si usas insumos importados (la regla de tu producto). La prueba de origen pasa a cuatro secciones que se abren al tocar y el paso a paso muestra solo número y título, con el detalle al tocar. Los textos del tratado usan todo el ancho del recuadro en una sola columna. Dentro del tratado puedes cambiar producto, presentación y mercado sin volver atrás: en computadora con una barra que se abre al tocar “Cambiar” y en el celular con una ventana que se abre desde “Cambiar”. La primera vez que se abre la app aparece una portada con la animación “Cinco rutas” y el botón “Abrir herramienta”.",
    "archivo": null
   }
  ],
@@ -531,6 +538,27 @@
    "version": "v0.15.5",
    "titulo": "Cuánto paga más compacto",
    "detalle": "1) Comparar los 5 mercados: tarjetas de dos en dos en computadora, con el arancel junto al país. 2) Cuánto paga con todas las presentaciones: recuadro con una fila por presentación (estado y arancel de hoy o del año 1); tocar una fila lleva a su tarjeta; se quitan el párrafo de resumen y las etiquetas de conteo. 3) Tarjeta de arancel en dos columnas en computadora (cifra a la izquierda, gráfico y notas a la derecha; detalle técnico y fuente en una línea). 4) Aviso sanitario al final de las presentaciones, en letra pequeña. 5) En corto sin los botones Qué cumplir y Trámites, que repetían las pestañas. 6) Ojo con… y ¿Hay cupos o límites? en secciones cerradas que dicen qué contienen. 7) Abajo, un solo botón naranja “Siguiente: [pestaña]” con una línea que dice a dónde lleva y “Volver a…”; Lo que necesitas en Ecuador pasa a una fila corta hacia Mi ruta; en Beneficios, “Ver otro mercado”. 8) En el celular, el producto va arriba de las pestañas del tratado. 9) Qué cumplir y Trámites en computadora: la regla de origen y En la aduana, si son largas, se leen en dos columnas; las reglas generales, sanidad y normas técnicas y los cuatro bloques del certificado (Qué es, Quién lo emite, Cuándo y cuánto vale, Qué debe llevar) van de dos en dos; Ojo con… cerrado en las tres pestañas. En el celular todo sigue en una columna."
+  },
+  {
+   "fecha": "2026-12-21",
+   "tipo": "Decisión",
+   "version": "v0.15.6",
+   "titulo": "Qué cumplir y Trámites más claros",
+   "detalle": "Paco revisó Qué cumplir y Trámites y pidió: texto en una sola columna a todo el ancho; ordenar la regla de origen para que no parezca repetida; la prueba de origen en desplegables (opción B); el paso a paso en filas que se abren (opción A); y que En la aduana use todo el recuadro. Al ver el borrador pidió que los dos caminos de origen también se abran al tocar. También pidió cambiar producto y mercado desde la misma pantalla del tratado; revisó capturas y eligió la opción C (barra completa en computadora, barra compacta con ventana en el celular), con las presentaciones en dos filas si hace falta. Al probarla pidió que la barra de computadora también se abra al tocar, para que no ocupe espacio mientras navega."
+  },
+  {
+   "fecha": "2026-12-21",
+   "tipo": "Versión",
+   "version": "v0.15.6",
+   "titulo": "Qué cumplir y Trámites más claros, cambiar sin salir del tratado y portada",
+   "detalle": "1) Los recuadros de texto del tratado usan todo el ancho en una sola columna (se quitan las dos columnas de la v0.15.5). 2) ¿Qué tiene que ser ecuatoriano?: dos caminos que se abren al tocar, “Si lo cultivas y cosechas en Ecuador” (100% ecuatoriano) y “Si usas insumos importados” (la regla de tu producto); en chocolate y snacks va primero la regla del producto. 3) Acumulación, Transporte directo y Margen de tolerancia pasan a “Otras reglas de origen”. 4) Prueba de origen: Qué es, Quién lo emite, Cuándo y cuánto vale y Qué debe llevar en secciones cerradas dentro de la misma tarjeta; el botón dice “Saca tu certificado de origen en Ecuador”. 5) Paso a paso: cada paso con número y título; al tocarlo se ven qué hacer, dónde y la fuente; dos por fila en computadora. 6) Cambiar sin salir del tratado: en computadora, una franja con lo elegido y “Cambiar” que abre una barra con los 6 productos, las presentaciones del producto y los 5 mercados con su bandera; en el celular, barra compacta con “Cambiar” que abre una ventana con lo mismo. Lo elegido lleva borde naranja y ✓; la barra queda abierta al cambiar de producto, para elegir la presentación, y se cierra al elegir presentación o mercado. Se mantiene la pestaña; al cambiar de producto la presentación vuelve a “Todas”; un mercado sin la presentación se ve apagado y dice “sin datos”. 7) Portada (variante A, animación “Cinco rutas”), igual en celular y computadora: sale solo la primera vez que se entra por Inicio, hasta tocar “Abrir herramienta”; un enlace directo a otra pantalla entra sin portada; con ?portada al final del enlace se vuelve a ver; con “reducir movimiento” aparece quieta. El mensaje para instalar la app espera a que se cierre la portada. Inicio no cambia. 8) En Inicio, la franja de versión tiene esquinas redondeadas como el recuadro del título. Los datos de tratados.json y brechas.json no cambian."
+  },
+  {
+   "fecha": "2026-12-21",
+   "tipo": "Decisión",
+   "version": "v0.15.6",
+   "titulo": "Portada de la app",
+   "detalle": "Paco eligió la variante A (minimalista) con la animación 3 “Cinco rutas”, igual en celular y web; que salga solo la primera vez; e Inicio sin cambios. Pidió incluirla en la versión de prueba actual. También pidió redondear la franja de versión de Inicio."
   }
  ]
 }

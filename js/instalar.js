@@ -43,6 +43,7 @@ const botonInstalarPie = () => sePuedeConUnToque() ? `<button type="button" clas
 function avisoUnaVez(){
   if (!esCelular() || !sePuedeConUnToque() || leerLS("exportando-instalar-visto") === "1") return;
   const intentar = (n) => {
+    if (portadaAbierta()) { setTimeout(() => intentar(n), 1000); return; }
     if (!DATOS || document.getElementById("hoja").innerHTML) { if (n < 20) setTimeout(() => intentar(n + 1), 1000); return; }
     if (!sePuedeConUnToque()) return;
     ponerLS("exportando-instalar-visto", "1"); abrirInstalar();

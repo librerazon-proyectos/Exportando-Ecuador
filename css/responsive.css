@@ -269,10 +269,63 @@ a.lnk[target="_blank"]::after{content:" · necesita internet";font-weight:500;co
 
 /* v0.15.5 · Qué cumplir y Trámites sin espacio vacío en computadora */
 @media (min-width:1024px){
-  .lect-2{max-width:none;column-count:2;column-gap:32px}
   .desp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
   .bloques2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
   .desp-2 .lect,.bloques2 .lect{max-width:none}
 }
 .bloques2{display:flex;flex-direction:column;gap:12px}
 @media (min-width:1024px){ .bloques2{display:grid} }
+
+/* v0.15.6 · Texto a todo el ancho del recuadro; dos caminos de origen; prueba de origen y paso a paso compactos */
+.lect-full{max-width:none}
+.camino-s{display:inline-block;font-size:12px;font-weight:700;color:var(--orange-ink);background:var(--orange-soft);border-radius:999px;padding:2px 8px;margin:4px 4px 0 0}
+.desp-in{margin-top:12px}
+.desp-in .desp{background:var(--surface-2);border-color:var(--line-2)}
+#tr-certificacion_origen .btn{margin-top:12px}
+.pasos-tr{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
+@media (min-width:768px){ .pasos-tr{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.paso-d{background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px}
+.paso-d>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:56px;cursor:pointer}
+.paso-d>summary::-webkit-details-marker{display:none}
+.paso-d[open]>summary .desp-c{transform:rotate(180deg)}
+.paso-d[open]{border-color:var(--orange)}
+.paso-i{display:flex;flex-direction:column;gap:8px;padding:0 14px 12px 58px}
+.paso-fte{border:none;background:transparent;padding:4px 0;min-height:32px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:left;align-self:flex-start}
+@media (max-width:420px){ .paso-i{padding-left:14px} }
+
+/* v0.15.6 · Selector de producto, presentación y mercado dentro del tratado */
+.sel-bar{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sel-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sel-k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sel-op{display:flex;flex-wrap:wrap;gap:6px}
+.sel-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.sel-b small{display:block;font-weight:500;font-size:11px;color:var(--muted);line-height:1}
+.sel-b > span:last-child{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.sel-b[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft)}
+.sel-b[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+.sel-i{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.sel-ch{flex-wrap:wrap}
+.sel-ch button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft);color:var(--ink)}
+@media (min-width:1024px){ .sel-bar{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center} .sel-f{display:contents} .sel-k{padding-top:2px} }
+.sel-c{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface-2);border:0;border-radius:14px;padding:8px 12px;min-height:56px;color:var(--ink)}
+.sel-ct{flex:1;display:flex;flex-direction:column;min-width:0}
+.sel-ct small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sel-ct b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel-cb{font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.sheet .sel-f{margin-bottom:6px}
+.sel-g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sel-g1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet .sel-b{border-radius:12px;width:100%}
+.sheet .sel-b,.sheet .sel-ch button{background:var(--surface-2)}
+.sel-b[aria-pressed="true"]::after,.sel-ch button[aria-pressed="true"]::before{content:"✓";font-weight:800;color:var(--orange-ink)}
+.sel-ch button[aria-pressed="true"]::before{margin-right:6px}
+.sel-d{background:var(--surface-2);border-radius:14px}
+.sel-d>summary{list-style:none;cursor:pointer}
+.sel-d>summary::-webkit-details-marker{display:none}
+.sel-d[open]>summary .desp-c{transform:rotate(180deg)}
+.sel-d .sel-bar{border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;background:var(--surface-2)}
+.sel-d .sel-b,.sel-d .sel-ch button{background:var(--surface)}
+.sel-d .sel-b[aria-pressed="true"],.sel-d .sel-ch button[aria-pressed="true"]{background:var(--orange-soft)}
+/* v0.15.6 · En Inicio, la franja de versión acompaña la forma del recuadro del título */
+.hero + .prueba{border-radius:14px;margin:8px 16px 0}
+@media (min-width:768px){ .hero + .prueba{margin:10px 0 0;border-radius:16px} }

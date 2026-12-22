@@ -174,9 +174,18 @@ function capaComercial(t, p){
 }
 function capaOperatividad(t, p){
   const rg = t.uso_del_tratado.reglas_generales_origen;
-  const R = [["totalmente_obtenido","100% ecuatoriano"],["acumulacion","Acumulación"],["transporte_directo","Transporte directo"],["de_minimis","Margen de tolerancia"]];
-  return `<h2 class="sec-t" id="tr-reglas_origen">¿Qué tiene que ser ecuatoriano?</h2>${bloque(p.regla_origen_especifica, "", "", true)}${alertas(p, "operatividad", true)}
-    <h2 class="sec-t">Reglas que valen para todos</h2><div class="desp-l desp-2">${R.map(([k, ti]) => desplegable(rg[k], ti)).join("")}</div>
+  /* v0.15.6: dos caminos. Al que cultiva le sirve primero "100% ecuatoriano"; en productos procesados va primero la regla propia. */
+  /* v0.15.6: cada camino es un desplegable cerrado; la etiqueta dice de qué trata sin abrirlo */
+  const camino = (o, titulo, etiqueta) => !o ? "" : `<details class="desp camino"><summary><span class="desp-t"><b>${titulo}</b><span class="muted"><span class="camino-s">${etiqueta}</span> ${o.estado === "no_encontrado" ? "El tratado no lo dice" : o.estado === "requiere_revision" ? "Por revisar · toca para leer" : "Toca para leer"}</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
+    <div class="desp-i">${o.estado === "no_encontrado" ? vacio(o.texto_sencillo) : `<p class="lect lect-full" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}`}</div></details>`;
+  const cultivo = camino(rg.totalmente_obtenido, "Si lo cultivas y cosechas en Ecuador", "100% ecuatoriano");
+  const insumos = camino(p.regla_origen_especifica, "Si usas insumos importados", "La regla de tu producto");
+  const procesado = st.prod === "chocolate" || st.prod === "snacks_procesados";
+  const R = [["acumulacion","Acumulación"],["transporte_directo","Transporte directo"],["de_minimis","Margen de tolerancia"]];
+  return `<h2 class="sec-t" id="tr-reglas_origen">¿Qué tiene que ser ecuatoriano?</h2>
+    <p class="muted" style="margin:-4px 0 0">Hay dos caminos. Mira el que se parece a tu caso.</p>
+    <div class="desp-l desp-2">${procesado ? insumos + cultivo : cultivo + insumos}</div>${alertas(p, "operatividad", true)}
+    <h2 class="sec-t">Otras reglas de origen</h2><div class="desp-l desp-2">${R.map(([k, ti]) => desplegable(rg[k], ti)).join("")}</div>
     <h2 class="sec-t">Sanidad y normas técnicas</h2>
     <div class="desp-l desp-2">${desplegable(t.uso_del_tratado.medidas_sanitarias_fitosanitarias, "Medidas sanitarias", "tr-medidas_sanitarias")}
     ${desplegable(t.uso_del_tratado.normas_tecnicas_etiquetado, "Normas técnicas y etiquetado", "tr-normas_tecnicas")}</div>
@@ -184,7 +193,7 @@ function capaOperatividad(t, p){
 }
 /* Fichas de Ecuador que apuntan a un bloque del tratado (relacion_tratados), filtradas por producto y perfil. */
 const temasRel = rels => BRECHAS ? BRECHAS.temas.filter(x => aplica(x) && (x.relacion_tratados || []).some(r => rels.includes(r))) : [];
-const botonesEcuador = (rels, pre) => temasRel(rels).map(x => `<button class="btn" type="button" data-tema="${x.id}"><span class="cc on" style="width:30px;height:30px;font-size:12px">EC</span><span style="flex:1;text-align:left">${esc(pre ? pre + ": " : "")}${esc(x.titulo)}</span>${ic(I.next, 20, 2.5)}</button>`).join("");
+const botonesEcuador = (rels, pre, suf) => temasRel(rels).map(x => `<button class="btn" type="button" data-tema="${x.id}"><span class="cc on" style="width:30px;height:30px;font-size:12px">EC</span><span style="flex:1;text-align:left">${esc(pre ? pre + ": " : "")}${esc(x.titulo)}${esc(suf || "")}</span>${ic(I.next, 20, 2.5)}</button>`).join("");
 function puenteEcuador(rels, titulo, intro){
   const bs = botonesEcuador(rels, "");
   return bs ? `<article class="card puente"><h2>${esc(titulo)}</h2>${intro ? `<p style="margin:0;font-size:15px">${esc(intro)}</p>` : ""}${bs}</article>` : "";
@@ -192,13 +201,16 @@ function puenteEcuador(rels, titulo, intro){
 function capaFormalidad(t, p){
   const co = t.uso_del_tratado.certificacion_origen;
   const pasos = t.uso_del_tratado.pasos_para_exportar.slice().sort((a, b) => a.orden - b.orden);
-  return `<article class="card" id="tr-certificacion_origen"><h2>Prueba de origen</h2><div class="fact"><small>Cómo se prueba el origen</small><b>${esc(MODALIDAD[co.modalidad] || cap(String(co.modalidad).replace(/_/g, " ")))}</b></div>${botonesEcuador(["certificacion_origen"], "En Ecuador: quién emite tu certificado")}</article>
-    <div class="bloques2">${bloque(co.explicacion, "Qué es")}${bloque(co.quien_emite, "Quién lo emite")}${bloque(co.validez, "Cuándo y cuánto vale")}${bloque(co.documentos, "Qué debe llevar")}</div>
-    <article class="card" id="tr-pasos_para_exportar"><h2>Paso a paso</h2><ol class="steps">${pasos.map(x => { const i = CITAS.push({titulo:x.paso, fuente:x.fuente}) - 1;
-      return `<li><span class="n">${x.orden}</span><div><b>${esc(x.paso)}</b><div class="muted" style="font-size:15px">${esc(x.descripcion_sencilla)}</div>
-        ${x.institucion ? `<div style="font-size:14px;margin-top:4px"><b>Dónde:</b> ${esc(x.institucion)}</div>` : ""}
-        <button type="button" data-cita="${i}" style="border:none;background:transparent;padding:4px 0;min-height:32px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:left">${esc(fuentes(x.fuente)[0] || "Ver fuente")}</button></div></li>`; }).join("")}</ol></article>
-    ${bloque(t.uso_del_tratado.procedimientos_aduaneros, "En la aduana", "", true)}
+  /* v0.15.6: la prueba de origen en 4 desplegables; el paso a paso en filas que se abren */
+  return `<article class="card" id="tr-certificacion_origen"><h2>Prueba de origen</h2><div class="fact"><small>Cómo se prueba el origen</small><b>${esc(MODALIDAD[co.modalidad] || cap(String(co.modalidad).replace(/_/g, " ")))}</b></div>
+    <div class="desp-l desp-2 desp-in">${desplegable(co.explicacion, "Qué es")}${desplegable(co.quien_emite, "Quién lo emite")}${desplegable(co.validez, "Cuándo y cuánto vale")}${desplegable(co.documentos, "Qué debe llevar")}</div>
+    ${botonesEcuador(["certificacion_origen"], "", " en Ecuador")}</article>
+    <article class="card" id="tr-pasos_para_exportar"><h2>Paso a paso</h2><p class="muted" style="margin:0;font-size:14px">Toca un paso para ver qué hacer y dónde.</p><ol class="pasos-tr">${pasos.map(x => { const i = CITAS.push({titulo:x.paso, fuente:x.fuente}) - 1;
+      return `<li><details class="paso-d"><summary><span class="paso-n">${x.orden}</span><span class="paso-t">${esc(x.paso)}</span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
+        <div class="paso-i"><p style="margin:0">${esc(x.descripcion_sencilla)}</p>
+        ${x.institucion ? `<p style="margin:0;font-size:14px"><b>Dónde:</b> ${esc(x.institucion)}</p>` : ""}
+        <button type="button" data-cita="${i}" class="paso-fte">${esc(fuentes(x.fuente)[0] || "Ver fuente")}</button></div></details></li>`; }).join("")}</ol></article>
+    ${bloque(t.uso_del_tratado.procedimientos_aduaneros, "En la aduana")}
     ${alertas(p, "formalizacion", true)}
     ${puenteRuta()}`;
 }
@@ -289,15 +301,36 @@ function pComparar(){
     <div class="pad"><p class="muted" style="font-size:13px">Los beneficios valen para todos los productos. En los tratados que aún no rigen, aplicarán cuando entren en vigor.</p></div>`;
 }
 
+/* v0.15.6 · Cambiar producto, presentación o mercado sin salir del tratado.
+   Computadora: barra completa. Celular: barra compacta que abre una ventana con las tres opciones. */
+const hayDatos = (mkId, pr, s6) => { const p = PP(TT(mkId), pr); if (!p) return false; return !s6 || s6 === "todas" || presentaciones(p).some(g => g.s6 === s6); };
+const selProd = () => PRODUCTOS.map(x => `<button type="button" class="sel-b" data-sel-prod="${x.id}" aria-pressed="${x.id === st.prod}"><span class="sel-i" style="background:${x.bg}">${prodIco(x.id, 26)}</span><span>${esc(x.corto)}</span></button>`).join("");
+const selMk = () => MERCADOS.map(x => { const ok = hayDatos(x.id, st.prod, st.pres6);
+  return `<button type="button" class="sel-b" data-sel-mk="${x.id}" aria-pressed="${x.id === st.mk}"${ok ? "" : ' aria-disabled="true"'}>${bandera(x, !ok, true)}<span>${esc(x.nombre)}${ok ? "" : `<small>sin datos</small>`}</span></button>`; }).join("");
+const selPres = () => [["todas", "Todas"], ...presentacionesProducto(st.prod).map(c => [c, nombre6(st.prod, c)])].map(([c, n]) => `<button type="button" data-sel-pres="${c}" aria-pressed="${(st.pres6 || "todas") === c}">${esc(n)}</button>`).join("");
+const selBarra = () => `<div class="sel-bar" role="group" aria-label="Cambiar lo que estás viendo">
+  <div class="sel-f"><span class="sel-k">Producto</span><div class="sel-op">${selProd()}</div></div>
+  <div class="sel-f"><span class="sel-k">Presentación</span><div class="chips sel-ch">${selPres()}</div></div>
+  <div class="sel-f"><span class="sel-k">Mercado</span><div class="sel-op">${selMk()}</div></div></div>`;
+/* Computadora: la barra va cerrada; arriba solo se ve lo elegido. */
+const selResumen = (nomP, m) => `<span class="sel-i" style="background:${meta().bg}">${prodIco(st.prod, 26)}</span><span class="sel-ct"><small>Producto y mercado</small><b>${esc(nomP)} · ${esc(m.nombre)}</b></span>${bandera(m, false, true)}<span class="sel-cb">Cambiar</span>`;
+const selCompacto = (nomP, m) => `<button type="button" class="sel-c" data-sel-abrir="1"><span class="sel-i" style="background:${meta().bg}">${prodIco(st.prod, 26)}</span>
+  <span class="sel-ct"><small>Producto y mercado</small><b>${esc(nomP)} · ${esc(m.nombre)}</b></span>${bandera(m, false, true)}<span class="sel-cb">Cambiar</span></button>`;
+function hojaSel(){
+  abrirHoja(`<div class="sel-f"><span class="sel-k">Producto</span><div class="sel-op sel-g3">${selProd()}</div></div>
+    <div class="sel-f"><span class="sel-k">Presentación</span><div class="chips sel-ch">${selPres()}</div></div>
+    <div class="sel-f"><span class="sel-k">Mercado</span><div class="sel-op sel-g1">${selMk()}</div></div>
+    <p class="muted" style="margin:0;font-size:13px">Te quedas en la misma pestaña del tratado.</p>`, "Cambiar lo que ves");
+}
 function pCapa(){
   const t = T(), p = P(), m = mercado(), c = CAPAS.find(x => x.id === st.capa) || CAPAS[0], e = estadoTratado(t);
   const cuerpo = {comercial:capaComercial, operatividad:capaOperatividad, formalidad:capaFormalidad, mas:capaMas}[c.id](t, p);
   const tabs = CAPAS.map(x => `<button type="button" data-capa="${x.id}" ${x.id === c.id ? 'aria-current="page"' : ""}>${ic(I[x.id], 20)}<span>${x.nombre}</span></button>`).join("");
   const nomP = st.pres6 && st.pres6 !== "todas" ? nombre6(st.prod, st.pres6) : meta().corto;
   return `${barra(`<span style="display:inline-flex;align-items:center;gap:8px">${bandera(m, false, true)}Tratado con ${esc(m.nombre)}</span>`, vigente(t) ? e.txt : "", e.k, `#/mercados/${st.prod}/${st.pres6 || "todas"}`, "")}
-    <div class="pad ctx-movil" style="margin:12px 0">${contexto([["Producto", nomP]], 'data-ir="mercado"', "Cambiar mercado")}</div>
+    <div class="pad ctx-movil" style="margin:12px 0">${selCompacto(nomP, m)}</div>
     <nav class="tabs" aria-label="Partes del tratado">${tabs}</nav>${prueba()}${offline()}
-    <div class="pad ctx-pc" style="margin-top:12px">${contexto([["Producto", nomP]], 'data-ir="mercado"', "Cambiar mercado")}</div>
+    <div class="pad ctx-pc" style="margin-top:12px"><details class="sel-d"${st.selAbierto ? " open" : ""}><summary class="sel-c">${selResumen(nomP, m)}<span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>${selBarra()}</details></div>
     ${vigente(t) ? ""  : `<div class="aun-no compacto" role="note"><span class="t">Todavía no puedes usar este tratado</span><span>${esc(String(t.tratado.aviso_estado || "").replace(/^Este acuerdo todavía no está vigente\.\s*/, ""))}</span></div>`}
     <h1 class="sr-only">${c.titulo} · ${esc(m.nombre)}</h1><p class="pad muted" style="margin:12px 0 0;font-size:14px">${c.sub}${c.id === "comercial" ? " " + m.nombre : ""}.</p>
     <section class="pad stack" style="margin-top:8px">${cuerpo}

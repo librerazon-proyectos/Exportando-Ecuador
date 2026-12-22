@@ -37,7 +37,7 @@ function resaltar(id){
 document.addEventListener("click", ev => {
   const s = ev.target.closest("#saltar");
   if (s) { ev.preventDefault(); const h = document.getElementById("contenido"); if (h) h.focus(); return; }
-  const t = ev.target.closest("[data-nav],[data-atras],[data-sub],[data-tema-paso],[data-reiniciar],[data-reiniciar-si],[data-prod],[data-pres6],[data-mk],[data-ir],[data-capa],[data-pres],[data-acc],[data-cita],[data-cerrar],[data-datos],[data-filtro],[data-cmp],[data-tema],[data-perfil],[data-inst],[data-prov],[data-certs],[data-glos],[data-relb],[data-lcs],[data-sit],[data-elmk],[data-faq],[data-faq-ir],[data-faq-mk],[data-faq-pres],[data-faq-q],[data-ancla]");
+  const t = ev.target.closest("[data-nav],[data-atras],[data-sub],[data-tema-paso],[data-reiniciar],[data-reiniciar-si],[data-prod],[data-pres6],[data-mk],[data-ir],[data-capa],[data-pres],[data-acc],[data-cita],[data-cerrar],[data-datos],[data-filtro],[data-cmp],[data-tema],[data-perfil],[data-inst],[data-prov],[data-certs],[data-glos],[data-relb],[data-lcs],[data-sit],[data-elmk],[data-faq],[data-faq-ir],[data-faq-mk],[data-faq-pres],[data-faq-q],[data-ancla],[data-sel-prod],[data-sel-mk],[data-sel-pres],[data-sel-abrir]");
   if (!t) return;
   if (t.dataset.cerrar !== undefined) { if (ev.target === t || t.tagName === "BUTTON") cerrarHoja(); return; }
   if (faqClick(t)) return;
@@ -70,6 +70,12 @@ document.addEventListener("click", ev => {
   if (t.dataset.elmk) { const rels = (t.dataset.rels || "").split(",").filter(r => REL_TRATADO[r]); const r = rels[0];
     ir({pantalla:"capa", mk:t.dataset.elmk, capa:r ? REL_TRATADO[r].capa : "comercial", pres6:st.pres6 || "todas"}); if (r) resaltar("tr-" + r); return; }
   if (t.dataset.ancla) return resaltar(t.dataset.ancla);
+  /* v0.15.6: cambiar producto, presentación o mercado sin salir del tratado; se queda en la misma pestaña */
+  if (t.dataset.selAbrir) return hojaSel();
+  if (t.dataset.selProd) { if (t.dataset.selProd === st.prod) return; cerrarHoja(false, true); st.selAbierto = true; const pr = t.dataset.selProd;
+    return ir({prod:pr, pres6:"todas", pres:0, }, true); }
+  if (t.dataset.selPres) { cerrarHoja(false, true); st.selAbierto = false; const cs = presentacionesProducto(st.prod); return ir({pres6:t.dataset.selPres, pres:Math.max(0, cs.indexOf(t.dataset.selPres))}, true); }
+  if (t.dataset.selMk) { if (t.getAttribute("aria-disabled") === "true" || t.dataset.selMk === st.mk) return; cerrarHoja(false, true); st.selAbierto = false; return ir({mk:t.dataset.selMk}, true); }
   if (t.dataset.filtro) { st.filtro = t.dataset.filtro; return render(); }
   if (t.dataset.prod) { Object.assign(st, {prod:t.dataset.prod, pres:0, pres6:null}); guardar(); render(); const q = document.getElementById("que-ver"); if (q && window.innerWidth < 768) q.scrollIntoView({block:"start", behavior:"smooth"}); return; }
   if (t.dataset.pres6) { const cs = presentacionesProducto(st.prod); return ir({pres6:t.dataset.pres6, pantalla:"mercado", pres:Math.max(0, cs.indexOf(t.dataset.pres6))}); }
@@ -88,6 +94,8 @@ document.addEventListener("change", ev => {
   if (el) el.textContent = `${a.c} de ${a.n} listos · se guarda solo en este teléfono`;
   const sb = document.querySelector('[data-sub="avance"] small'); if (sb) sb.textContent = `${a.c}/${a.n}`;
 });
+/* La barra para cambiar producto y mercado recuerda si la abriste */
+document.addEventListener("toggle", ev => { if (ev.target.classList && ev.target.classList.contains("sel-d")) st.selAbierto = ev.target.open; }, true);
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.getElementById("hoja").innerHTML) cerrarHoja(); });
 window.addEventListener("online", render); window.addEventListener("offline", render);
 

@@ -1,0 +1,44 @@
+/* Portada (variante A, animación 3). Colores fijos de marca: se ve igual en modo claro y oscuro. */
+.con-portada{overflow:hidden}
+#portada{position:fixed;inset:0;z-index:50;overflow:auto;background:#173954;color:#fff;font-family:var(--f-body)}
+.pt-in{position:relative;overflow:hidden;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:calc(28px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.pt-rutas{position:absolute;left:0;top:0;pointer-events:none}
+.pt-in > :not(.pt-rutas){position:relative}
+.pt-logo{width:176px;height:auto;display:block;align-self:flex-start}
+.pt-centro{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.pt-ver{font-size:13px;font-weight:700;color:#DCE4EB;background:#173954;border:1px solid #8698A6;border-radius:999px;padding:5px 12px}
+#portada h1{font-family:var(--f-display);font-weight:800;font-size:clamp(50px,17.9vw,70px);line-height:.94;text-transform:uppercase;text-wrap:wrap}
+#portada h1 span{color:#FE8918;display:block}
+#portada p{margin:0;font-size:19px;line-height:1.45;color:#DCE4EB}
+#portada-abrir{width:100%;min-height:58px;margin-top:8px;border:none;border-radius:14px;background:#FE8918;color:#173954;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+#portada-abrir:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pt-pie{display:flex;flex-direction:column;gap:28px}
+.pt-prods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:420px}
+.pt-prods span{aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.pt-prods svg{width:72%;height:72%}
+.pt-firma{width:280px;max-width:100%;height:auto;display:block;align-self:center}
+/* Celulares bajos: todo entra sin desplazarse */
+@media (max-width:767px) and (max-height:740px){
+  .pt-in{gap:16px;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .pt-centro{gap:12px} .pt-pie{gap:16px}
+  #portada h1{font-size:clamp(46px,15vw,58px)}
+  #portada p{font-size:17px}
+  .pt-firma{width:240px}
+}
+@media (min-width:768px){
+  .pt-in{padding:clamp(28px,5.6vh,48px) clamp(24px,6vw,80px) clamp(24px,4.7vh,40px);gap:clamp(20px,4vh,40px)}
+  .pt-logo{width:210px}
+  .pt-centro{gap:clamp(12px,2.4vh,20px)}
+  .pt-ver{font-size:14px;padding:6px 14px}
+  #portada h1{font-size:clamp(56px,min(10vw,16vh),128px);line-height:.92}
+  #portada p{font-size:22px}
+  #portada-abrir{width:auto;min-height:62px;padding:0 32px;font-size:19px;gap:12px}
+  .pt-pie{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .pt-prods{display:flex;gap:12px;max-width:none} .pt-prods span{width:clamp(52px,8.5vh,72px);border-radius:16px}
+  .pt-firma{width:320px;align-self:auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pt-centro h1,.pt-centro p,.pt-centro button{animation:pt-ver .3s ease-out backwards}
+  .pt-centro p{animation-delay:.08s} .pt-centro button{animation-delay:.12s}
+  @keyframes pt-ver{from{opacity:0}}
+}

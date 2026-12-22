@@ -110,16 +110,15 @@ function bloque(o, titulo, nivel, ancho){
   if (!o) return "";
   const h = nivel || "h3";
   if (o.estado === "no_encontrado") return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${vacio(o.texto_sencillo)}</article>`;
-  /* ancho: texto largo a todo el ancho; en computadora se reparte en dos columnas para que se lea bien */
-  const largo = ancho && String(o.texto_sencillo || "").length > 280;
-  return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${revisar(o)}<p class="lect${largo ? " lect-2" : ""}" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}</article>`;
+  /* v0.15.6: el texto usa todo el ancho del recuadro, en una sola columna */
+  return `<article class="card">${titulo ? `<${h}>${titulo}</${h}>` : ""}${revisar(o)}<p class="lect lect-full" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}</article>`;
 }
 /* Desplegable cerrado por defecto (Qué cumplir): el título siempre visible y el texto al tocar. */
 function desplegable(o, titulo, id){
   if (!o) return "";
   const nada = o.estado === "no_encontrado";
   return `<details class="desp"${id ? ` id="${id}"` : ""}><summary><span class="desp-t"><b>${titulo}</b><span class="muted">${nada ? "El tratado no lo dice" : o.estado === "requiere_revision" ? "Por revisar · toca para leer" : "Toca para leer"}</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
-    <div class="desp-i">${nada ? vacio(o.texto_sencillo) : `<p class="lect" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}`}</div></details>`;
+    <div class="desp-i">${nada ? vacio(o.texto_sencillo) : `<p class="lect lect-full" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}`}</div></details>`;
 }
 const offline = () => (navigator.onLine === false) ? `<div class="offline" role="status"><b>Sin internet.</b> Estás viendo los datos guardados. Los enlaces a otras páginas necesitan señal.</div>` : "";
 const prueba = () => VERSION_PRUEBA ? `<div class="prueba corta" role="note">${ic(I.prueba, 14, 2)}<span><b>Versión ${APP_VERSION}</b></span></div>` : "";
