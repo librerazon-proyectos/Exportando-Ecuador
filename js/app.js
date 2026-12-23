@@ -3,7 +3,8 @@ const NAV = [
   {id:"inicio", t:"Inicio", i:"home"},
   {id:"mercados", t:"Mercados", i:"comercial"},
   {id:"ruta", t:"Mi ruta", i:"ruta"},
-  {id:"dudas", t:"Dudas", i:"duda"}
+  {id:"dudas", t:"Dudas", i:"duda"},
+  {id:"contacto", t:"Capacítate", i:"gorra"}
 ];
 const PIDE_PRODUCTO = ["presentacion", "mercado", "capa", "comparativo", "ruta", "tema", "miavance"];
 let AVISO_PRODUCTO = false, PRIMER_RENDER = true;
@@ -14,7 +15,7 @@ function render(){
   let pant = st.pantalla;
   if (!st.prod && PIDE_PRODUCTO.includes(pant)) { pant = "inicio"; AVISO_PRODUCTO = true; }
   if (pant === "capa" && !(T() && P())) pant = "mercado";
-  const f = {inicio:pInicio, presentacion:pPresentacion, mercado:pMercado, capa:pCapa, comparativo:pComparativo, avance:pAvance, comparar:pComparar, ruta:pRuta, tema:pTema, miavance:pMiAvance, problemas:pProblemas, faq:pFaq}[pant] || pInicio;
+  const f = {inicio:pInicio, presentacion:pPresentacion, mercado:pMercado, capa:pCapa, comparativo:pComparativo, avance:pAvance, comparar:pComparar, ruta:pRuta, tema:pTema, miavance:pMiAvance, problemas:pProblemas, faq:pFaq, contacto:pContacto}[pant] || pInicio;
   const sec = st.pantalla === "comparar" && !st.sit ? "mercados" : pant === "tema" && st.desdeFaq ? "dudas" : RUTA_SEC[pant] || "inicio"; /* v0.15.7 (H3.6) */
   document.getElementById("nav-global").innerHTML = `<img class="nav-logo" src="${LOGO}" alt="" width="150" height="43">` + NAV.map(n => `<button type="button" data-nav="${n.id}" ${n.id === sec ? 'aria-current="page"' : ""}><span>${ic(I[n.i], 22)}</span>${n.t}</button>`).join("");
   app.className = "app";
@@ -26,6 +27,7 @@ function render(){
   if (h1) { h1.id = "contenido"; h1.tabIndex = -1; }
   if (NAV_FOCO && !PRIMER_RENDER && h1) { h1.focus({preventScroll:true}); document.getElementById("anuncio").textContent = tit; }
   NAV_FOCO = false; PRIMER_RENDER = false;
+  contarPantalla(document.title); /* v0.15.8: analítica anónima */
   if (pant === "comparar") setTimeout(() => { const c = document.querySelector('.chips [aria-pressed="true"]'); if (c) c.scrollIntoView({inline:"center", block:"nearest"}); }, 0);
 }
 function resaltar(id){
@@ -45,6 +47,7 @@ document.addEventListener("click", ev => {
     const n = t.dataset.nav;
     if (n === "inicio") return ir({pantalla:"inicio"});
     if (n === "dudas") return ir({pantalla:"problemas", sit:null});
+    if (n === "contacto") return ir({pantalla:"contacto"});
     if (!st.prod) { AVISO_PRODUCTO = true; return ir({pantalla:"inicio"}); }
     if (n === "mercados") return ir({pantalla:st.pres6 ? "mercado" : "presentacion"});
     if (n === "ruta") return ir({pantalla:"ruta"});

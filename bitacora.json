@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.7",
+ "version_actual": "v0.15.9",
  "versiones": [
   {
    "id": "v0.1",
@@ -196,6 +196,20 @@
    "fecha": "2026-12-23",
    "titulo": "Correcciones del tercer informe y versión sin “de prueba”",
    "resumen": "Aplica las correcciones de la app del tercer informe de diagnóstico: enlaces más seguros, la app abre aunque el enlace llegue mal copiado, carga en un solo paso, ventanas que se cierran bien al cambiar de pantalla, menú que marca Dudas al venir de una pregunta y tabla de Estado de los datos sin bordes de más. Las notas internas del equipo ya no van en los datos publicados y la app muestra su número de versión sin “de prueba”.",
+   "archivo": "versiones/v0.15.7.html"
+  },
+  {
+   "id": "v0.15.8",
+   "fecha": "2026-12-23",
+   "titulo": "Analítica anónima",
+   "resumen": "La app cuenta de forma anónima, sin cookies ni datos personales, las visitas a cada pantalla, las instalaciones en Android y las veces que se abre la app instalada, con la cuenta de GoatCounter de Libre Razón. El pie de Inicio lo avisa.",
+   "archivo": "versiones/v0.15.8.html"
+  },
+  {
+   "id": "v0.15.9",
+   "fecha": "2026-12-23",
+   "titulo": "Contacto y Capacítate",
+   "resumen": "Nueva opción Capacítate en el menú y tarjeta “Capacítate con Libre Razón” en Inicio. Ahí se pide el taller para una organización (WhatsApp o correo con el mensaje listo) y se escribe o llama a Libre Razón. La app no guarda ni envía datos personales.",
    "archivo": null
   }
  ],
@@ -587,6 +601,34 @@
    "version": "v0.15.7",
    "titulo": "Correcciones del tercer informe y versión sin “de prueba”",
    "detalle": "1) H3.4: la tabla de Estado de los datos (modo equipo) ya no toma el borde naranja de las tarjetas de mercado. 2) H3.5: si cambia la dirección con una ventana abierta, se cierra la ventana y se dibuja la pantalla nueva. 3) H3.6: el ícono de los enlaces externos va pegado al texto; al entrar a un trámite desde una pregunta frecuente el menú marca Dudas. 4) H3.10: un enlace con un “%” mal copiado ya no impide abrir la app. 5) H3.11: los archivos de datos se cargan juntos y la pantalla se dibuja una sola vez; la bitácora solo se carga en modo equipo. 6) H3.7: los enlaces externos solo pueden ser https o http, se escapan las comillas simples y no envían la dirección de la app (noreferrer). 7) H3.8: el aviso de actualización pasa a js/pwa.js y la app declara una política de seguridad (CSP) que solo permite sus propios archivos. 8) H3.12: estilos duplicados unificados, número de las etapas con buen contraste en modo claro, código muerto en instalar.js, el Service Worker ya no guarda tipografías de Google ni precarga la bitácora y el banco de preguntas. 9) brechas.json publicado sin las 45 notas internas (nota_equipo); el resto de los datos no cambia. 10) Se quita “de prueba”: la portada y la franja dicen “Versión v0.15.7”."
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "Decisión",
+   "version": "v0.15.8",
+   "titulo": "Analítica con GoatCounter y licencia",
+   "detalle": "Paco eligió GoatCounter (cuenta de Libre Razón creada por el equipo) y pidió no agregar retroalimentación al final de las fichas. Pidió un borrador de licencia con la propiedad intelectual de Libre Razón, que redacta el equipo. Confirmó el correo y el celular de Libre Razón para la futura sección de contacto. El enlace de ayuda para iPhone se decide en la versión de entrega."
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "Versión",
+   "version": "v0.15.8",
+   "titulo": "Analítica anónima",
+   "detalle": "1) Script de GoatCounter (librerazon.goatcounter.com) cargado sin bloquear la app; la política de seguridad solo agrega ese dominio. 2) js/analitica.js cuenta cada pantalla por su dirección (por ejemplo /mercados/quinua/1008.50/china/comercial) y dos eventos: app instalada en Android y apertura de la app instalada. 3) No cuenta en modo equipo, en el archivo HTML suelto ni sin señal; si GoatCounter no carga, la app funciona igual. 4) Pie de Inicio: “Contamos las visitas de forma anónima, sin cookies ni datos personales.”"
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "Decisión",
+   "version": "v0.15.9",
+   "titulo": "Contacto y Capacítate fuera de Dudas",
+   "detalle": "Paco revisó capturas y pidió que Contacto y Capacítate no vayan en Dudas, donde se pierden. Aprobó la quinta opción del menú y la tarjeta en Inicio, con el pedido del taller y los botones para escribir o llamar (correo librerazon@librerazon.org y celular 0998352936). Después pidió llamar “Capacítate” a esa opción del menú, para incentivar las capacitaciones."
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "Versión",
+   "version": "v0.15.9",
+   "titulo": "Contacto y Capacítate",
+   "detalle": "1) Quinta opción del menú, “Capacítate” (dirección #/capacitate), en celular y computadora, para incentivar las capacitaciones. 2) Tarjeta “Capacítate con Libre Razón” en Inicio. 3) Capacítate: organización, provincia y número de participantes; el botón abre WhatsApp o el correo con el mensaje listo (incluye el producto elegido). 4) Escríbenos: WhatsApp, correo y llamar. 5) La analítica cuenta solo cuántas veces se pide el taller o se toca cada botón de contacto, sin datos de la persona. Falta el texto descriptivo del taller (temas, duración, modalidad), que escribe el equipo."
   }
  ]
 }

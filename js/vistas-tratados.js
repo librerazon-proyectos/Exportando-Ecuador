@@ -16,8 +16,10 @@ function pInicio(){
       <button class="opc" type="button" data-ir="ruta" style="border-color:var(--ink)"${st.prod ? "" : " disabled"}>${ic(I.ruta, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Mi ruta para exportar</b><span class="muted">Trámites, requisitos y certificaciones en Ecuador</span></span>${ic(I.next, 22, 2.5)}</button>
       <button class="opc" type="button" data-ir="problemas" style="border-color:var(--ink)"${st.prod ? "" : " disabled"}>${ic(I.duda, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Tengo un problema o una duda</b><span class="muted">Muestras, certificado tarde, carga retenida y más</span></span>${ic(I.next, 22, 2.5)}</button></div></section>
     ${st.prod && hayAvance() ? `<section class="pad" style="margin-top:16px"><button class="opc" type="button" data-ir="miavance">${ic(I.ok, 28, 2.2)}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Retomar mi avance</b><span class="muted">Los temas que ya empezaste en Mi ruta</span></span>${ic(I.next, 22, 2.5)}</button></section>` : ""}
+    ${tarjetaCapacitate()}
     <section class="pad stack" style="margin-top:20px"><div class="eyebrow">Mercados con tratado</div><div class="list paises">${mks}</div></section>
     <footer class="foot"><img src="${FIRMA}" alt="Libre Razón · CFLI/FCIL Fondo Canadá para Iniciativas Locales · Canadá" width="300" height="65">
+      <span>Contamos las visitas de forma anónima, sin cookies ni datos personales.</span>
       <span>Fuente: textos oficiales de los 5 tratados.${VERSION_PRUEBA ? " Versión de prueba, sin validación final." : ""}</span>
       <span>¿Tu señal es débil? Abre la app una vez con señal y agrégala a tu pantalla de inicio: después funciona sin internet. Los enlaces a otras páginas sí necesitan señal.</span>
       ${botonInstalarPie()}

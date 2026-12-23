@@ -1,10 +1,10 @@
 /* Exportando Ecuador · Service Worker
    Guarda la app en el teléfono para que funcione sin señal después de la primera visita.
    CADA VEZ QUE SE PUBLIQUE UNA VERSIÓN NUEVA, CAMBIAR CACHE_VERSION (p. ej. "exportando-v0.15.0"). */
-const CACHE_VERSION = "exportando-v0.15.7";
+const CACHE_VERSION = "exportando-v0.15.9";
 
 /* Lo que se guarda al instalar: la app completa y sus datos. La bitácora, el banco de preguntas y las versiones archivadas se guardan solo si se abren (v0.15.7, H3.12). */
-const BASE = ["./", "index.html", "manifest.webmanifest", "css/base.css", "css/componentes.css", "css/fuentes.css", "css/responsive.css", "css/portada.css", "js/app.js", "js/config.js", "js/ecuador.js", "js/estado.js", "js/faq.js", "js/hojas.js", "js/instalar.js", "js/portada.js", "js/pwa.js", "js/utilidades.js", "js/vistas-ecuador.js", "js/vistas-tratados.js", "fuentes/barlow-condensed-700.woff2", "fuentes/barlow-condensed-800.woff2", "fuentes/plus-jakarta-sans.woff2", "img/firma-blanco.png", "img/logo-blanco.png", "iconos/apple-touch-icon.png", "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-maskable-512.png", "datos/brechas.json", "datos/tratados.json"];
+const BASE = ["./", "index.html", "manifest.webmanifest", "css/base.css", "css/componentes.css", "css/fuentes.css", "css/responsive.css", "css/portada.css", "js/app.js", "js/config.js", "js/ecuador.js", "js/estado.js", "js/faq.js", "js/hojas.js", "js/instalar.js", "js/portada.js", "js/pwa.js", "js/contacto.js", "js/analitica.js", "js/utilidades.js", "js/vistas-ecuador.js", "js/vistas-tratados.js", "fuentes/barlow-condensed-700.woff2", "fuentes/barlow-condensed-800.woff2", "fuentes/plus-jakarta-sans.woff2", "img/firma-blanco.png", "img/logo-blanco.png", "iconos/apple-touch-icon.png", "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-maskable-512.png", "datos/brechas.json", "datos/tratados.json"];
 
 self.addEventListener("install", ev => {
   ev.waitUntil(caches.open(CACHE_VERSION).then(c => c.addAll(BASE.map(u => new Request(u, {cache: "reload"})))));

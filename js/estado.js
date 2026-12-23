@@ -12,7 +12,7 @@ const EQUIPO = (() => { let e = /(^|[?#&/])equipo\b/.test(location.search + loca
   try { if (e) sessionStorage.setItem("exportando-equipo", "1"); else e = sessionStorage.getItem("exportando-equipo") === "1"; } catch (x) {}
   return e; })();
 
-const RUTA_SEC = {inicio:"inicio", presentacion:"mercados", mercado:"mercados", capa:"mercados", comparativo:"mercados", ruta:"ruta", tema:"ruta", miavance:"ruta", problemas:"dudas", comparar:"dudas", faq:"dudas", avance:"inicio"};
+const RUTA_SEC = {contacto:"contacto", inicio:"inicio", presentacion:"mercados", mercado:"mercados", capa:"mercados", comparativo:"mercados", ruta:"ruta", tema:"ruta", miavance:"ruta", problemas:"dudas", comparar:"dudas", faq:"dudas", avance:"inicio"};
 /* Estado → dirección */
 function aRuta(s){
   const p = encodeURIComponent, pr = s.prod || "-";
@@ -28,6 +28,7 @@ function aRuta(s){
     case "problemas": return "#/dudas";
     case "faq": return s.faq ? `#/dudas/preguntas/${p(s.faq)}` : "#/dudas/preguntas";
     case "avance": return "#/bitacora";
+    case "contacto": return "#/capacitate";
     default: return "#/inicio";
   }
 }
@@ -48,6 +49,7 @@ function deRuta(h){
     case "tema": Object.assign(c, {pantalla:"tema", temaB:x[1], sub:x[2] || "pasos"}); break;
     case "dudas": if (x[1] === "preguntas") Object.assign(c, {pantalla:"faq", faq:x[2] || null}); else c.pantalla = "problemas"; break;
     case "bitacora": c.pantalla = "avance"; break;
+    case "capacitate": case "contacto": c.pantalla = "contacto"; break;
     default: c.pantalla = "inicio";
   }
   return c;
