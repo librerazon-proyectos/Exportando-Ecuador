@@ -33,7 +33,7 @@ function aRuta(s){
 }
 /* Dirección → estado (solo lo que dice la dirección; producto y perfil vienen del teléfono si no están) */
 function deRuta(h){
-  const x = String(h || "").replace(/^#\/?/, "").split("/").map(decodeURIComponent), c = {};
+  const x = String(h || "").replace(/^#\/?/, "").split("/").map(v => { try { return decodeURIComponent(v); } catch (e) { return ""; } }), c = {}; /* v0.15.7 (H3.10): un enlace mal copiado no rompe la app */
   const prod = v => { if (v && v !== "-" && PRODUCTOS.some(p => p.id === v)) c.prod = v; };
   switch (x[0]) {
     case "mercados":
@@ -84,7 +84,7 @@ function volver(padre){
 }
 function alVolver(){
   if (SALTAR_POP) { SALTAR_POP = false; return; }
-  if (document.getElementById("hoja").innerHTML) { cerrarHoja(true); return; }
+  if (document.getElementById("hoja").innerHTML) { cerrarHoja(true); if (HIST.hash() === aRuta(st)) return; } /* v0.15.7 (H3.5): si además cambió la dirección, se dibuja la pantalla nueva */
   Object.assign(st, {sit:null, faq:null}, deRuta(HIST.hash())); guardar(); NAV_FOCO = true; render(); window.scrollTo(0, 0);
 }
 window.addEventListener("popstate", alVolver);
@@ -121,7 +121,7 @@ function desplegable(o, titulo, id){
     <div class="desp-i">${nada ? vacio(o.texto_sencillo) : `<p class="lect lect-full" style="margin:0">${esc(o.texto_sencillo)}</p>${fuente(o)}`}</div></details>`;
 }
 const offline = () => (navigator.onLine === false) ? `<div class="offline" role="status"><b>Sin internet.</b> Estás viendo los datos guardados. Los enlaces a otras páginas necesitan señal.</div>` : "";
-const prueba = () => VERSION_PRUEBA ? `<div class="prueba corta" role="note">${ic(I.prueba, 14, 2)}<span><b>Versión ${APP_VERSION}</b></span></div>` : "";
+const prueba = () => `<div class="prueba corta" role="note">${ic(I.prueba, 14, 2)}<span><b>Versión ${APP_VERSION}</b></span></div>`; /* v0.15.7: se quita "de prueba"; queda la versión */
 /* Barra superior: Atrás, título de la pantalla y una línea de ubicación ("Mercados › China › Cuánto paga"). */
 const barra = (titulo, sub, subK, padre, migas) => `<header class="top">
   <button class="icon-btn" type="button" data-atras="${esc(padre || "#/inicio")}" aria-label="Volver">${ic(I.back, 26, 2.5)}</button>

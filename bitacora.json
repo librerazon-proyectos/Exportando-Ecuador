@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.6",
+ "version_actual": "v0.15.7",
  "versiones": [
   {
    "id": "v0.1",
@@ -189,6 +189,13 @@
    "fecha": "2026-12-21",
    "titulo": "Qué cumplir y Trámites más claros, cambiar sin salir del tratado y portada",
    "resumen": "Qué tiene que ser ecuatoriano se lee como dos caminos que se abren al tocar: si lo cultivas y cosechas en Ecuador (100% ecuatoriano) y si usas insumos importados (la regla de tu producto). La prueba de origen pasa a cuatro secciones que se abren al tocar y el paso a paso muestra solo número y título, con el detalle al tocar. Los textos del tratado usan todo el ancho del recuadro en una sola columna. Dentro del tratado puedes cambiar producto, presentación y mercado sin volver atrás: en computadora con una barra que se abre al tocar “Cambiar” y en el celular con una ventana que se abre desde “Cambiar”. La primera vez que se abre la app aparece una portada con la animación “Cinco rutas” y el botón “Abrir herramienta”.",
+   "archivo": "versiones/v0.15.6.html"
+  },
+  {
+   "id": "v0.15.7",
+   "fecha": "2026-12-23",
+   "titulo": "Correcciones del tercer informe y versión sin “de prueba”",
+   "resumen": "Aplica las correcciones de la app del tercer informe de diagnóstico: enlaces más seguros, la app abre aunque el enlace llegue mal copiado, carga en un solo paso, ventanas que se cierran bien al cambiar de pantalla, menú que marca Dudas al venir de una pregunta y tabla de Estado de los datos sin bordes de más. Las notas internas del equipo ya no van en los datos publicados y la app muestra su número de versión sin “de prueba”.",
    "archivo": null
   }
  ],
@@ -559,6 +566,27 @@
    "version": "v0.15.6",
    "titulo": "Portada de la app",
    "detalle": "Paco eligió la variante A (minimalista) con la animación 3 “Cinco rutas”, igual en celular y web; que salga solo la primera vez; e Inicio sin cambios. Pidió incluirla en la versión de prueba actual. También pidió redondear la franja de versión de Inicio."
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "Revisión",
+   "version": "v0.15.6",
+   "titulo": "Tercer informe de diagnóstico (Álvaro Pérez)",
+   "detalle": "Se leyó el Informe de Auditoría Técnica, Escalabilidad y Hoja de Ruta IA — Fase 3 (18 dic 2026, sobre v0.15.4) y se clasificó frente a la v0.15.6: lo ya resuelto (botones duplicados en En corto, Trámites largo), lo pendiente en la app, lo que decide la dirección y lo que depende de las capas o del equipo (claude/revision-informe-3-v0.15.4.md)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "Decisión",
+   "version": "v0.15.7",
+   "titulo": "Decisiones sobre el tercer informe",
+   "detalle": "Paco decidió: el aviso de tratado no vigente ya es compacto y queda igual; aplicar las demás correcciones de la app verificándolas en la versión final; las notas internas del equipo no se incluyen en la app (se quitan del JSON publicado); la propiedad intelectual es de Libre Razón y se sigue en GitHub; se quita “de prueba” y queda “Versión” con su número; el enlace de ayuda para iPhone se decide al final."
+  },
+  {
+   "fecha": "2026-12-23",
+   "tipo": "Versión",
+   "version": "v0.15.7",
+   "titulo": "Correcciones del tercer informe y versión sin “de prueba”",
+   "detalle": "1) H3.4: la tabla de Estado de los datos (modo equipo) ya no toma el borde naranja de las tarjetas de mercado. 2) H3.5: si cambia la dirección con una ventana abierta, se cierra la ventana y se dibuja la pantalla nueva. 3) H3.6: el ícono de los enlaces externos va pegado al texto; al entrar a un trámite desde una pregunta frecuente el menú marca Dudas. 4) H3.10: un enlace con un “%” mal copiado ya no impide abrir la app. 5) H3.11: los archivos de datos se cargan juntos y la pantalla se dibuja una sola vez; la bitácora solo se carga en modo equipo. 6) H3.7: los enlaces externos solo pueden ser https o http, se escapan las comillas simples y no envían la dirección de la app (noreferrer). 7) H3.8: el aviso de actualización pasa a js/pwa.js y la app declara una política de seguridad (CSP) que solo permite sus propios archivos. 8) H3.12: estilos duplicados unificados, número de las etapas con buen contraste en modo claro, código muerto en instalar.js, el Service Worker ya no guarda tipografías de Google ni precarga la bitácora y el banco de preguntas. 9) brechas.json publicado sin las 45 notas internas (nota_equipo); el resto de los datos no cambia. 10) Se quita “de prueba”: la portada y la franja dicen “Versión v0.15.7”."
   }
  ]
 }

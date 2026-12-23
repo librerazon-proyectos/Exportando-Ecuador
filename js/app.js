@@ -15,7 +15,7 @@ function render(){
   if (!st.prod && PIDE_PRODUCTO.includes(pant)) { pant = "inicio"; AVISO_PRODUCTO = true; }
   if (pant === "capa" && !(T() && P())) pant = "mercado";
   const f = {inicio:pInicio, presentacion:pPresentacion, mercado:pMercado, capa:pCapa, comparativo:pComparativo, avance:pAvance, comparar:pComparar, ruta:pRuta, tema:pTema, miavance:pMiAvance, problemas:pProblemas, faq:pFaq}[pant] || pInicio;
-  const sec = st.pantalla === "comparar" && !st.sit ? "mercados" : RUTA_SEC[pant] || "inicio";
+  const sec = st.pantalla === "comparar" && !st.sit ? "mercados" : pant === "tema" && st.desdeFaq ? "dudas" : RUTA_SEC[pant] || "inicio"; /* v0.15.7 (H3.6) */
   document.getElementById("nav-global").innerHTML = `<img class="nav-logo" src="${LOGO}" alt="" width="150" height="43">` + NAV.map(n => `<button type="button" data-nav="${n.id}" ${n.id === sec ? 'aria-current="page"' : ""}><span>${ic(I[n.i], 22)}</span>${n.t}</button>`).join("");
   app.className = "app";
   app.innerHTML = `<div class="screen">${AVISO_PRODUCTO && pant === "inicio" ? `<div class="aviso-prod" role="status">${ic(I.alerta, 18, 2.5)}<span>Primero elige tu producto. Después te llevamos a esa sección.</span></div>` : ""}${f()}</div>` + (pant === "inicio" || pant === "avance" || !EQUIPO ? "" : `<div class="proto-note"><span><b>${VERSION_PRUEBA ? "Versión de prueba" : "Prototipo"} con datos de los 5 tratados.</b> La app lee el archivo de datos del script. Los textos sencillos y las líneas arancelarias están pendientes de validación.</span><span style="display:flex;gap:16px;flex-wrap:wrap"><button type="button" class="datos-btn" data-datos="1">Ver estado de los datos</button><button type="button" class="datos-btn" data-ir="avance">Versiones y bitácora · ${APP_VERSION}</button></span></div>`);
@@ -105,11 +105,15 @@ function arrancar(){
   const e = HIST.state(); HIST.poner({n:(e && e.n) || 0}, aRuta(st), true);
   render();
 }
-fetch(FUENTE_BRECHAS).then(r => r.ok ? r.json() : null).then(j => { if (j) { BRECHAS = j; prepararGlosario(); migrarChecks(); } if (DATOS) render(); }).catch(() => {});
-fetch(FUENTE_BITACORA).then(r => r.ok ? r.json() : null).then(j => { BITACORA = j; if (DATOS) render(); }).catch(() => {});
-fetch(FUENTE_BANCO).then(r => r.ok ? r.json() : null).then(j => { if (j) cargarBanco(j); if (DATOS) render(); }).catch(() => {});
-fetch(FUENTE_DATOS).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(j => { DATOS = j; }, () => { document.getElementById("app").innerHTML = `<div class="loading"><b>No se pudieron cargar los datos de los tratados.</b><br>Revisa tu conexión y vuelve a abrir la página.</div>`; })
-  .then(() => { if (!DATOS) return; try { arrancar(); } catch (e) {
+/* v0.15.7 (H3.11): los archivos se piden juntos y la pantalla se dibuja una sola vez. La bitácora solo se carga en modo equipo. */
+const pedir = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+Promise.allSettled([pedir(FUENTE_DATOS), pedir(FUENTE_BRECHAS), EQUIPO ? pedir(FUENTE_BITACORA) : Promise.resolve(null), pedir(FUENTE_BANCO)]).then(([d, br, bi, ba]) => {
+  if (br.status === "fulfilled" && br.value) { BRECHAS = br.value; prepararGlosario(); migrarChecks(); }
+  if (bi.status === "fulfilled") BITACORA = bi.value;
+  if (ba.status === "fulfilled" && ba.value) cargarBanco(ba.value);
+  if (d.status !== "fulfilled") { document.getElementById("app").innerHTML = `<div class="loading"><b>No se pudieron cargar los datos de los tratados.</b><br>Revisa tu conexión y vuelve a abrir la página.</div>`; return; }
+  DATOS = d.value;
+  try { arrancar(); } catch (e) {
     /* Un error al mostrar la pantalla no es un problema de datos: se dice tal cual y se intenta abrir Inicio. */
-    console.error(e); try { st.pantalla = "inicio"; render(); } catch (e2) { document.getElementById("app").innerHTML = `<div class="loading"><b>La app no pudo abrir esta pantalla.</b><br>${esc(e.message)}</div>`; } } });
+    console.error(e); try { st.pantalla = "inicio"; render(); } catch (e2) { document.getElementById("app").innerHTML = `<div class="loading"><b>La app no pudo abrir esta pantalla.</b><br>${esc(e.message)}</div>`; } }
+});

@@ -43,7 +43,7 @@ function abrirPortada(){
   d.id = "portada"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "portada-t");
   d.innerHTML = `<div class="pt-in"><svg class="pt-rutas" aria-hidden="true" focusable="false"></svg>
     <img class="pt-logo" src="${LOGO}" alt="Exportando Ecuador" width="440" height="126">
-    <div class="pt-centro"><span class="pt-ver">${VERSION_PRUEBA ? "Versión de prueba · " : ""}${APP_VERSION}</span>
+    <div class="pt-centro"><span class="pt-ver">Versión ${APP_VERSION}</span>
       <h1 id="portada-t">Exportando Ecuador <span>al Mundo</span></h1>
       <p>La hoja de ruta de todo productor</p>
       <button type="button" id="portada-abrir">Abrir herramienta${ic(I.next, 22, 2.6)}</button></div>

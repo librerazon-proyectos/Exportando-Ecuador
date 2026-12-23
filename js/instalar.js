@@ -8,7 +8,7 @@ let EVENTO_INSTALAR = null, INSTALAR_PLATAFORMA = null;
 const leerLS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const ponerLS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); EVENTO_INSTALAR = ev; avisoUnaVez(); if (st.pantalla === "inicio" && DATOS) render(); });
-window.addEventListener("appinstalled", () => { ponerLS("exportando-instalada", "1"); EVENTO_INSTALAR = null; if (document.getElementById("inst-t")) cerrarHoja(); if (DATOS) render(); });
+window.addEventListener("appinstalled", () => { ponerLS("exportando-instalada", "1"); EVENTO_INSTALAR = null; if (document.querySelector("#hoja [data-instalar]")) cerrarHoja(); /* v0.15.7 (H3.12) */ if (DATOS) render(); });
 const instalada = () => { try { return leerLS("exportando-instalada") === "1" || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
 const sePuedeInstalar = () => !instalada() && (location.protocol !== "file:" || !!window.MOSTRAR_INSTALAR);
 function plataforma(){

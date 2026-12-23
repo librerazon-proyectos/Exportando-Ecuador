@@ -1,5 +1,7 @@
 /* ---------- utilidades ---------- */
-const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+/* v0.15.7 (H3.7): los enlaces externos solo pueden ser https:// o http://; cualquier otra cosa queda vacía. */
+const urlSegura = u => { try { const x = new URL(String(u || "")); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; } };
 const num = v => { const n = parseFloat(String(v ?? "").replace("%","").replace(",", ".")); return isNaN(n) ? null : n; };
 const fmt = n => (Math.round(n * 10) / 10).toString().replace(".", ",") + "%";
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
