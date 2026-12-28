@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.9",
+ "version_actual": "v0.15.10",
  "versiones": [
   {
    "id": "v0.1",
@@ -210,6 +210,13 @@
    "fecha": "2026-12-23",
    "titulo": "Contacto y Capacítate",
    "resumen": "Nueva opción Capacítate en el menú y tarjeta “Capacítate con Libre Razón” en Inicio. Ahí se pide el taller para una organización (WhatsApp o correo con el mensaje listo) y se escribe o llama a Libre Razón. La app no guarda ni envía datos personales.",
+   "archivo": "versiones/v0.15.9.html"
+  },
+  {
+   "id": "v0.15.10",
+   "fecha": "2026-12-28",
+   "titulo": "Corea del Sur vigente",
+   "resumen": "El acuerdo con Corea del Sur entró en vigor el 28 de diciembre de 2026: la app lo muestra vigente, quita el aviso de “todavía no puedes usarlo” y muestra lo que paga hoy tu comprador (2026 es el año 1; el año 2 empieza el 1 de enero de 2027). Los textos generales de los 5 tratados ya no usan ejemplos de productos concretos.",
    "archivo": null
   }
  ],
@@ -629,6 +636,20 @@
    "version": "v0.15.9",
    "titulo": "Contacto y Capacítate",
    "detalle": "1) Quinta opción del menú, “Capacítate” (dirección #/capacitate), en celular y computadora, para incentivar las capacitaciones. 2) Tarjeta “Capacítate con Libre Razón” en Inicio. 3) Capacítate: organización, provincia y número de participantes; el botón abre WhatsApp o el correo con el mensaje listo (incluye el producto elegido). 4) Escríbenos: WhatsApp, correo y llamar. 5) La analítica cuenta solo cuántas veces se pide el taller o se toca cada botón de contacto, sin datos de la persona. Falta el texto descriptivo del taller (temas, duración, modalidad), que escribe el equipo."
+  },
+  {
+   "fecha": "2026-12-28",
+   "tipo": "Datos",
+   "version": "v0.15.10",
+   "titulo": "Corea del Sur vigente y textos sin ejemplos de productos",
+   "detalle": "La capa de tratados entregó tratados.json con 77 cambios (tabla-cambios-tratados-2026-12-28.md): Corea del Sur pasa a vigente desde el 28 de diciembre de 2026, con nuevo aviso; el calendario se confirmó en el Anexo 2-B (año uno = año de entrada en vigor; desde el año dos, cada rebaja el 1 de enero). Además, 69 textos generales y 5 definiciones del glosario dejan de usar ejemplos de productos concretos. Aranceles, categorías y calendarios no cambian. Pendiente: cotejar la fecha con el Registro Oficial y corregir el nombre oficial del acuerdo (SECA)."
+  },
+  {
+   "fecha": "2026-12-28",
+   "tipo": "Versión",
+   "version": "v0.15.10",
+   "titulo": "Corea del Sur vigente",
+   "detalle": "Solo cambia el archivo de datos de tratados; la app no cambia de código. Se verificó que solo cambiaron los 77 campos de la tabla."
   }
  ]
 }
