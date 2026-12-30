@@ -95,7 +95,7 @@ document.addEventListener("change", ev => {
   const k = claveAv(x); (CHECKS[k] = CHECKS[k] || [])[+i] = c.checked; guardarChecks();
   const a = avance(x), el = document.getElementById("av-" + id);
   if (el) el.textContent = `${a.c} de ${a.n} listos · se guarda solo en este teléfono`;
-  const sb = document.querySelector('[data-sub="avance"] small'); if (sb) sb.textContent = `${a.c}/${a.n}`;
+  const sb = document.querySelector('[data-sub="pasos"] small'); if (sb) sb.textContent = `${a.c}/${a.n}`;
 });
 /* La barra para cambiar producto y mercado recuerda si la abriste */
 document.addEventListener("toggle", ev => { if (ev.target.classList && ev.target.classList.contains("sel-d")) st.selAbierto = ev.target.open; }, true);

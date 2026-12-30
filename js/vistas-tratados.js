@@ -117,17 +117,16 @@ function tarjetaArancel(g, t, unica){
   const ctx = e.k === "bad" ? (b !== null ? "igual que antes del acuerdo" : "excluido de la rebaja")
     : e.k === "ok" ? (b === null ? "libre desde el inicio" : b === 0 ? "la base ya era 0%" : `antes pagaba <s>${fmt(b)}</s>`)
     : hoy !== null ? `en ${yr} (año ${h}) · antes <s>${fmt(b)}</s>` : `el año 1 · antes <s>${fmt(b)}</s>`;
-  const otro = g.lineas.some(x => /^(-|\s)*(otro|otros|los demás|las demás|demás)\b/i.test(limpiar(x.descripcion_lista)) || /^(-|\s)*(otro|otros|los demás|las demás)\s*$/i.test(x.descripcion_lista));
-  return `<article class="card tar" id="tar-${g.s6.replace(".", "")}"><div class="tar-a"><h2>${unica ? "Detalle del arancel" : esc(g.nombre)}</h2>${g.detalle ? `<div class="sublabel">${esc(g.detalle)}</div>` : ""}
+    return `<article class="card tar" id="tar-${g.s6.replace(".", "")}"><div class="tar-a"><h2>${unica ? "Detalle del arancel" : esc(g.nombre)}</h2>${g.detalle ? `<div class="sublabel">${esc(g.detalle)}</div>` : ""}
     <div style="display:flex;flex-wrap:wrap;gap:6px">${pill(e.k, e.txt)}${g.revisar ? pill("prep", "Dato en verificación") : ""}</div>
     <div class="nums"><span class="big">${cifra}</span><span class="muted">${ctx}</span></div></div>
     <div class="tar-b">${grafico(l, t)}
     ${e.k === "warn" ? (h ? `<div class="soft">En ${yr} corre el <b>año ${h}</b>. Cada rebaja empieza el 1 de enero.</div>` : vigente(t) ? `<div class="soft">Año en curso: <b>por confirmar</b> (falta la fecha de entrada en vigor).</div>` : `<div class="soft">El calendario empieza cuando el tratado entre en vigor: ese año será el año 1.</div>`) : ""}
-    ${g.notas.length ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>${g.notas.some(n => /por confirmar/i.test(n)) ? "Hay líneas por confirmar" : "Hay notas de la lista"}: ${g.notas.length === 1 ? "1 nota" : g.notas.length + " notas"}. Toca “Ver fuente” para leerlas.</span></div>` : ""}
-    ${otro ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Usa una línea “Otros / Los demás”. Confirma con tu comprador que tu producto va en esa línea.</span></div>` : ""}</div>
+    ${g.notas.length ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>${g.notas.some(n => /por confirmar/i.test(n)) ? "Hay líneas por confirmar" : "Hay notas de la lista"}: ${g.notas.length === 1 ? "1 nota" : g.notas.length + " notas"}. Están en “Ver detalle técnico”.</span></div>` : ""}</div>
     <div class="tar-pie"><details class="tec"><summary>Ver detalle técnico</summary><div class="lines">Línea${g.lineas.length > 1 ? "s" : ""} del tratado: ${g.lineas.map(x => x.codigo).join(" · ")} · categoría ${esc(l.categoria_desgravacion)}</div>
-      <p style="margin:6px 0 0">Son los códigos de la lista del tratado, los que usa la aduana del país comprador. En tu declaración de exportación usas la subpartida de Ecuador${st.prod === "pitahaya" ? ". <b>Para la pitahaya, el código de Ecuador es distinto al del tratado.</b>" : ", que comparte los primeros 6 dígitos."}</p></details>
-    ${fuente({titulo:g.nombre, fuente:g.lineas.map(x => x.fuente).join("; "), lineas:g.lineas}, g.lineas.length > 1 ? `${g.lineas.length} líneas de la lista arancelaria` : null)}</div></article>`;
+      <p style="margin:6px 0 0">Son los códigos de la lista del tratado, los que usa la aduana del país comprador. En tu declaración de exportación usas la subpartida de Ecuador${st.prod === "pitahaya" ? ". <b>Para la pitahaya, el código de Ecuador es distinto al del tratado.</b>" : ", que comparte los primeros 6 dígitos."}</p>
+    ${g.notas.length ? `<ul class="tec-notas">${g.notas.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+      <p class="tec-fte">${ic(I.libro, 16, 2)}${esc([...new Set(g.lineas.map(x => x.fuente))].join(" · "))}</p></details></div></article>`;
 }
 
 /* Resumen arriba de Cuánto paga cuando se ven todas las presentaciones: una fila por presentación, con lo que paga hoy. */
@@ -165,14 +164,14 @@ function capaComercial(t, p){
   const sani = (foco ? FRESCA(st.pres6) : gsT.some(g => FRESCA(g.s6))) ? avisoSanitario() : "";
   h += foco ? mias.map(g => tarjetaArancel(g, t, mias.length === 1)).join("") + sani : resumenPres(gsT, t) + `<div class="tar-l">${gsT.map(g => tarjetaArancel(g, t)).join("")}</div>` + sani;
   if (otras.length) h += acordeon("otras", "Otras presentaciones", I.mapa, otras.length, () => `<div style="display:flex;flex-direction:column;gap:12px;padding:12px 0">${otras.map(g => tarjetaArancel(g, t)).join("")}</div>`);
-  h += `<div class="desp-l">${alertas(p, "comercial", true)}`;
+  h += `<div class="desp-l">`; /* v0.16 (prueba): sin "Ojo con…": repetía lo que muestran la tarjeta y el gráfico */
   const cup = p.contingentes_cupos, sal = p.salvaguardias_producto, sg = t.normativa_general.salvaguardias_generales;
   const nada = (!cup || cup.estado === "no_encontrado") && (!sal || sal.estado === "no_encontrado");
   const propios = [cup, sal].filter(x => x && x.estado !== "no_encontrado");
-  h += `<details class="desp"><summary><span class="desp-t"><b>¿Hay cupos o límites?</b><span class="muted">${nada ? "El tratado no pone cupos propios para este producto" : "Hay cupos o salvaguardias para este producto"} · toca para leer</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
+  h += `<details class="desp"><summary><span class="desp-t"><b>¿Hay cupos o límites?</b><span class="muted">${nada ? "El tratado no pone cupos propios para este producto" : "Hay cupos o salvaguardias para este producto"}</span></span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary>
     <div class="desp-i">${nada ? `<p class="lect" style="margin:0"><b>Cupos o salvaguardias propias:</b> el tratado no los menciona para este producto.</p>` : propios.map(x => `${revisar(x)}<p style="margin:0">${esc(x.texto_sencillo)}</p>${fuente(x)}`).join("")}
     ${sg && sg.estado !== "no_encontrado" ? `<p style="margin:0"><b>Para todos los productos:</b> ${esc(sg.texto_sencillo)}</p>${fuente(sg)}` : ""}</div></details></div>`;
-  return h + puenteRuta();
+  return h;
 }
 function capaOperatividad(t, p){
   const rg = t.uso_del_tratado.reglas_generales_origen;
@@ -186,12 +185,11 @@ function capaOperatividad(t, p){
   const R = [["acumulacion","Acumulación"],["transporte_directo","Transporte directo"],["de_minimis","Margen de tolerancia"]];
   return `<h2 class="sec-t" id="tr-reglas_origen">¿Qué tiene que ser ecuatoriano?</h2>
     <p class="muted" style="margin:-4px 0 0">Hay dos caminos. Mira el que se parece a tu caso.</p>
-    <div class="desp-l desp-2">${procesado ? insumos + cultivo : cultivo + insumos}</div>${alertas(p, "operatividad", true)}
+    <div class="desp-l desp-2">${procesado ? insumos + cultivo : cultivo + insumos}</div>
     <h2 class="sec-t">Otras reglas de origen</h2><div class="desp-l desp-2">${R.map(([k, ti]) => desplegable(rg[k], ti)).join("")}</div>
     <h2 class="sec-t">Sanidad y normas técnicas</h2>
     <div class="desp-l desp-2">${desplegable(t.uso_del_tratado.medidas_sanitarias_fitosanitarias, "Medidas sanitarias", "tr-medidas_sanitarias")}
-    ${desplegable(t.uso_del_tratado.normas_tecnicas_etiquetado, "Normas técnicas y etiquetado", "tr-normas_tecnicas")}</div>
-    ${puenteRuta()}`;
+    ${desplegable(t.uso_del_tratado.normas_tecnicas_etiquetado, "Normas técnicas y etiquetado", "tr-normas_tecnicas")}</div>`;
 }
 /* Fichas de Ecuador que apuntan a un bloque del tratado (relacion_tratados), filtradas por producto y perfil. */
 const temasRel = rels => BRECHAS ? BRECHAS.temas.filter(x => aplica(x) && (x.relacion_tratados || []).some(r => rels.includes(r))) : [];
@@ -213,8 +211,7 @@ function capaFormalidad(t, p){
         ${x.institucion ? `<p style="margin:0;font-size:14px"><b>Dónde:</b> ${esc(x.institucion)}</p>` : ""}
         <button type="button" data-cita="${i}" class="paso-fte">${esc(fuentes(x.fuente)[0] || "Ver fuente")}</button></div></details></li>`; }).join("")}</ol></article>
     ${bloque(t.uso_del_tratado.procedimientos_aduaneros, "En la aduana")}
-    ${alertas(p, "formalizacion", true)}
-    ${puenteRuta()}`;
+    ${alertas(p, "formalizacion", true)}`;
 }
 function acordeon(id, titulo, icono, n, cuerpo){
   const ab = !!st.abiertos[id];

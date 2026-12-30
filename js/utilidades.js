@@ -7,7 +7,7 @@ const fmt = n => (Math.round(n * 10) / 10).toString().replace(".", ",") + "%";
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const pill = (k, txt) => `<span class="pill s-${k}">${ic(I[k], 16, 2.5)}${txt}</span>`;
 const sub6 = c => { const s = String(c).replace(/\D/g, ""); return s.slice(0, 4) + "." + s.slice(4, 6); };
-const notas = d => [...String(d).matchAll(/\[([^\]]+)\]/g)].map(m => m[1].trim()).filter(t => !/^Nota de la lista:\s*(SG\s*)+$/.test(t));
+const notas = d => [...String(d).matchAll(/\[([^\]]+)\]/g)].map(m => m[1].trim()).filter(t => !/^Nota de la lista:\s*(SG\s*)+$/.test(t) && !/pista del equipo/i.test(t)); /* v0.16: las pistas internas del equipo no se muestran */
 const limpiar = d => cap(String(d).replace(/\[[^\]]*\]/g, "").replace(/No figura en la lista del país socio\.?/i, "").replace(/^[-\s]+/, "").replace(/\s*-\s*-\s*/g, " ").replace(/\s{2,}/g, " ").trim().replace(/[.\s]+$/, ""));
 const fuentes = f => String(f || "").split(/;\s*/).map(s => s.trim()).filter(Boolean);
 const vigente = t => t.tratado.estado === "vigente";

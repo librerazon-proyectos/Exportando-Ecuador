@@ -58,7 +58,7 @@ function hojaReiniciar(){
 }
 
 /* ---------- Ficha de tema: tres partes cortas (R09) ---------- */
-const SUBS = [{id:"pasos", t:"Pasos"}, {id:"avance", t:"Requisitos y avance"}, {id:"apoyos", t:"Fuentes y ayudas"}];
+const SUBS = [{id:"pasos", t:"Pasos y requisitos"}, {id:"apoyos", t:"Fuentes y ayudas"}]; /* v0.16 (prueba): requisitos y avance en la misma pantalla que los pasos */
 function pTema(){
   const x = B.tema(st.temaB);
   if (!x) return pRuta();
@@ -66,10 +66,11 @@ function pTema(){
   const ab = !!st.abiertos["t:" + x.id], a = avance(x), certs = certsDe(x);
   const pasos = x.pasos.slice().sort((p, q) => p.orden - q.orden).map(p => {
     const inst = p.institucion_id && B.inst(p.institucion_id), np = (p.proveedores_ids || []).length;
-    return `<li><span class="n">${p.orden}</span><div class="paso"><b>${glosar(p.paso)}</b>${p.detalle ? `<div class="muted lect" style="font-size:15px">${glosar(p.detalle)}</div>` : ""}
+    /* v0.16 (prueba): cada paso se abre al tocarlo, como el paso a paso del tratado */
+    return `<li><details class="paso-d"><summary><span class="paso-n">${p.orden}</span><span class="paso-t">${esc(p.paso)}</span><span class="desp-c">${ic(I.abajo, 20, 2.5)}</span></summary><div class="paso-i paso">${p.detalle ? `<div class="muted lect" style="font-size:15px">${glosar(p.detalle)}</div>` : ""}
       ${p.costo || p.plazo ? `<div class="facts">${p.costo ? `<div class="fact"><small>Costo</small><b>${esc(p.costo)}</b></div>` : ""}${p.plazo ? `<div class="fact"><small>Plazo</small><b>${esc(p.plazo)}</b></div>` : ""}</div>` : ""}
       ${p.en_linea || inst || np ? `<div class="paso-acts">${p.en_linea ? `<span class="tag-l">${ic(I.web, 16, 2.2)}En línea</span>` : ""}${inst ? `<button type="button" class="chip-b" data-inst="${inst.id}">${ic(I.inst, 16, 2.2)}${esc(inst.siglas)}</button>` : ""}${np ? `<button type="button" class="chip-b" data-prov="${x.id}|${p.orden}">${ic(I.lista, 16, 2.2)}Ver las ${np} opciones</button>` : ""}</div>` : ""}
-      ${p.enlace ? `<a class="btn sm" href="${esc(urlSegura(p.enlace))}" target="_blank" rel="noopener noreferrer"><span class="ext-t">${(() => { const pv = (p.proveedores_ids || []).map(B.prov).filter(Boolean), es = pv.find(q => q.fuente && q.fuente.url === p.enlace); return es ? `Consulta oficial: ${esc((SERVICIO[es.servicio] || "lista oficial").toLowerCase())}` : "Ir a la página oficial"; })()} · ${esc(host(p.enlace))}${ic(I.ext, 18, 2.5)}</span></a>` : ""}</div></li>`;
+      ${(p.enlaces || []).length ? p.enlaces.map(e => `<a class="btn sm" href="${esc(urlSegura(e.url))}" target="_blank" rel="noopener noreferrer"><span class="ext-t">${esc(e.texto)} · ${esc(host(e.url))}${ic(I.ext, 18, 2.5)}</span></a>`).join("") : p.enlace ? `<a class="btn sm" href="${esc(urlSegura(p.enlace))}" target="_blank" rel="noopener noreferrer"><span class="ext-t">${(() => { const pv = (p.proveedores_ids || []).map(B.prov).filter(Boolean), es = pv.find(q => q.fuente && q.fuente.url === p.enlace); return es ? `Consulta oficial: ${esc((SERVICIO[es.servicio] || "lista oficial").toLowerCase())}` : "Ir a la página oficial"; })()} · ${esc(host(p.enlace))}${ic(I.ext, 18, 2.5)}</span></a>` : ""}</div></details></li>`;
   }).join("");
   const ver = (x.verificacion || []).map((q, i) => `<label class="chk"><input type="checkbox" data-chk="${x.id}|${i}" ${marcas(x)[i] ? "checked" : ""}><span>${esc(q)}</span></label>`).join("");
   const rel = (x.relacion_tratados || []).filter(r => REL_TRATADO[r]);
@@ -78,7 +79,7 @@ function pTema(){
   const fs = (x.fuentes || []).filter(f => EQUIPO || !INTERNA(f)).map(f => `<div class="cita-item"><b>${esc(f.titulo)}</b>${f.referencia || f.fecha ? `<span class="muted" style="font-size:13px">${[f.referencia, fechaCorta(f.fecha)].filter(Boolean).map(esc).join(" · ")}</span>` : ""}${f.url ? `<a href="${esc(urlSegura(f.url))}" target="_blank" rel="noopener noreferrer" class="lnk">Abrir · ${esc(host(f.url))}</a>` : ""}</div>`).join("");
 
   const parte1 = `${x.estado === "en_verificacion" ? `<div class="note">${ic(I.alerta, 18, 2.5)}<span>Estamos confirmando parte de esta información con las instituciones. Antes de hacer el trámite, revisa la página oficial.</span></div>` : ""}
-      ${pasos ? `<article class="card"><h2>Paso a paso</h2><ol class="steps">${pasos}</ol></article>` : ""}`;
+      ${pasos ? `<article class="card"><h2>Paso a paso</h2><p class="muted" style="margin:0;font-size:14px">Toca un paso para ver qué hacer, cuánto cuesta y dónde.</p><ol class="pasos-tr">${pasos}</ol></article>` : ""}`;
   const parte2 = `${x.requisitos && x.requisitos.length ? `<article class="card"><h2>Lo que necesitas</h2><ul class="req">${x.requisitos.map(r => `<li>${ic(I.ok, 18, 2.2)}<span>${glosar(r)}</span></li>`).join("")}</ul></article>` : ""}
       ${ver ? `<article class="card"><h2>Revisa tu avance</h2><div class="muted" style="font-size:14px" id="av-${x.id}" aria-live="polite">${a.c} de ${a.n} listos · se guarda solo en este teléfono</div>
         <div class="muted" style="font-size:13px">${ALCANCE(x) === "global" ? "Este tema es igual para todos los productos: lo que marques aquí vale para todos." : `Este avance es solo para ${esc(meta().corto.toLowerCase())}.`}</div>${ver}</article>` : ""}`;
@@ -96,7 +97,7 @@ function pTema(){
       ${rel.length ? `<article class="card"><h2>¿Qué dice el tratado?</h2><p style="margin:0;font-size:15px">Esto es igual para cualquier mercado. Si quieres ver lo que dice un tratado, elige el mercado:</p>
         <div class="chips" role="group" aria-label="Mercado">${MERCADOS.filter(m2 => PP(TT(m2.id), st.prod)).map(m2 => `<button type="button" data-elmk="${m2.id}" data-rels="${rel.join(",")}" class="chip-flag">${bandera(m2, false, true)}${esc(m2.nombre)}</button>`).join("")}</div></article>` : ""}
       ${fs || hayInt ? `<article class="card"><h2>De dónde sale</h2><div>${fs}${hayInt && !EQUIPO ? `<div class="cita-item"><b>Orientación del equipo de Exportando Ecuador</b><span class="muted" style="font-size:13px">Preparada con las mesas de trabajo y entrevistas del proyecto. No es una fuente oficial.</span></div>` : ""}</div></article>` : ""}`;
-  const partes = {pasos:parte1, avance:parte2, apoyos:parte3}, llenas = SUBS.filter(s => partes[s.id].trim());
+  const partes = {pasos:parte1 + parte2, apoyos:parte3}, llenas = SUBS.filter(s => partes[s.id].trim());
   const sub = llenas.some(s => s.id === st.sub) ? st.sub : (llenas[0] || SUBS[0]).id;
   /* Orden de la ruta para "anterior / siguiente": el mismo de Mi ruta (prioridad y perfil del productor). */
   const orden = temasDe(null), i = orden.findIndex(t => t.id === x.id), ant = orden[i - 1], sig = orden[i + 1];
@@ -113,7 +114,7 @@ function pTema(){
         ${x.explicacion ? `<div class="acts"><button type="button" data-acc="t:${x.id}" aria-expanded="${ab}">${ab ? "Ver menos" : "Ver más detalle"}</button></div>` : ""}
         ${ab && x.explicacion ? `<p class="resp-det lect">${glosar(x.explicacion)}</p>` : ""}</div>
       ${EQUIPO && x.nota_equipo ? `<aside class="equipo"><b>Nota del equipo · el productor no la ve</b><span>${esc(x.nota_equipo)}</span></aside>` : ""}
-      <nav class="subtabs" aria-label="Partes del tema">${llenas.map(s => `<button type="button" data-sub="${s.id}" ${s.id === sub ? 'aria-current="page"' : ""}>${esc(s.t)}${s.id === "avance" && a.n ? ` <small>${a.c}/${a.n}</small>` : ""}</button>`).join("")}</nav>
+      <nav class="subtabs" aria-label="Partes del tema">${llenas.map(s => `<button type="button" data-sub="${s.id}" ${s.id === sub ? 'aria-current="page"' : ""}>${esc(s.t)}${s.id === "pasos" && a.n ? ` <small>${a.c}/${a.n}</small>` : ""}</button>`).join("")}</nav>
       <div class="stack">${partes[sub]}</div>
       ${enRuta ? `<nav class="sig-nav" aria-label="Pasos de tu ruta">${sig ? `<button type="button" class="btn-sig" data-tema-paso="${sig.id}"><span>Siguiente paso</span>${ic(I.next, 22, 2.5)}</button>
         <span class="sig-exp">Te lleva al paso ${i + 2} de ${orden.length}: ${esc(sig.titulo)}</span>` : `<button type="button" class="btn-sig" data-ir="miavance"><span>Ver mi avance</span>${ic(I.next, 22, 2.5)}</button>

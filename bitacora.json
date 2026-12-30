@@ -1,6 +1,6 @@
 {
  "proyecto": "Exportando Ecuador · Proyecto Canadá (CFLI) · Fundación Libre Razón",
- "version_actual": "v0.15.10",
+ "version_actual": "v0.15.11",
  "versiones": [
   {
    "id": "v0.1",
@@ -217,6 +217,13 @@
    "fecha": "2026-12-28",
    "titulo": "Corea del Sur vigente",
    "resumen": "El acuerdo con Corea del Sur entró en vigor el 28 de diciembre de 2026: la app lo muestra vigente, quita el aviso de “todavía no puedes usarlo” y muestra lo que paga hoy tu comprador (2026 es el año 1; el año 2 empieza el 1 de enero de 2027). Los textos generales de los 5 tratados ya no usan ejemplos de productos concretos.",
+   "archivo": "versiones/v0.15.10.html"
+  },
+  {
+   "id": "v0.15.11",
+   "fecha": "2026-12-30",
+   "titulo": "Correcciones de texto y pasos desplegables",
+   "resumen": "Se aplicaron las correcciones de texto revisadas por el equipo. En Mi ruta cada paso se abre al tocarlo y tiene dos pestañas: “Pasos y requisitos” y “Fuentes y ayudas”. En los tratados la regla de origen sale una línea por presentación y las notas técnicas pasan a “Ver detalle técnico”. Nuevos enlaces: descarga del navegador de ECUAPASS y catastros de la SEPS y la Superintendencia de Bancos.",
    "archivo": null
   }
  ],
@@ -650,6 +657,27 @@
    "version": "v0.15.10",
    "titulo": "Corea del Sur vigente",
    "detalle": "Solo cambia el archivo de datos de tratados; la app no cambia de código. Se verificó que solo cambiaron los 77 campos de la tabla."
+  },
+  {
+   "fecha": "2026-12-30",
+   "tipo": "Decisión",
+   "version": "v0.15.11",
+   "titulo": "Notas internas y avisos de Trámites",
+   "detalle": "Paco decidió: las notas internas que la capa de tratados guarda en nota_equipo no se ven en la app y se quitan del tratados.json publicado, igual que en brechas; “Ojo con…” se mantiene en Trámites, donde solo aparece en dos casos (pitahaya en Costa Rica y quinua en Emiratos). Confirmó que el catastro de bancos de la Superintendencia abre bien."
+  },
+  {
+   "fecha": "2026-12-30",
+   "tipo": "Datos",
+   "version": "v0.15.11",
+   "titulo": "Correcciones de las capas de tratados y brechas",
+   "detalle": "Tratados: 66 cambios (tabla-cambios-tratados-2026-12-30.md): frase de materiales totalmente obtenidos en 5 tratados, 30 reglas específicas con una línea por presentación, excepciones de Costa Rica entre paréntesis, 12 textos de capítulos reescritos, nombre del acuerdo con Corea (SECA) y una cita duplicada menos. Brechas 0.7.1 (contrato 1.6): enlaces por paso, descarga de SENAE Browser, paso nuevo en financiamiento para verificar que la entidad esté registrada e Incoterms reescrito en torno a “hasta dónde llega tu responsabilidad”, una línea por término. Las notas internas del equipo (nota_equipo) se quitan de ambos archivos antes de publicar."
+  },
+  {
+   "fecha": "2026-12-30",
+   "tipo": "Versión",
+   "version": "v0.15.11",
+   "titulo": "Correcciones de texto y pasos desplegables",
+   "detalle": "1) Mi ruta: pasos desplegables y dos pestañas (Pasos y requisitos; Fuentes y ayudas). 2) Textos a todo el ancho y respetando los saltos de línea de los datos. 3) Un paso puede tener varios botones de enlace. 4) Tratados: la cita de fuente aparece una sola vez; notas de lista y fuentes por línea dentro de “Ver detalle técnico”; se quitan “Ojo con…” en Cuánto paga y Qué cumplir, “Trámites en Ecuador” y “toca para leer” en cupos. 5) Se filtran notas internas que llegaran por error."
   }
  ]
 }

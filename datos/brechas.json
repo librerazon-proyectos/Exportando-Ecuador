@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version_contrato": "1.5",
-    "version_datos": "0.6",
-    "fecha_proceso": "2026-11-23",
+    "version_contrato": "1.6",
+    "version_datos": "0.7.1",
+    "fecha_proceso": "2026-12-30",
     "documentos_fuente": [
       "Guía Interactiva para Productores y Exportadores Ecuatorianos (documento de Paco)",
       "Atlas Agroeconómico del Ecuador 2026 (MDEP con Agrocalidad e IEPS, asistencia técnica FAO)",
@@ -38,7 +38,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -49,7 +50,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.seps.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -60,7 +62,8 @@
           "plazo": "Responde en 30 días con documentos completos (SEPS, 2025)",
           "en_linea": true,
           "enlace": "https://recepciondocumental.seps.gob.ec/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -71,7 +74,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.supercias.gob.ec/portalscvs/portalConstitucionElectronica.html",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 5,
@@ -82,7 +86,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://registrorueps.ieps.gob.ec/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -198,7 +203,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -209,7 +215,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://srienlinea.sri.gob.ec/sri-gestion-tramites-web-internet/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -220,7 +227,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -231,7 +239,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -322,7 +331,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -351,7 +361,8 @@
             "fe_primecorelat",
             "fe_security_data",
             "fe_uanataca"
-          ]
+          ],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -362,7 +373,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -373,7 +385,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -465,8 +478,15 @@
           "costo": null,
           "plazo": null,
           "en_linea": true,
-          "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "enlace": "https://www.aduana.gob.ec/senae-browser-descargas/",
+          "proveedores_ids": [],
+          "enlaces": [
+            {
+              "texto": "Descargar SENAE Browser (Windows)",
+              "url": "https://www.aduana.gob.ec/senae-browser-descargas/",
+              "fecha": "2026-12-30"
+            }
+          ]
         },
         {
           "orden": 2,
@@ -477,7 +497,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -488,7 +509,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -499,7 +521,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -547,6 +570,13 @@
           "referencia": null,
           "fecha": "2025-12",
           "url": "https://www.aduana.gob.ec/servicio-al-ciudadano/para-exportar/"
+        },
+        {
+          "tipo": "institucion",
+          "titulo": "SENAE · SENAE Browser, descargas (paquete para acceder a ECUAPASS)",
+          "referencia": null,
+          "fecha": "2026-12-30",
+          "url": "https://www.aduana.gob.ec/senae-browser-descargas/"
         }
       ],
       "estado": "encontrado",
@@ -562,7 +592,7 @@
       ],
       "titulo": "Conoce cómo está tu organización",
       "pregunta_productor": "¿Mi asociación está lista para exportar?",
-      "respuesta_corta": "Hagan el Diagnóstico Integral Organizativo que antes daba el Ministerio de Agricultura. Les muestra fortalezas y lo que deben mejorar.",
+      "respuesta_corta": "El Diagnóstico Integral Organizativo muestra fortalezas y lo que se debe mejorar.",
       "explicacion": "Este diagnóstico lo creó el Ministerio de Agricultura, que en 2026 pasó a formar parte del Ministerio de Desarrollo Económico y Productivo (MDEP). Revisa cómo se gobierna la organización, sus cuentas, su producción y su venta, y la participación de mujeres y jóvenes. Con el resultado arman un plan de mejora. El certificado dura dos años.",
       "pasos": [
         {
@@ -574,7 +604,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -585,7 +616,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -596,7 +628,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -607,7 +640,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -683,7 +717,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -694,7 +729,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -705,7 +741,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -716,7 +753,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -789,7 +827,8 @@
           "plazo": "Vale 30 días calendario (SENAE, 2026)",
           "en_linea": true,
           "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -800,7 +839,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -811,7 +851,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -822,7 +863,8 @@
           "plazo": "30 días después del último documento de transporte (SENAE, 2025)",
           "en_linea": true,
           "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -892,7 +934,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -903,7 +946,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -914,7 +958,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -938,7 +983,8 @@
             "co_cpi_carchi",
             "co_capeipi",
             "co_ci_manta"
-          ]
+          ],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1037,7 +1083,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://guia.agrocalidad.gob.ec/agrodb/ingreso.php",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1048,7 +1095,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.agrocalidad.gob.ec/direccion-de-certificacion-fitosanitaria/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1059,7 +1107,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1140,7 +1189,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1151,7 +1201,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1162,7 +1213,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": "https://www.agrocalidad.gob.ec/direccion-de-inocuidad-de-alimentos/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -1173,7 +1225,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": "https://www.agrocalidad.gob.ec/direccion-de-inocuidad-de-alimentos/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1252,7 +1305,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1263,7 +1317,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1290,7 +1345,8 @@
             "bpm_sgcec",
             "bpm_sgs",
             "bpm_trust_control"
-          ]
+          ],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -1301,7 +1357,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": "https://www.controlsanitario.gob.ec/registro-de-buenas-practicas-para-alimentos-procesados/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1392,7 +1449,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1403,7 +1461,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.gob.ec/arcsa/tramites/emision-inscripcion-notificacion-sanitaria-alimentos-procesados-fabricacion-nacional-extranjera",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1414,7 +1473,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": "https://www.gob.ec/arcsa/tramites/emision-certificado-sanitario-exportacion-alimentos",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -1425,7 +1485,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.controlsanitario.gob.ec/solicitud-de-certificado-de-libre-venta/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [],
@@ -1535,7 +1596,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://guia.agrocalidad.gob.ec/agrodb/aplicaciones/publico/productos1/consultaRequisitoComercio.php",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1546,7 +1608,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1557,7 +1620,8 @@
           "plazo": "Al menos 48 horas antes (Agrocalidad, 2024)",
           "en_linea": true,
           "enlace": "https://guia.agrocalidad.gob.ec/agrodb/ingreso.php",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -1568,7 +1632,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 5,
@@ -1579,7 +1644,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://guia.agrocalidad.gob.ec/agrodb/ingreso.php",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1679,7 +1745,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.agrocalidad.gob.ec/direccion-de-organicos/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1690,7 +1757,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1706,7 +1774,8 @@
             "co_org_control_union",
             "co_org_kiwa",
             "co_org_qcs"
-          ]
+          ],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -1717,7 +1786,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1808,7 +1878,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1819,7 +1890,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1830,7 +1902,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1897,7 +1970,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -1908,7 +1982,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -1919,7 +1994,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -1930,7 +2006,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -1997,7 +2074,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2011,7 +2089,8 @@
           "proveedores_ids": [
             "cj_fairtrade",
             "cj_spp"
-          ]
+          ],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2022,7 +2101,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -2033,7 +2113,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -2113,7 +2194,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2124,7 +2206,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.proecuador.gob.ec/servicios-al-exportador/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2135,7 +2218,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.proecuador.gob.ec/ficha-tecnica-pais-2/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -2146,7 +2230,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://sipa.agricultura.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 5,
@@ -2157,7 +2242,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 6,
@@ -2168,7 +2254,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "http://sgrn.proecuadorb2b.com.ec/DIREX/Exportador/Index",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 7,
@@ -2179,7 +2266,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -2253,7 +2341,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2264,7 +2353,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": "https://www.aduana.gob.ec/servicios-para-oces/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [],
@@ -2421,7 +2511,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2432,7 +2523,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2443,7 +2535,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -2454,7 +2547,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": "https://www.agrocalidad.gob.ec/direccion-de-inocuidad-de-alimentos/",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [],
@@ -2535,7 +2629,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2546,7 +2641,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2557,7 +2653,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -2568,7 +2665,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 5,
@@ -2579,7 +2677,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -2639,13 +2738,14 @@
         {
           "orden": 1,
           "paso": "Forma o fortalece tu organización legal",
-          "detalle": "Si produces solo, mira el tema de organización legal. Si ya estás asociado, revisa que la asociación esté al día.",
+          "detalle": "Si produces solo, analiza asociarte mediante la economía popular y solidaria. Si ya estás asociado, revisa que la asociación esté al día.",
           "institucion_id": null,
           "costo": null,
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2656,7 +2756,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2667,7 +2768,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -2678,7 +2780,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 5,
@@ -2689,7 +2792,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "https://www.gob.ec/ieps/tramites/solicitud-acompanamiento-articulacion-comercial-productos-servicios-organizaciones-economia-popular-solidaria-unidades-economicas-populares",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -2766,7 +2870,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": "https://ecuapass.aduana.gob.ec",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2777,7 +2882,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2788,7 +2894,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -2799,7 +2906,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -2873,7 +2981,8 @@
           "plazo": null,
           "en_linea": true,
           "enlace": "http://sgrn.proecuadorb2b.com.ec/DIREX/Exportador/Index",
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2884,7 +2993,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2895,7 +3005,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 4,
@@ -2906,7 +3017,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [],
@@ -2960,10 +3072,10 @@
       "brecha": "comercial",
       "brechas_secundarias": [],
       "confianza": [],
-      "titulo": "Acuerda hasta dónde entregas tu producto",
-      "pregunta_productor": "¿Qué son FOB, CIF y los otros términos de venta?",
-      "respuesta_corta": "Son los Incoterms: reglas internacionales que dicen dónde pasan el costo y el riesgo de la carga, de ti al comprador.",
-      "explicacion": "La Cámara de Comercio Internacional publica los Incoterms; la versión vigente es de 2020. EXW: entregas en tu finca o planta. FCA: entregas al transportista del comprador, con la exportación hecha. FOB: carga a bordo del barco. CIF: pagas flete y seguro hasta el puerto de destino. DAP: entregas en destino, sin pagar la importación.",
+      "titulo": "Acuerda hasta dónde llega tu responsabilidad",
+      "pregunta_productor": "¿Hasta dónde respondo por mi carga cuando vendo afuera?",
+      "respuesta_corta": "Lo dicen los Incoterms, reglas internacionales de venta. Marcan hasta dónde pagas y respondes tú, y desde dónde lo hace el comprador.",
+      "explicacion": "Acuerda con tu comprador hasta dónde llega tu responsabilidad. Hasta ese punto pagas los gastos y respondes si la carga se daña o se pierde. Desde ahí, responde el comprador.\nEXW: hasta tu finca o planta.\nFCA: hasta el transportista del comprador, con la exportación tramitada.\nFOB: hasta que la carga sube al barco.\nCIF: hasta que la carga sube al barco, pero pagas flete y seguro hasta el destino.\nDAP: hasta el lugar de destino, sin pagar la importación.",
       "pasos": [
         {
           "orden": 1,
@@ -2974,7 +3086,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
@@ -2985,7 +3098,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 3,
@@ -2996,7 +3110,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [],
@@ -3060,21 +3175,46 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
           "orden": 2,
+          "paso": "Verifica que la entidad financiera está legalmente registrada",
+          "detalle": "Busca la cooperativa en el catastro de la SEPS y el banco en el de la Superintendencia de Bancos.",
+          "institucion_id": null,
+          "costo": null,
+          "plazo": null,
+          "en_linea": true,
+          "enlace": "https://servicios.seps.gob.ec/gosf-internet/paginas/consultarOrganizaciones.jsf",
+          "proveedores_ids": [],
+          "enlaces": [
+            {
+              "texto": "Catastro de cooperativas financieras (SEPS)",
+              "url": "https://servicios.seps.gob.ec/gosf-internet/paginas/consultarOrganizaciones.jsf",
+              "fecha": "2026-12-30"
+            },
+            {
+              "texto": "Catastro de bancos (Superintendencia de Bancos)",
+              "url": "https://www.superbancos.gob.ec/bancos/catastro-publico/",
+              "fecha": "2026-12-30"
+            }
+          ]
+        },
+        {
+          "orden": 3,
           "paso": "Compara las líneas de crédito disponibles",
-          "detalle": "Monto, plazo, periodo de gracia, tasa y garantía. Si la tasa no aparece, pregúntala en la entidad. No recomendamos a ninguna.",
+          "detalle": "Monto, plazo, periodo de gracia, tasa y garantía. Si la tasa no aparece, pregúntala en la entidad.",
           "institucion_id": null,
           "costo": null,
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
-          "orden": 3,
+          "orden": 4,
           "paso": "Reúne los requisitos de la línea elegida",
           "detalle": null,
           "institucion_id": null,
@@ -3082,10 +3222,11 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         },
         {
-          "orden": 4,
+          "orden": 5,
           "paso": "Confirma condiciones en la agencia",
           "detalle": "Pide por escrito la tasa efectiva y el costo total.",
           "institucion_id": null,
@@ -3093,7 +3234,8 @@
           "plazo": null,
           "en_linea": null,
           "enlace": null,
-          "proveedores_ids": []
+          "proveedores_ids": [],
+          "enlaces": []
         }
       ],
       "requisitos": [
@@ -3186,6 +3328,20 @@
           "referencia": null,
           "fecha": "2026-11-18",
           "url": "https://www.finanzaspopulares.gob.ec/credito-para-la-economia-popular-y-solidaria/"
+        },
+        {
+          "tipo": "institucion",
+          "titulo": "SEPS · Consulta de organizaciones del sector financiero popular y solidario (catastro)",
+          "referencia": null,
+          "fecha": "2026-12-30",
+          "url": "https://servicios.seps.gob.ec/gosf-internet/paginas/consultarOrganizaciones.jsf"
+        },
+        {
+          "tipo": "institucion",
+          "titulo": "Superintendencia de Bancos · Catastro público de entidades",
+          "referencia": null,
+          "fecha": "2026-12-30",
+          "url": "https://www.superbancos.gob.ec/bancos/catastro-publico/"
         }
       ],
       "estado": "encontrado",

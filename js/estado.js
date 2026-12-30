@@ -99,10 +99,10 @@ const meta = () => PRODUCTOS.find(x => x.id === st.prod);
 const mercado = () => MERCADOS.find(x => x.id === st.mk);
 
 let CITAS = [];
-function fuente(obj, etiqueta){
-  const i = CITAS.push(obj) - 1, fs = fuentes(obj.fuente);
-  const txt = etiqueta || (fs[0] ? fs[0] + (fs.length > 1 ? ` y ${fs.length - 1} más` : "") : "Sin cita");
-  return `<div class="cite"><span>${ic(I.libro, 16, 2)}${esc(txt)}</span><button type="button" data-cita="${i}">Ver fuente</button></div>`;
+/* v0.16 (prueba): la fuente se lee completa en la tarjeta; ya no hay botón "Ver fuente" que repetía lo mismo. */
+function fuente(obj){
+  const fs = [...new Set(fuentes(obj.fuente))];
+  return `<div class="cite"><span>${ic(I.libro, 16, 2)}${esc(fs.length ? fs.join(" · ") : "Sin cita")}</span></div>`;
 }
 const FRESCA = s6 => /^0810/.test(String(s6 || "").replace(".", ""));
 const avisoSanitario = () => `<div class="note" role="note" style="font-size:13px;line-height:1.35">${ic(I.alerta, 18, 2.5)}<span><b>El 0% es el arancel.</b> Antes de vender, confirma que tu fruta tiene permiso sanitario para entrar a ese país.</span></div>`;
